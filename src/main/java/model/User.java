@@ -17,15 +17,12 @@ public class User {
         this.password = password;
         this.profile = profile;
     }
-
-    public void editProfile(String newUsername, String newEmail) {
-        this.username = newUsername;
-        this.email = newEmail;
-    }
-
     public int getUserID() {
         return userID;
     }
+    public int getUserId() {
+    return getUserID();
+}
 
     public String getUsername() {
         return this.username;
@@ -37,10 +34,6 @@ public class User {
 
     public String getPassword() {
         return password;
-    }
-
-    public Profile getprofile() {
-        return profile;
     }
 
     public void setUserID(int userID) {
@@ -59,7 +52,15 @@ public class User {
         this.password = password;
     }
 
+    public void editProfile(String newUsername, String newEmail) {
+        this.username = newUsername;
+        this.email = newEmail;
+    }
+
     public void setprofile(Profile profile) {
         this.profile = profile;
+    }
+    public Profile getprofile() {
+        return profile;
     }
 }

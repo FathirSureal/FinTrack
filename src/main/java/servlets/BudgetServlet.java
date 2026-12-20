@@ -90,6 +90,16 @@ public class BudgetServlet extends HttpServlet {
         // Lempar List Map tersebut ke JSP
         request.setAttribute("budgetCards", budgetCards);
 
+        List<Category> available = categoryDao.getAllCategories();
+        available.removeIf(c -> !"expense".equalsIgnoreCase(c.getType())
+                || userBudgets.stream().anyMatch(b -> b.getCategoryId() == c.getCategoryID()));
+        request.setAttribute("aiCategories", available);
+        synchronized (session) {
+            if (session.getAttribute("budgetCsrf") == null) {
+                session.setAttribute("budgetCsrf", java.util.UUID.randomUUID().toString());
+            }
+        }
+        response.setHeader("Cache-Control", "no-store");
         request.getRequestDispatcher("budget.jsp").forward(request, response);
     }
 
@@ -152,7 +162,7 @@ public class BudgetServlet extends HttpServlet {
                 }
             } catch (Exception e) {
                 e.printStackTrace();
-                session.setAttribute("errorMessage", "Error parsing data: " + e.getMessage());
+                session.setAttribute("errorMessage", "Invalid budget data.");
             }
 
             
@@ -161,7 +171,7 @@ public class BudgetServlet extends HttpServlet {
                 try {
                     int budgetId = Integer.parseInt(idParam);
                     BudgetDAO dao = new BudgetDAO();
-                    boolean success = dao.deleteBudget(budgetId);
+                    boolean success = dao.deleteBudget(budgetId, userId);
 
                     if (success) {
                         session.setAttribute("successMessage", "Budget deleted successfully!");
@@ -183,6 +193,7 @@ public class BudgetServlet extends HttpServlet {
 
                 Budget budgetToUpdate = new Budget();
                 budgetToUpdate.setBudgetId(budgetId);
+                budgetToUpdate.setUserId(userId);
                 budgetToUpdate.setTotalBudget(amount); 
                 budgetToUpdate.setCategoryBudget(amount);
                 budgetToUpdate.setThreshold(threshold);

@@ -1,0 +1,645 @@
+<%@ page isELIgnored="false" language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:if test="${empty sessionScope.user or requestScope.products == null}">
+    <c:redirect url="/shop"/>
+</c:if>
+<fmt:setLocale value="id_ID"/>
+<c:url var="shopUrl" value="/shop"/>
+<c:set var="token" value="${sessionScope.shopToken}"/>
+<c:set var="onlyFavorites" value="${param.favorites eq '1' and empty panel and empty selected}"/>
+<c:url var="cartUrl" value="/shop"><c:param name="panel" value="cart"/></c:url>
+<c:url var="historyUrl" value="/shop"><c:param name="panel" value="history"/></c:url>
+<c:url var="favoritesUrl" value="/shop"><c:param name="favorites" value="1"/></c:url>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FinTrack - Shop</title>
+
+    <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/images/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/style.css">
+    <style>
+        .shop-detail-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 400px;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #eff7ed;
+            border-radius: 18px;
+        }
+        .shop-photo {
+            display: none;
+            object-fit: contain;
+        }
+        .shop-card-image .shop-photo {
+            width: min(76%, 170px);
+            height: 105px;
+            border-radius: 12px;
+            filter: drop-shadow(0 8px 9px rgba(0, 0, 0, .16));
+        }
+        .shop-card-image .shop-fav-btn { z-index: 1; }
+        .shop-detail-visual .shop-photo {
+            width: 100%;
+            height: auto;
+            max-height: 230px;
+        }
+        .shop-photo.is-ready { display: block; }
+        .shop-photo.is-ready + .shop-emoney-card { display: none; }
+        .shop-cart-add:disabled { opacity: .45; cursor: not-allowed; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <jsp:include page="/navbar.jsp" />
+
+    <form id="openCart" method="get" action="${shopUrl}" hidden>
+        <input type="hidden" name="panel" value="cart">
+    </form>
+
+    <!-- SHOP HEADER -->
+    <div class="trx-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <p class="mb-1 text-light-teal">Find your favorite e-money card.</p>
+                    <h2 class="fw-bold mb-0">E-Money Shop</h2>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn-eye-trx shop-cart-btn" id="cartButton" title="Cart"
+                            type="submit" form="openCart" aria-label="Cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="shop-cart-badge" id="cartBadge"
+                              style="display:${cart.count gt 0 ? 'flex' : 'none'}" aria-live="polite">${cart.count}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container trx-overlap-container mb-5">
+
+        <c:if test="${not empty shopMessage}">
+            <div id="shopMessage" data-failed="${shopFailed eq true}" role="status"
+                 class="alert ${shopFailed ? 'alert-warning' : 'alert-success'}">
+                <c:out value="${shopMessage}"/>
+            </div>
+        </c:if>
+
+        <c:if test="${not empty panel or not empty selected or onlyFavorites}">
+            <nav class="trx-table-card px-4 py-3 mb-4 d-flex flex-wrap align-items-center gap-4" aria-label="Shop">
+                <a href="${shopUrl}" class="text-success text-decoration-none">
+                    <i class="bi bi-arrow-left me-1"></i> Back to shop
+                </a>
+                <a class="text-success text-decoration-none" href="${favoritesUrl}">
+                    <i class="bi bi-heart me-1"></i> Favorites
+                </a>
+                <a class="text-success text-decoration-none" href="${historyUrl}">
+                    <i class="bi bi-clock-history me-1"></i> Purchase History
+                </a>
+                <a class="text-success text-decoration-none" href="${cartUrl}">
+                    <i class="bi bi-cart3 me-1"></i> Cart
+                </a>
+            </nav>
+        </c:if>
+
+        <c:choose>
+            <%-- PRODUCT DETAILS --%>
+            <c:when test="${not empty selected}">
+                <section class="trx-table-card p-4">
+                    <div class="shop-detail-visual">
+                        <img class="shop-photo"
+                             src="${pageContext.request.contextPath}/images/products/${fn:escapeXml(selected.productId)}.png"
+                             alt="Card ${fn:escapeXml(selected.productName)}"
+                             onload="this.classList.add('is-ready')">
+                        <div class="shop-emoney-card">
+                            <i class="bi bi-cpu shop-emoney-chip"></i>
+                            <span class="shop-emoney-brand text-truncate"><c:out value="${selected.productName}"/></span>
+                            <span class="shop-emoney-bank"><c:out value="${selected.bank.bankName}"/></span>
+                        </div>
+                    </div>
+                    <h3 class="mt-3"><c:out value="${selected.productName}"/></h3>
+                    <p><c:out value="${selected.bank.bankName}"/> · <c:out value="${selected.productId}"/></p>
+                    <h4>Rp<fmt:formatNumber value="${selected.unitPrice}" maxFractionDigits="2"/></h4>
+                    <p>Stock: ${selected.stock} <c:out value="${selected.unit}"/></p>
+                    <c:choose>
+                        <c:when test="${selected.stock gt 0}">
+                            <form method="post" action="${shopUrl}" class="d-flex align-items-center flex-wrap gap-3">
+                                <input type="hidden" name="token" value="${token}">
+                                <input type="hidden" name="action" value="add">
+                                <input type="hidden" name="id" value="${fn:escapeXml(selected.productId)}">
+                                <label for="qty">Quantity</label>
+                                <input id="qty" class="form-control w-auto" type="number" name="qty"
+                                       min="1" max="${selected.stock}" value="1" required>
+                                <button class="btn-trx-submit" type="submit">Add to cart</button>
+                            </form>
+                        </c:when>
+                        <c:otherwise><p class="text-danger">Out of stock.</p></c:otherwise>
+                    </c:choose>
+                </section>
+            </c:when>
+
+            <%-- SNAP SANDBOX. Nominal selalu dari salinan pesanan di server. --%>
+            <c:when test="${panel eq 'cart' and not empty shopPayment}">
+                <section class="trx-table-card p-4" aria-labelledby="checkoutTitle">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+                        <h3 id="checkoutTitle" class="mb-0">Payment</h3>
+                        <span class="badge rounded-pill text-bg-warning">Midtrans Sandbox · Test only</span>
+                    </div>
+                    <p class="small text-secondary text-break">Order <c:out value="${shopPayment.orderId}"/></p>
+                    <c:forEach var="line" items="${shopPayment.lines}">
+                        <div class="d-flex justify-content-between flex-wrap py-2 border-bottom gap-2">
+                            <span><c:out value="${line.name}"/> × ${line.quantity}</span>
+                            <span>Rp<fmt:formatNumber value="${line.subtotal}" maxFractionDigits="2"/></span>
+                        </div>
+                    </c:forEach>
+                    <div class="d-flex justify-content-between flex-wrap gap-2 mt-3">
+                        <div>FinTrack wallet #${shopPayment.accountId}
+                            <c:forEach var="w" items="${shopWallets}">
+                                <c:if test="${w.accountId eq shopPayment.accountId}"> · <c:out value="${w.accountName}"/></c:if>
+                            </c:forEach>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Total Rp<fmt:formatNumber value="${shopPayment.amount}" maxFractionDigits="2"/></h5>
+                    </div>
+                    <div class="mt-4 p-3 rounded-3 bg-light">
+                        <c:choose>
+                            <c:when test="${shopPayment.state eq 'VERIFIED'}">
+                                <h5>Payment verified</h5>
+                                <p class="mb-0">Do not pay again. Check wallet balance, stock and the Shopping category,
+                                    then retry recording this purchase.</p>
+                            </c:when>
+                            <c:when test="${shopPayment.state eq 'CREATING'}">
+                                <p class="mb-0">Preparing payment. If interrupted, check again after 90 seconds.</p>
+                            </c:when>
+                            <c:otherwise>
+                                <h5>Waiting for payment</h5>
+                                <p class="mb-1">Open the test checkout in a new tab. Use the Midtrans simulator only.
+                                    Never transfer real money.</p>
+                                <p class="mb-0 small text-secondary">Return here to check the result. If you already paid,
+                                    use Check payment. The payment window is 15 minutes.</p>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                        <c:if test="${not empty paymentUrl and shopPayment.state eq 'PENDING'}">
+                            <a class="btn-trx-submit text-decoration-none" target="_blank" rel="noopener noreferrer"
+                               href="${fn:escapeXml(paymentUrl)}">Open Midtrans Sandbox <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                        </c:if>
+                        <form id="checkMidtrans" action="${shopUrl}" method="post"
+                              data-auto="${shopPayment.state eq 'PENDING' and not shopFailed}">
+                            <input type="hidden" name="token" value="${fn:escapeXml(token)}">
+                            <input type="hidden" name="action" value="checkPayment">
+                            <input type="hidden" name="orderId" value="${fn:escapeXml(shopPayment.orderId)}">
+                            <button class="btn btn-outline-success" type="submit">${shopPayment.state eq 'VERIFIED' ? 'Retry recording' : 'Check payment'}</button>
+                        </form>
+                        <c:if test="${shopPayment.state eq 'PENDING'}">
+                            <form action="${shopUrl}" method="post" id="cancelMidtrans">
+                                <input type="hidden" name="token" value="${fn:escapeXml(token)}">
+                                <input type="hidden" name="action" value="cancelPayment">
+                                <input type="hidden" name="orderId" value="${fn:escapeXml(shopPayment.orderId)}">
+                                <button class="btn btn-outline-danger" type="submit">Cancel payment</button>
+                            </form>
+                        </c:if>
+                    </div>
+                    <div class="form-text" id="paymentHint" role="status"></div>
+                </section>
+            </c:when>
+
+            <%-- CART --%>
+            <c:when test="${panel eq 'cart'}">
+                <section class="trx-table-card p-4">
+                    <h3 class="mb-3">Shopping Cart</h3>
+                    <c:if test="${empty cart.items}">
+                        <p>Your cart is empty. <a href="${shopUrl}">Continue shopping</a></p>
+                    </c:if>
+                    <c:set var="canCheckout" value="${not empty cart.items}"/>
+                    <c:forEach var="row" items="${cart.items}">
+                        <c:set var="p" value="${row.product}"/>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 py-3 border-bottom">
+                            <div>
+                                <strong><c:out value="${p.productName}"/></strong>
+                                <div class="small text-secondary">
+                                    Rp<fmt:formatNumber value="${p.unitPrice}" maxFractionDigits="2"/>
+                                    × ${row.quantity} · Stock: ${p.stock}
+                                </div>
+                                <c:if test="${row.quantity gt p.stock}">
+                                    <c:set var="canCheckout" value="${false}"/>
+                                    <div class="text-danger">Reduce the quantity or remove this item.</div>
+                                </c:if>
+                            </div>
+                            <form action="${shopUrl}" method="post" class="d-flex gap-2 flex-wrap">
+                                <input type="hidden" name="token" value="${token}">
+                                <input type="hidden" name="id" value="${fn:escapeXml(p.productId)}">
+                                <c:if test="${p.stock gt 0}">
+                                    <input class="form-control w-auto" aria-label="Quantity ${fn:escapeXml(p.productName)}"
+                                           type="number" min="1" max="${p.stock}" name="qty" value="${row.quantity}" required>
+                                    <button class="btn btn-outline-success" name="action" value="quantity">Update</button>
+                                </c:if>
+                                <button class="btn btn-outline-danger" name="action" value="remove" formnovalidate>Remove</button>
+                            </form>
+                            <strong>Rp<fmt:formatNumber value="${row.subtotal}" maxFractionDigits="2"/></strong>
+                        </div>
+                    </c:forEach>
+                    <c:if test="${not empty cart.items}">
+                        <h5 class="mt-4">Total Rp<fmt:formatNumber value="${cart.total}" maxFractionDigits="2"/></h5>
+                        <c:if test="${canCheckout}">
+                            <c:choose>
+                                <c:when test="${empty shopWallets}">
+                                    <p class="mb-0 mt-3">
+                                        <a href="${pageContext.request.contextPath}/wallet">Add a wallet</a>
+                                        to check out.
+                                    </p>
+                                </c:when>
+                                <c:otherwise>
+                                    <form action="${shopUrl}" method="post" class="mt-3">
+                                        <input type="hidden" name="token" value="${fn:escapeXml(token)}">
+                                        <input type="hidden" name="action" value="checkout">
+                                        <input type="hidden" name="review" value="${fn:escapeXml(review)}">
+                                        <label for="checkoutWallet" class="form-label fw-semibold">FinTrack wallet</label>
+                                        <c:set var="canPay" value="${false}"/>
+                                        <select id="checkoutWallet" name="accountId" class="form-select"
+                                                style="max-width: 30rem" aria-describedby="walletHint" required>
+                                            <option value="" selected disabled>Choose a wallet</option>
+                                            <c:forEach var="wallet" items="${shopWallets}">
+                                                <c:set var="enough" value="${wallet.balance ge cart.total}"/>
+                                                <c:if test="${enough}"><c:set var="canPay" value="${true}"/></c:if>
+                                                <option value="${wallet.accountId}" ${enough ? '' : 'disabled'}>
+                                                    <c:out value="${wallet.accountName}"/> · Rp<fmt:formatNumber
+                                                        value="${wallet.balance}" maxFractionDigits="2"/>${enough ? '' : ' (insufficient balance)'}
+                                                </option>
+                                            </c:forEach>
+                                        </select>
+                                        <c:choose>
+                                            <c:when test="${canPay}">
+                                                <p id="walletHint" class="form-text mb-3">
+                                                    Choose the wallet for your FinTrack records. Use test payments only.
+                                                    After verification, FinTrack will deduct this total and record one
+                                                    <strong>Shopping</strong> expense.
+                                                </p>
+                                                <button type="submit" class="btn-trx-submit">Continue to Midtrans</button>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <p id="walletHint" class="form-text text-danger">
+                                                    No wallet has enough funds.
+                                                    <a href="${pageContext.request.contextPath}/wallet">Manage wallets</a>
+                                                </p>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </form>
+                                </c:otherwise>
+                            </c:choose>
+                        </c:if>
+                    </c:if>
+                </section>
+            </c:when>
+
+            <%-- PURCHASE HISTORY --%>
+            <c:when test="${panel eq 'history'}">
+                <section class="trx-table-card p-4">
+                    <h3>Purchase History</h3>
+                    <c:if test="${empty history}"><p>No purchases yet.</p></c:if>
+                    <c:forEach var="sale" items="${history}">
+                        <div class="border-bottom py-3">
+                            <h6>Order #${sale.saleId} · ${fn:replace(sale.saleDate, 'T', ' ')}</h6>
+                            <c:forEach var="line" items="${sale.details}">
+                                <div class="d-flex flex-wrap justify-content-between gap-2">
+                                    <span><c:out value="${line.product.productName}"/>
+                                        · ${line.quantity} × Rp<fmt:formatNumber value="${line.salePrice}" maxFractionDigits="2"/>
+                                    </span>
+                                    <span>Rp<fmt:formatNumber value="${line.subtotal}" maxFractionDigits="2"/></span>
+                                </div>
+                            </c:forEach>
+                            <div class="text-end fw-bold mt-2">
+                                Total Rp<fmt:formatNumber value="${sale.total}" maxFractionDigits="2"/>
+                            </div>
+                        </div>
+                    </c:forEach>
+                </section>
+            </c:when>
+
+            <c:otherwise>
+                <c:if test="${onlyFavorites}">
+                    <h3 class="mb-3">Favorites</h3>
+                </c:if>
+                <!-- SEARCH + FILTER -->
+                <div class="trx-table-card mb-4">
+                    <div class="trx-filter-bar">
+                        <div class="trx-search-wrap">
+                            <i class="bi bi-search trx-search-icon"></i>
+                            <input type="text" class="trx-search-input shop-search-input" id="shopSearch"
+                                aria-label="Search e-money card or bank" placeholder="Search e-money card or bank...">
+                        </div>
+
+                        <div class="trx-filter-tabs flex-wrap" id="bankFilter">
+                            <button class="trx-filter-tab active" data-bank="all">All</button>
+                            <button class="trx-filter-tab" data-bank="mandiri">Bank Mandiri</button>
+                            <button class="trx-filter-tab" data-bank="bni">BNI</button>
+                            <button class="trx-filter-tab" data-bank="bri">BRI</button>
+                            <button class="trx-filter-tab" data-bank="bca">BCA</button>
+                            <button class="trx-filter-tab" data-bank="other">Other Banks</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCT GRID -->
+                <div class="row g-4" id="productGrid" data-favorites-only="${onlyFavorites}">
+
+                    <%-- Use the reference bank order with actual products, IDs and prices. --%>
+                    <c:forTokens var="groupKey" items="mandiri,bni,bri,bca,other" delims=",">
+                        <c:forEach var="p" items="${products}" varStatus="row">
+                            <c:set var="issuer" value="${fn:replace(fn:toLowerCase(fn:trim(p.bank.bankName)), 'bank ', '')}"/>
+                            <c:set var="issuerPrefix" value="${issuer} "/>
+                            <c:set var="key" value="${(issuer eq 'mandiri' or issuer eq 'bni' or issuer eq 'bri' or issuer eq 'bca') ? issuer : 'other'}"/>
+                            <c:if test="${key eq groupKey}">
+                                <c:set var="fav" value="${favoriteIds[p.productId] eq true}"/>
+                                <c:set var="cardName" value="${p.productName}"/>
+                                <c:set var="cardBank" value="${p.bank.bankName}"/>
+                                <c:set var="label" value="${p.productName}"/>
+                                <c:set var="nameLower" value="${fn:toLowerCase(fn:trim(p.productName))}"/>
+                                <c:choose>
+                                    <c:when test="${key eq 'mandiri' and (nameLower eq 'e-money mandiri' or nameLower eq 'mandiri e-money' or nameLower eq 'e-money')}">
+                                        <c:set var="cardName" value="e-money"/>
+                                        <c:set var="cardBank" value="mandiri"/>
+                                        <c:set var="label" value="Mandiri e-money"/>
+                                    </c:when>
+                                    <c:when test="${key eq 'bni' or key eq 'bri' or key eq 'bca' or issuer eq 'btn'}">
+                                        <c:set var="cardBank" value="${fn:toUpperCase(issuer)}"/>
+                                        <c:choose>
+                                            <c:when test="${fn:startsWith(nameLower, issuerPrefix)}">
+                                                <c:set var="cardName" value="${fn:substringAfter(p.productName, ' ')}"/>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <c:set var="label" value="${cardBank} ${p.productName}"/>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </c:when>
+                                </c:choose>
+                                <c:url var="detailUrl" value="/shop/detail">
+                                    <c:param name="id" value="${p.productId}"/>
+                                </c:url>
+
+                                <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col"
+                                     data-bank="${key}" data-favorite="${fav}"
+                                     data-name="${fn:escapeXml(fn:toLowerCase(label))} ${fn:escapeXml(nameLower)}"
+                                     data-bank-name="${fn:escapeXml(fn:toLowerCase(p.bank.bankName))}">
+                                    <form id="item-${row.index}" class="shop-item-form" action="${shopUrl}" method="post" hidden>
+                                        <input type="hidden" name="token" value="${fn:escapeXml(token)}">
+                                        <input type="hidden" name="id" value="${fn:escapeXml(p.productId)}">
+                                        <input type="hidden" name="qty" value="1">
+                                    </form>
+                                    <div class="card fintrack-card shop-card" data-id="${fn:escapeXml(p.productId)}">
+                                        <div class="shop-card-image shop-bg-${key}">
+                                            <button class="shop-fav-btn${fav ? ' active' : ''}" type="submit"
+                                                    form="item-${row.index}" name="action" value="${fav ? 'unfavorite' : 'favorite'}"
+                                                    aria-label="Favorite" aria-pressed="${fav}">
+                                                <i class="bi ${fav ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                                            </button>
+                                            <img class="shop-photo"
+                                                 src="${pageContext.request.contextPath}/images/products/${fn:escapeXml(p.productId)}.png"
+                                                 alt="Card ${fn:escapeXml(p.productName)}"
+                                                 onload="this.classList.add('is-ready')">
+                                            <div class="shop-emoney-card">
+                                                <i class="bi bi-cpu shop-emoney-chip"></i>
+                                                <span class="shop-emoney-brand"><c:out value="${cardName}"/></span>
+                                                <span class="shop-emoney-bank"><c:out value="${cardBank}"/></span>
+                                            </div>
+                                        </div>
+                                        <div class="shop-card-body">
+                                            <h6 class="shop-product-name"><c:out value="${label}"/></h6>
+                                            <p class="shop-product-bank"><c:out value="${p.bank.bankName}"/></p>
+                                            <p class="shop-product-price">Rp<fmt:formatNumber value="${p.unitPrice}" type="number" maxFractionDigits="2"/></p>
+                                            <div class="shop-actions">
+                                                <a href="${fn:escapeXml(detailUrl)}"
+                                                   class="btn-trx-submit shop-buy-btn text-decoration-none">Buy Now</a>
+                                                <button type="submit" form="item-${row.index}" name="action" value="add"
+                                                        class="shop-cart-add" title="${p.stock gt 0 ? 'Add to cart' : 'Out of stock'}"
+                                                        ${p.stock le 0 ? 'disabled' : ''}>
+                                                    <i class="bi bi-cart-plus"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </c:if>
+                        </c:forEach>
+                    </c:forTokens>
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div class="trx-table-card mt-4" id="shopEmpty" style="display:${empty products ? 'block' : 'none'};">
+                    <div class="trx-empty" style="display:flex;">
+                        <i class="bi bi-inbox"></i>
+                        <p>No e-money cards found</p>
+                    </div>
+                </div>
+
+            </c:otherwise>
+        </c:choose>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="shopToast" class="toast align-items-center text-bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <span id="shopToastText">Added to cart.</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // Localhost tidak menerima webhook. Periksa dari server saat tab Cart aktif.
+    (() => {
+        'use strict';
+        const form = document.getElementById('checkMidtrans');
+        if (!form) return;
+        const cancel = document.getElementById('cancelMidtrans');
+        let stop = false;
+        if (cancel) cancel.addEventListener('submit', event => {
+            if (!window.confirm('Cancel this Sandbox payment?')) event.preventDefault();
+            else stop = true;
+        });
+        form.addEventListener('submit', () => { stop = true; });
+        if (form.dataset.auto !== 'true' || !window.fetch) return;
+        const hint = document.getElementById('paymentHint');
+        let checking = false, tries = 0, last = 0;
+        hint.textContent = 'Automatic status check is on while this tab is active.';
+        async function verify() {
+            if (document.hidden || checking || stop || Date.now() - last < 3000) return;
+            checking = true;
+            last = Date.now();
+            tries++;
+            try {
+                const data = new URLSearchParams(new FormData(form));
+                data.set('auto', '1');
+                const res = await fetch(form.action, {
+                    method: 'POST', credentials: 'same-origin', cache: 'no-store', body: data
+                });
+                if (stop) return;
+                const result = res.headers.get('X-Shop-Result');
+                if (res.redirected || res.status !== 204) throw new Error();
+                if (result === 'history' || result === 'cart') {
+                    stop = true;
+                    window.location.replace(form.action + '?panel=' + result);
+                    return;
+                }
+                if (tries >= 60) {
+                    stop = true;
+                    hint.textContent = 'Use Check payment to refresh the payment status.';
+                }
+            } catch (e) {
+                stop = true;
+                hint.textContent = 'Automatic check paused. Click Check payment before attempting any further payment.';
+            } finally {
+                checking = false;
+            }
+        }
+        document.addEventListener('visibilitychange', verify);
+        const timer = window.setInterval(() => {
+            if (stop) window.clearInterval(timer);
+            else verify();
+        }, 15000);
+        window.setTimeout(verify, 2500);
+    })();
+
+    (() => {
+        'use strict';
+
+        const grid = document.getElementById('productGrid');
+        if (!grid) return;
+
+        const cartBadge = document.getElementById('cartBadge');
+        const searchInput = document.getElementById('shopSearch');
+        const stockCards = Array.from(grid.querySelectorAll('.product-col'));
+        const tabs = document.querySelectorAll('#bankFilter .trx-filter-tab');
+        const toastEl = document.getElementById('shopToast');
+        const favoritesOnly = grid.dataset.favoritesOnly === 'true';
+        let currentBank = 'all';
+        let saving = false;
+
+        function showToast(message, failed) {
+            document.getElementById('shopToastText').textContent = message;
+            toastEl.classList.toggle('text-bg-success', !failed);
+            toastEl.classList.toggle('text-bg-danger', Boolean(failed));
+            toastEl.querySelector('.toast-body i').className = failed
+                ? 'bi bi-exclamation-circle-fill me-2' : 'bi bi-check-circle-fill me-2';
+            if (window.bootstrap && window.bootstrap.Toast) {
+                bootstrap.Toast.getOrCreateInstance(toastEl, {delay: 2000}).show();
+            } else {
+                toastEl.classList.add('show');
+                setTimeout(() => toastEl.classList.remove('show'), 2500);
+            }
+        }
+
+        function applyShopFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visible = 0;
+            stockCards.forEach(col => {
+                const matchBank = currentBank === 'all' || col.dataset.bank === currentBank;
+                const matchSearch = col.dataset.name.includes(query) || col.dataset.bankName.includes(query);
+                const show = matchBank && matchSearch && (!favoritesOnly || col.dataset.favorite === 'true');
+                col.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            document.getElementById('shopEmpty').style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', applyShopFilters);
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(item => item.classList.toggle('active', item === tab));
+                currentBank = tab.dataset.bank;
+                applyShopFilters();
+            });
+        });
+        applyShopFilters();
+
+        /* Use the existing servlet's POST/redirect/GET response as the source of truth. */
+        grid.addEventListener('submit', async event => {
+            const form = event.target;
+            const button = event.submitter;
+            if (!button || !form.matches('.shop-item-form') || !window.fetch) return;
+            event.preventDefault();
+            if (saving) return;
+
+            const action = button.value;
+            const col = form.closest('.product-col');
+            const body = new URLSearchParams(new FormData(form));
+            body.set('action', action);
+            saving = true;
+            button.setAttribute('aria-busy', 'true');
+
+            try {
+                const response = await fetch(form.getAttribute('action'), {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    body: body
+                });
+
+                if (response.status === 403 || (response.redirected && new URL(response.url).pathname.endsWith('/login.jsp'))) {
+                    window.location.reload();
+                    return;
+                }
+                if (!response.ok) throw new Error('Request failed');
+
+                const nextPage = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const nextBadge = nextPage.getElementById('cartBadge');
+                const message = nextPage.getElementById('shopMessage');
+                if (!nextBadge || !message) throw new Error('Missing shop response');
+
+                const count = nextBadge.textContent.trim();
+                cartBadge.textContent = count;
+                cartBadge.style.display = Number(count) > 0 ? 'flex' : 'none';
+
+                if (message.dataset.failed === 'true') {
+                    showToast(message.textContent.trim(), true);
+                    return;
+                }
+                if (action === 'add') {
+                    showToast(col.querySelector('.shop-product-name').textContent.trim() + ' added to cart.');
+                } else {
+                    const newCard = Array.from(nextPage.querySelectorAll('.shop-card[data-id]'))
+                        .find(card => card.dataset.id === body.get('id'));
+                    if (!newCard) throw new Error('Product missing');
+                    const favorite = newCard.querySelector('.shop-fav-btn').getAttribute('aria-pressed') === 'true';
+                    col.dataset.favorite = String(favorite);
+                    button.value = favorite ? 'unfavorite' : 'favorite';
+                    button.classList.toggle('active', favorite);
+                    button.setAttribute('aria-pressed', String(favorite));
+                    button.querySelector('i').className = favorite ? 'bi bi-heart-fill' : 'bi bi-heart';
+                    applyShopFilters();
+                }
+            } catch (error) {
+                showToast('Unable to confirm this change. Refresh the page before trying again.', true);
+            } finally {
+                button.removeAttribute('aria-busy');
+                saving = false;
+            }
+        });
+
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) window.location.reload();
+        });
+    })();
+    </script>
+
+</body>
+</html>

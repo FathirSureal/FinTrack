@@ -3,7 +3,7 @@ package model;
 import java.sql.Timestamp;
 public class Transaction {
     
-
+    private String categoryName;
     private int transactionId;
     private int userId;
     private int accountId;
@@ -16,7 +16,7 @@ public class Transaction {
     private String note;
 
     // Untuk hasil JOIN di halaman transaction.jsp
-    private String categoryName;
+    private String categoryNames;
     private String walletName;
 
     public Transaction() {

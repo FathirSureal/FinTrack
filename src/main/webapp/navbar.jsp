@@ -1,22 +1,21 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="model.User" %>
 <%@ page import="dao.NotificationDAO" %>
-<% 
-    String ctx = request.getContextPath(); 
-    String usernameNavbar = "User"; 
+<%
+    String ctx = request.getContextPath();
+    String usernameNavbar = "User";
     int notificationCount = 0;
 
     Object userObj = session.getAttribute("user");
-    if (userObj != null) {
+    if (userObj instanceof User) {
         User navbarUser = (User) userObj;
         if (navbarUser.getUsername() != null && !navbarUser.getUsername().trim().isEmpty()) {
             usernameNavbar = navbarUser.getUsername();
         }
-        
-        // Ambil notifikasi
-        NotificationDAO notificationDAO = new NotificationDAO();
-        notificationCount = notificationDAO.getNotificationCountByUserId(navbarUser.getUserID());
-    } 
+
+        notificationCount = new NotificationDAO()
+                .getNotificationCountByUserId(navbarUser.getUserID());
+    }
 %>
 
 <nav class="navbar navbar-expand-lg navbar-custom py-3 text-white">
@@ -32,7 +31,7 @@
         </button>
 
         <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-            <ul class="navbar-nav gap-5 align-items-center">
+            <ul class="navbar-nav gap-1 gap-xl-3 align-items-center">
                 <li class="nav-item">
                     <a class="nav-link text-white px-3 d-flex align-items-center gap-2" href="<%= ctx %>/dashboard">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -69,6 +68,12 @@
                             </g>
                         </svg>
                         Budget
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white px-3 d-flex align-items-center gap-2"
+                       href="<%= ctx %>/shop">
+                        <i class="bi bi-bag fs-5"></i> Shop
                     </a>
                 </li>
             </ul>

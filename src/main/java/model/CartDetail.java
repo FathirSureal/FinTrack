@@ -1,60 +1,31 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author Julio
- */
+import java.math.BigDecimal;
+
 public class CartDetail {
-    private int cartDetailId;
-    private int cartId;
-    private int produkId;
+    private final Product product;
     private int quantity;
 
-    public CartDetail() {
-    }
-
-    public CartDetail(int cartDetailId, int cartId,
-                      int produkId, int quantity) {
-        this.cartDetailId = cartDetailId;
-        this.cartId = cartId;
-        this.produkId = produkId;
+    public CartDetail(Product product, int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Jumlah harus positif.");
+        }
+        // Stok dapat berubah setelah barang masuk keranjang.
+        this.product = product;
         this.quantity = quantity;
     }
 
-    public int getCartDetailId() {
-        return cartDetailId;
+    public void updateQuantity(int qty) {
+        if (!product.isAvailable(qty)) {
+            throw new IllegalArgumentException("Periksa jumlah dan stok produk.");
+        }
+        quantity = qty;
     }
 
-    public void setCartDetailId(int cartDetailId) {
-        this.cartDetailId = cartDetailId;
+    public BigDecimal getSubtotal() {
+        return product.getUnitPrice().multiply(BigDecimal.valueOf(quantity));
     }
 
-    public int getCartId() {
-        return cartId;
-    }
-
-    public void setCartId(int cartId) {
-        this.cartId = cartId;
-    }
-
-    public int getProdukId() {
-        return produkId;
-    }
-
-    public void setProdukId(int produkId) {
-        this.produkId = produkId;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
+    public Product getProduct() { return product; }
+    public int getQuantity() { return quantity; }
 }

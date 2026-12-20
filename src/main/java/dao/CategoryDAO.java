@@ -22,6 +22,7 @@ public class CategoryDAO {
                 Category c = new Category();
                 c.setCategoryID(rs.getInt("category_id"));
                 c.setName(rs.getString("name"));
+                c.setType(rs.getString("type"));
                 list.add(c);
             }
         } catch (Exception e) { e.printStackTrace(); }

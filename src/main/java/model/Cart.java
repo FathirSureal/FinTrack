@@ -1,60 +1,70 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
-/**
- *
- * @author Julio
- */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Cart {
-    private int cartId;
-    private int userId;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+    private final int cartId;
+    private final User user;
+    private final LocalDateTime createdAt;
+    private final List<CartDetail> items;
 
-    public Cart() {
-    }
-
-    public Cart(int cartId, int userId,
-                LocalDateTime createdAt,
-                LocalDateTime updatedAt) {
+    public Cart(int cartId, User user, LocalDateTime createdAt, List<CartDetail> items) {
         this.cartId = cartId;
-        this.userId = userId;
+        this.user = user;
         this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+        this.items = new ArrayList<>(items);
     }
 
-    public int getCartId() {
-        return cartId;
+    public CartDetail find(Product product) {
+        for (CartDetail item : items) {
+            if (item.getProduct().getProductId().equals(product.getProductId())) {
+                return item;
+            }
+        }
+        return null;
     }
 
-    public void setCartId(int cartId) {
-        this.cartId = cartId;
+    public void addItem(Product product, int qty) {
+        CartDetail old = find(product);
+        int current = old == null ? 0 : old.getQuantity();
+        if (qty <= 0 || qty > product.getStock() - current) {
+            throw new IllegalArgumentException("Jumlah di keranjang melebihi stok.");
+        }
+        if (old == null) {
+            items.add(new CartDetail(product, qty));
+        } else {
+            old.updateQuantity(current + qty);
+        }
     }
 
-    public int getUserId() {
-        return userId;
+    public void removeItem(Product product) {
+        items.remove(find(product));
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
+    public BigDecimal calculateTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (CartDetail item : items) {
+            total = total.add(item.getSubtotal());
+        }
+        return total;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
+    public long getCount() {
+        long count = 0;
+        for (CartDetail item : items) {
+            count += item.getQuantity();
+        }
+        return count;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
+    public void clear() { items.clear(); }
+    public int getCartId() { return cartId; }
+    public User getUser() { return user; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public List<CartDetail> getItems() { return Collections.unmodifiableList(items); }
+    public BigDecimal getTotal() { return calculateTotal(); }
 }

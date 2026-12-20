@@ -4,6 +4,10 @@
  */
 package model;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /**
  *
  * @author Julio
@@ -12,6 +16,15 @@ public class Bank {
     private int bankId;
     private String bankName;
     private String bankLogo;
+    private final List<Product> products = new ArrayList<>();
+
+    public List<Product> getProducts() {
+        return Collections.unmodifiableList(products);
+    }
+
+    void register(Product product) {
+        products.add(product);
+    }
 
     public Bank() {
     }
