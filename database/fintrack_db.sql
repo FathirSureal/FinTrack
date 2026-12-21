@@ -485,3 +485,12 @@ DELIMITER ;
 
 CALL `_ft_install_local_demo_2u_b7106e`();
 DROP PROCEDURE `_ft_install_local_demo_2u_b7106e`;
+
+INSERT INTO products (product_id, product_name, unit, unit_price, min_stock, stock, bank_id)
+VALUES
+	('ETOL-006', 'e-Money Mandiri Tahilalats', 'kartu', 30000, 5, 10, 3);
+	('ETOL-007', 'e-Money Mandiri Spiderman', 'kartu', 30000, 2, 5, 3),
+	('ETOL-008', 'e-Money Mandiri Barbie', 'kartu', 30000, 5, 15, 3),
+	('ETOL-0011', 'BRIZZI Pulau Padar', 'kartu', 30000, 5, 25, 1),
+	('ETOL-009', 'BCA Flazz The Powerpuff Girls', 'kartu', 30000, 2, 15, 2),
+	('ETOL-010', 'BCA Flazz Satoru Gojo', 'kartu', 30000, 5, 20, 2);

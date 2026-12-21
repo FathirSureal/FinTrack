@@ -390,7 +390,7 @@
                                     <c:when test="${key eq 'mandiri' and (nameLower eq 'e-money mandiri' or nameLower eq 'mandiri e-money' or nameLower eq 'e-money')}">
                                         <c:set var="cardName" value="e-money"/>
                                         <c:set var="cardBank" value="mandiri"/>
-                                        <c:set var="label" value="Mandiri e-money"/>
+                                        <c:set var="label" value="e-money Mandiri Livin'"/>
                                     </c:when>
                                     <c:when test="${key eq 'bni' or key eq 'bri' or key eq 'bca' or issuer eq 'btn'}">
                                         <c:set var="cardBank" value="${fn:toUpperCase(issuer)}"/>
