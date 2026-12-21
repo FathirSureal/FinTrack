@@ -2,19 +2,17 @@
 
 ## FinTrack: Personal Finance Management System
 
-| | |
-|---|---|
-| **Mata Kuliah** | Implementasi dan Pengujian Perangkat Lunak |
-| **Program Studi** | Informatika, Direktorat Kampus Surabaya, Universitas Telkom |
-| **Dosen Pengampu** | Daud Muhajir, S.Kom., M.Kom. |
-| **Versi Dokumen** | 1.0 |
-| **Tahun** | 2026 |
+**Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
+**Program Studi:** S1 Informatika  
+**Direktorat Kampus:** Surabaya  
+**Universitas:** Universitas Telkom  
+**Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
+**Versi Dokumen:** 1.0  
+**Tahun:** 2026
 
----
+### Anggota Kelompok
 
-**Anggota Tim**
-
-| No | Nama | NIM |
+| No. | Nama | NIM |
 |---|---|---|
 | 1 | Fathir Al Farih | 103072400002 |
 | 2 | Bethari Nevyta Amaries | 103072430016 |
@@ -24,464 +22,465 @@
 
 ---
 
-## Daftar Isi
+# Daftar Isi
 
-1. [Pendahuluan](#1-pendahuluan)
-2. [Perancangan Arsitektur](#2-perancangan-arsitektur)
-3. [Perancangan Rinci](#3-perancangan-rinci)
-4. [Perancangan Data](#4-perancangan-data)
-5. [Perancangan Antarmuka](#5-perancangan-antarmuka)
-6. [Keterlacakan terhadap SKPL](#6-keterlacakan-terhadap-skpl)
-7. [Keputusan Terbuka](#7-keputusan-terbuka)
+1. Pendahuluan
+2. Perancangan Arsitektur Perangkat Lunak
+3. Perancangan Modul
+4. Perancangan Antarmuka
+5. Perancangan Data
+6. Perancangan Keamanan
+7. Lingkungan Implementasi dan Pengujian
+8. Fitur yang Direncanakan
+9. Lampiran
 
 ---
 
-## 1. Pendahuluan
+# 1. Pendahuluan
 
-### 1.1 Tujuan
+## 1.1 Tujuan
 
-Dokumen ini menjelaskan rancangan perangkat lunak **FinTrack** berdasarkan kebutuhan pada dokumen SKPL. Dokumen menjadi acuan bagi pengembang dalam implementasi dan bagi penguji dalam menyusun skenario pengujian.
+Dokumen Deskripsi Perancangan Perangkat Lunak (DPPL) ini menjelaskan rancangan teknis sistem FinTrack berdasarkan kebutuhan yang telah dijelaskan dalam dokumen SKPL. Dokumen ini mencakup rancangan arsitektur, modul, antarmuka, pengelolaan data, keamanan, serta lingkungan implementasi dan pengujian.
 
-### 1.2 Lingkup
+DPPL digunakan sebagai acuan dalam proses implementasi dan pengujian agar pengembangan sistem sesuai dengan kebutuhan yang telah ditentukan.
 
-Rancangan mencakup sembilan modul FinTrack: Manajemen User, Multi Dompet, Pemasukan, Pengeluaran, Kategori, Kontrol Pengeluaran Otomatis, Riwayat Transaksi, Visualisasi dan Pelaporan, serta Analisis Pengeluaran.
+## 1.2 Ruang Lingkup
 
-### 1.3 Definisi dan Singkatan
+FinTrack merupakan aplikasi pengelolaan keuangan pribadi yang membantu pengguna mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, mengatur anggaran berdasarkan kategori pengeluaran, serta memantau kondisi keuangan melalui dashboard dan laporan.
 
-| Istilah | Definisi |
+Fitur yang telah diimplementasikan meliputi autentikasi pengguna, dashboard, pengelolaan transaksi, dompet, kategori, anggaran, laporan, profil, dan notifikasi peringatan anggaran.
+
+Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rancangan pengembangan, tetapi belum diimplementasikan pada versi sistem yang didokumentasikan.
+
+## 1.3 Definisi dan Singkatan
+
+| Istilah | Keterangan |
 |---|---|
-| DPPL / SDD | Deskripsi Perancangan Perangkat Lunak / *Software Design Description* |
+| DPPL | Deskripsi Perancangan Perangkat Lunak |
 | SKPL | Spesifikasi Kebutuhan Perangkat Lunak |
-| OOP | *Object-Oriented Programming* |
-| ERD | *Entity Relationship Diagram* |
-| PK / FK / UK | *Primary Key* / *Foreign Key* / *Unique Key* |
-| Manager | Class yang mengelola koleksi objek (tambah, ubah, hapus) |
+| UI | User Interface |
+| JSP | JavaServer Pages |
+| Servlet | Komponen Java untuk menangani permintaan HTTP |
+| DAO | Data Access Object |
+| JDBC | Java Database Connectivity |
+| CRUD | Create, Read, Update, Delete |
+| BCrypt | Algoritma hashing untuk menyimpan password |
+| DBMS | Database Management System |
 
-### 1.4 Referensi
+# 2. Perancangan Arsitektur Perangkat Lunak
 
-- Dokumen SKPL FinTrack (`SKPL.md`), termasuk class diagram pada Lampiran 7.1
-- Proposal Tugas Besar FinTrack, Mata Kuliah ......................, Universitas Telkom Surabaya, 2026
-- IEEE Std 1016-2009, *Systems Design: Software Design Descriptions*
+## 2.1 Gambaran Arsitektur
 
----
+FinTrack menggunakan arsitektur aplikasi web dengan pemisahan antara antarmuka pengguna, pemrosesan aplikasi, dan penyimpanan data. Pengguna berinteraksi dengan aplikasi melalui browser. Permintaan diproses oleh komponen Java Servlet dan JSP, sedangkan akses ke database dilakukan menggunakan JDBC melalui pola DAO.
 
-## 2. Perancangan Arsitektur
-
-### 2.1 Gaya Arsitektur
-
-FinTrack memakai **arsitektur berlapis (*layered architecture*)** dengan pendekatan berorientasi objek, agar tanggung jawab tiap lapisan jelas dan mudah dikembangkan.
-
-```mermaid
-flowchart TB
-    subgraph PRES["Lapisan Presentasi (UI)"]
-        UI["Halaman: Login, Dasbor, Dompet, Transaksi,<br/>Kategori, Budget, Riwayat, Laporan, Analisis"]
-    end
-
-    subgraph BIZ["Lapisan Logika Bisnis (Domain)"]
-        direction LR
-        ENT["Entity<br/>User, Profile, AccountWallet,<br/>Transaction, Category, Budget, Notification"]
-        MGR["Manager<br/>WalletManager, IncomeManager,<br/>ExpenseManager, CategoryManager"]
-        SVC["Layanan<br/>Report, Analysis"]
-    end
-
-    subgraph DATA["Lapisan Data"]
-        DB[("Penyimpanan Data<br/>Database / berkas")]
-    end
-
-    UI --> MGR
-    UI --> SVC
-    MGR --> ENT
-    SVC --> ENT
-    MGR --> DB
-    SVC --> DB
-```
-
-### 2.2 Komponen Utama
-
-| Lapisan | Komponen | Tanggung Jawab |
-|---|---|---|
-| Presentasi | Halaman/form | Menerima input pengguna dan menampilkan hasil, peringatan, dan laporan |
-| Logika bisnis | Entity | Menyimpan state dan aturan tiap objek (misalnya `AccountWallet.updateBalance()`) |
-| Logika bisnis | Manager | Mengelola koleksi entity dan mengoordinasikan operasi lintas objek |
-| Logika bisnis | Report, Analysis | Menghitung ringkasan dan statistik dari transaksi |
-| Data | Penyimpanan | Menyimpan data secara persisten (SKPL-NF-010) |
-
-### 2.3 Keputusan Rancangan
-
-| No | Keputusan | Alasan |
-|---|---|---|
-| D-01 | Atribut sensitif (`password`, `balance`) dibuat `private` dan diakses lewat method | Memenuhi SKPL-NF-001 (*encapsulation*) |
-| D-02 | `AccountWallet` dan `Transaction` dijadikan *abstract class* dengan turunan | Menyatukan atribut umum dan memudahkan penambahan tipe baru (SKPL-NF-009) |
-| D-03 | `Transaction` mengimplementasikan interface `FinancialAction` | Menyeragamkan operasi `execute()` dan `rollback()` |
-| D-04 | Pengelolaan koleksi dipisah ke class Manager | Memisahkan logika entitas dan logika pengelolaan, sesuai prinsip *single responsibility* |
-| D-05 | Report dan Analysis dihitung dari data transaksi, tidak disimpan sebagai tabel | Menghindari data ganda dan inkonsistensi |
-| D-06 | Kata sandi disimpan dalam bentuk *hash* | Memenuhi SKPL-NF-002 |
-| D-07 | `threshold` disimpan sebagai pecahan 0 sampai 1 dari budget (misalnya 0,8 berarti 80%) | Mempermudah perbandingan dengan rasio penggunaan budget |
-
-### 2.4 Penerapan Pilar OOP
-
-| Pilar | Penerapan |
-|---|---|
-| Encapsulation | `User.password`, `User.email`, `AccountWallet.balance` bersifat private |
-| Inheritance | `AccountWallet` menurunkan `PhysicalWallet` dan `EWallet`; `Transaction` menurunkan `Income` dan `Expense` |
-| Abstraction | `AccountWallet` dan `Transaction` sebagai abstract class; `FinancialAction` sebagai interface |
-| Polymorphism | Method perhitungan saldo/total dioverride oleh class turunan dan dipanggil lewat tipe induk |
-
----
-
-## 3. Perancangan Rinci
-
-### 3.1 Class Diagram
-
-Class diagram lengkap per modul ada pada **SKPL Lampiran 7.1** (relasi: *association*, *aggregation*, *composition*). Berikut deskripsi tanggung jawab class-nya.
-
-| Class | Jenis | Tanggung Jawab | Modul |
-|---|---|---|---|
-| `User` | Entity | Akun pengguna: register, login, logout, edit profil | 1 |
-| `Profile` | Entity | Data profil (nama lengkap, telepon, alamat); komposisi dari `User` | 1 |
-| `AccountWallet` | Abstract | Induk dompet: id, nama, saldo, `updateBalance()` | 2 |
-| `PhysicalWallet` | Entity | Dompet tunai | 2 |
-| `EWallet` | Entity | Dompet digital, memiliki `providerName` | 2 |
-| `WalletManager` | Manager | Tambah, ubah, hapus dompet; hitung total saldo | 2 |
-| `Transaction` | Abstract | Induk transaksi: id, nominal, kategori, tanggal, catatan | 3, 4 |
-| `FinancialAction` | Interface | Kontrak `execute()` dan `rollback()` | 3, 4 |
-| `Income` | Entity | Transaksi pemasukan | 3 |
-| `IncomeManager` | Manager | Tambah, ubah, hapus pemasukan | 3 |
-| `Expense` | Entity | Transaksi pengeluaran | 4 |
-| `ExpenseManager` | Manager | Tambah, ubah, hapus pengeluaran | 4 |
-| `Category` | Entity | Kategori bertipe pemasukan atau pengeluaran | 5 |
-| `CategoryManager` | Manager | Tambah, ubah, hapus, dan filter kategori | 5 |
-| `Budget` | Entity | Batas anggaran dan threshold; `checkThreshold()` | 6 |
-| `Notification` | Entity | Pesan peringatan budget; `sendNotification()` | 6 |
-| `Report` | Layanan | Laporan harian, mingguan, bulanan | 8 |
-| `Analysis` | Layanan | Kategori terboros, rata-rata, persentase kategori | 9 |
-
-### 3.2 Sequence Diagram
-
-#### 3.2.1 Login (UC-02)
-
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant UI as Halaman Login
-    participant US as User
-    participant DB as Penyimpanan
-
-    U->>UI: Isi username dan kata sandi
-    UI->>US: login(username, password)
-    US->>DB: Ambil data akun berdasarkan username
-    DB-->>US: Data akun (password hash)
-    US->>US: Verifikasi password dengan hash
-    alt Kredensial valid
-        US-->>UI: true
-        UI-->>U: Tampilkan dasbor
-    else Kredensial tidak valid
-        US-->>UI: false
-        UI-->>U: Tampilkan pesan gagal login
-    end
-```
-
-#### 3.2.2 Catat Pengeluaran dan Peringatan Budget (UC-06, UC-09)
-
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant UI as Halaman Transaksi
-    participant EM as ExpenseManager
-    participant EX as Expense
-    participant W as AccountWallet
-    participant B as Budget
-    participant N as Notification
-
-    U->>UI: Isi nama, kategori, dompet, nominal, tanggal
-    UI->>EM: addExpense(data, source)
-    EM->>EX: createTransaction()
-    EM->>W: updateBalance(-nominal)
-    W-->>EM: Saldo diperbarui
-    EM->>B: checkThreshold()
-    alt Threshold atau budget terlampaui
-        B-->>EM: true
-        EM->>N: sendNotification()
-        N-->>UI: Tampilkan peringatan
-    else Masih aman
-        B-->>EM: false
-    end
-    EM-->>UI: Transaksi tersimpan
-    UI-->>U: Tampilkan konfirmasi
-```
-
-#### 3.2.3 Lihat Laporan (UC-11)
-
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant UI as Halaman Laporan
-    participant R as Report
-    participant T as Transaction
-    participant W as AccountWallet
-
-    U->>UI: Pilih jenis laporan dan rentang tanggal
-    UI->>R: generateDaily / generateWeekly / generateMonthly(accountID)
-    R->>T: showTransaction(accountID, startDate, endDate)
-    T-->>R: Daftar transaksi pada periode
-    R->>R: Hitung total pemasukan, total pengeluaran, saldo akhir
-    R->>W: calculateBalance()
-    W-->>R: Saldo dompet
-    R-->>UI: Ringkasan laporan
-    UI-->>U: Tampilkan laporan
-```
-
-### 3.3 Activity Diagram: Catat Pengeluaran
+Secara umum, alur arsitektur sistem adalah sebagai berikut:
 
 ```mermaid
 flowchart TD
-    A([Mulai]) --> B[Pilih menu tambah pengeluaran]
-    B --> C[Isi nama, kategori, dompet, nominal, tanggal]
-    C --> D{Input valid?}
-    D -- Tidak --> E[Tampilkan pesan kesalahan]
-    E --> C
-    D -- Ya --> F{Saldo dompet cukup?}
-    F -- Tidak --> G[Tampilkan peringatan atau tolak transaksi]
-    G --> C
-    F -- Ya --> H[Simpan transaksi]
-    H --> I[Kurangi saldo dompet]
-    I --> J{Threshold atau budget terlampaui?}
-    J -- Ya --> K[Tampilkan peringatan dan kirim notifikasi]
-    J -- Tidak --> L[Tampilkan konfirmasi]
-    K --> L
-    L --> M([Selesai])
+    A[Pengguna] --> B[Web Browser]
+    B --> C[Apache Tomcat]
+    C --> D[JSP dan HTML/CSS/Bootstrap]
+    D --> E[Java Servlet]
+    E --> F[DAO]
+    F --> G[JDBC]
+    G --> H[(MySQL Database)]
+    H --> G
+    G --> F
+    F --> E
+    E --> D
+    D --> B
 ```
 
-### 3.4 Perancangan Algoritma
+## 2.2 Komponen Arsitektur
 
-**a. Pembaruan saldo** (`AccountWallet.updateBalance(amount)`)
-
-```text
-balance <- balance + amount
-  - amount bernilai positif untuk pemasukan
-  - amount bernilai negatif untuk pengeluaran
-```
-
-Saat transaksi diedit, saldo dikoreksi dengan selisih nilai lama dan baru. Saat transaksi dihapus, saldo dikembalikan (`rollback()`).
-
-**b. Pemeriksaan threshold** (`Budget.checkThreshold()`)
-
-```text
-spent <- total pengeluaran pada periode budget (per kategori atau keseluruhan)
-ratio <- spent / budget
-jika ratio >= 1          -> status MELEBIHI  (peringatan, return true)
-jika ratio >= threshold  -> status MENDEKATI (peringatan, return true)
-selain itu               -> status AMAN      (return false)
-```
-
-**c. Persentase kategori** (`Analysis.categoryPercentage()`)
-
-```text
-untuk setiap kategori k:
-    persen(k) <- total pengeluaran kategori k / total pengeluaran periode x 100
-```
-
-**d. Kategori terboros dan rata-rata** (`largestCategory()`, `averageExpend()`)
-
-```text
-largestCategory <- kategori dengan total pengeluaran terbesar pada periode
-averageExpend   <- total pengeluaran periode / jumlah transaksi pengeluaran
-```
-
-**e. Net cash flow dan saldo akhir**
-
-```text
-netCashFlow <- total pemasukan periode - total pengeluaran periode
-```
-
----
-
-## 4. Perancangan Data
-
-### 4.1 Entity Relationship Diagram
-
-```mermaid
-erDiagram
-    USERS ||--o| PROFILES : memiliki
-    USERS ||--|{ WALLETS : memiliki
-    USERS ||--o{ CATEGORIES : membuat
-    USERS ||--o{ BUDGETS : menetapkan
-    USERS ||--o{ NOTIFICATIONS : menerima
-    WALLETS ||--o{ TRANSACTIONS : mencatat
-    CATEGORIES ||--o{ TRANSACTIONS : mengelompokkan
-    CATEGORIES |o--o{ BUDGETS : dibatasi
-    BUDGETS ||--o{ NOTIFICATIONS : memicu
-
-    USERS {
-        int user_id PK
-        string username UK
-        string email UK
-        string password_hash
-    }
-    PROFILES {
-        int profile_id PK
-        int user_id FK
-        string full_name
-        string phone_number
-        string address
-    }
-    WALLETS {
-        int account_id PK
-        int user_id FK
-        string account_name
-        string wallet_type
-        string provider_name
-        double balance
-    }
-    CATEGORIES {
-        int category_id PK
-        int user_id FK
-        string name
-        string type
-    }
-    TRANSACTIONS {
-        int transaction_id PK
-        int account_id FK
-        int category_id FK
-        string transaction_type
-        string name
-        double amount
-        date date
-        string note
-    }
-    BUDGETS {
-        int budget_id PK
-        int user_id FK
-        int category_id FK
-        double amount
-        double threshold
-        date period_start
-        date period_end
-    }
-    NOTIFICATIONS {
-        int notification_id PK
-        int user_id FK
-        int budget_id FK
-        string message
-        date date
-    }
-```
-
-### 4.2 Pemetaan Class ke Tabel
-
-| Class | Tabel | Catatan |
+| Komponen | Teknologi | Tanggung Jawab |
 |---|---|---|
-| `User` | `USERS` | `password` disimpan sebagai `password_hash` |
-| `Profile` | `PROFILES` | Satu profil per pengguna |
-| `AccountWallet`, `PhysicalWallet`, `EWallet` | `WALLETS` | Pewarisan dipetakan dengan kolom `wallet_type` (`PHYSICAL` atau `EWALLET`); `provider_name` terisi untuk e-wallet |
-| `Transaction`, `Income`, `Expense` | `TRANSACTIONS` | Pewarisan dipetakan dengan kolom `transaction_type` (`INCOME` atau `EXPENSE`) |
-| `Category` | `CATEGORIES` | `type` bernilai pemasukan atau pengeluaran |
-| `Budget` | `BUDGETS` | `category_id` kosong (NULL) berarti budget total |
-| `Notification` | `NOTIFICATIONS` | Terkait budget yang terlampaui |
-| `Report`, `Analysis` | (tidak ada tabel) | Dihitung dari `TRANSACTIONS` (keputusan D-05) |
+| Client | Google Chrome | Menampilkan aplikasi dan menerima interaksi pengguna |
+| Presentation Layer | JSP, HTML, CSS, Bootstrap | Menampilkan halaman dan komponen antarmuka |
+| Application Layer | Java Servlet | Memproses permintaan dan menjalankan logika aplikasi |
+| Data Access Layer | DAO dan JDBC | Mengelola komunikasi antara aplikasi dan database |
+| Database Layer | MySQL | Menyimpan data pengguna dan aktivitas keuangan |
+| Web Server | Apache Tomcat | Menjalankan aplikasi web Java |
 
-### 4.3 Aturan Integritas
+## 2.3 Alur Komunikasi Sistem
 
-- Menghapus dompet atau kategori yang masih dipakai transaksi harus ditolak atau disertai konfirmasi (tentukan perilaku final).
-- Nominal transaksi harus lebih dari nol.
-- `threshold` bernilai antara 0 dan 1.
-- `username` dan `email` bersifat unik.
+1. Pengguna mengakses halaman FinTrack melalui browser.
+2. Browser mengirimkan permintaan HTTP kepada Apache Tomcat.
+3. Servlet menerima permintaan dan menjalankan proses sesuai kebutuhan.
+4. Apabila membutuhkan data, Servlet berinteraksi dengan kelas DAO.
+5. DAO menjalankan perintah SQL melalui JDBC.
+6. MySQL memproses permintaan dan mengembalikan hasilnya.
+7. Hasil pemrosesan diteruskan kepada halaman JSP untuk ditampilkan kepada pengguna.
 
----
+# 3. Perancangan Modul
 
-## 5. Perancangan Antarmuka
+## 3.1 Modul Autentikasi
 
-### 5.1 Daftar Halaman
+Modul autentikasi bertanggung jawab dalam proses registrasi, login, dan logout pengguna.
 
-| No | Halaman | Fungsi | Use Case |
-|---|---|---|---|
-| 1 | Registrasi | Membuat akun baru | UC-01 |
-| 2 | Login | Masuk ke sistem | UC-02 |
-| 3 | Dasbor | Total saldo, ringkasan transaksi terbaru, status budget | UC-04, UC-11 |
-| 4 | Profil | Lihat dan ubah profil | UC-03 |
-| 5 | Dompet | Daftar dompet, tambah, ubah, hapus, sembunyikan saldo | UC-04 |
-| 6 | Tambah/Ubah Transaksi | Form pemasukan dan pengeluaran | UC-05, UC-06 |
-| 7 | Kategori | Kelola kategori pemasukan dan pengeluaran | UC-07 |
-| 8 | Budget | Atur budget total, budget kategori, dan threshold | UC-08 |
-| 9 | Notifikasi | Daftar peringatan budget | UC-09 |
-| 10 | Riwayat Transaksi | Daftar transaksi dengan filter | UC-10 |
-| 11 | Laporan | Laporan harian, mingguan, bulanan | UC-11 |
-| 12 | Analisis | Kategori terboros, rata-rata, persentase kategori | UC-12 |
+**Fungsi utama:**
+- Mendaftarkan akun pengguna.
+- Memvalidasi data registrasi.
+- Melakukan login menggunakan email atau username dan password.
+- Membuat session setelah login berhasil.
+- Mengakhiri session ketika pengguna melakukan logout.
+- Membatasi akses halaman tertentu bagi pengguna yang belum login.
 
-### 5.2 Alur Navigasi
+**Perancangan keamanan password:**
 
-```mermaid
-flowchart LR
-    REG[Registrasi] --> LOG[Login]
-    LOG --> DASH[Dasbor]
-    DASH --> PRF[Profil]
-    DASH --> WAL[Dompet]
-    DASH --> TRX[Tambah/Ubah Transaksi]
-    DASH --> CAT[Kategori]
-    DASH --> BUD[Budget]
-    DASH --> NOT[Notifikasi]
-    DASH --> HIS[Riwayat]
-    DASH --> REP[Laporan]
-    DASH --> ANA[Analisis]
-    TRX -.->|threshold terlampaui| NOT
-    DASH --> OUT[Logout]
-    OUT --> LOG
+Password tidak disimpan dalam bentuk teks biasa. Sistem menggunakan BCrypt untuk menghasilkan hash password dengan cost factor 12.
+
+```java
+String hashedPassword = BCrypt.hashpw(
+    user.getPassword(),
+    BCrypt.gensalt(12)
+);
 ```
 
-### 5.3 Rancangan Layar Utama
+Pada proses login, password yang dimasukkan pengguna diverifikasi menggunakan `BCrypt.checkpw()` terhadap hash yang tersimpan di database.
 
-*Tambahkan gambar mockup (misalnya dari Figma) ke `docs/img/` lalu tautkan di sini.* Elemen minimal tiap layar:
+## 3.2 Modul Dashboard
 
-| Layar | Elemen Utama |
+Modul dashboard menampilkan ringkasan kondisi keuangan pengguna.
+
+Informasi yang ditampilkan meliputi:
+- Total Balance.
+- Total Earnings.
+- Total Spending.
+- Spending Overview.
+- Recent Activity.
+- Highest Spending Category.
+- Average Expenses.
+- Category Breakdown.
+- Transaction Overview tahunan.
+
+Data dashboard diperoleh dari transaksi dan dompet yang dimiliki pengguna. Dashboard bulanan menampilkan data berdasarkan bulan berjalan secara otomatis.
+
+## 3.3 Modul Transaksi
+
+Modul transaksi digunakan untuk mencatat dan mengelola pemasukan serta pengeluaran pengguna.
+
+**Data transaksi:**
+
+| Atribut | Keterangan |
 |---|---|
-| Dasbor | Total saldo (dengan tombol sembunyikan/tampilkan), daftar dompet, 5 transaksi terakhir, indikator budget |
-| Form transaksi | Nama, kategori (dropdown), dompet (dropdown), nominal, tanggal, catatan, tombol simpan |
-| Riwayat | Filter tanggal, kategori, dompet, jenis; daftar transaksi; ringkasan net cash flow |
-| Laporan | Pilihan periode, total pemasukan, total pengeluaran, saldo akhir, grafik persentase pengeluaran |
+| Transaction Name | Nama transaksi |
+| Amount | Nominal transaksi |
+| Transaction Date | Tanggal transaksi |
+| Category | Kategori transaksi |
+| Wallet | Dompet yang digunakan |
+| Type | Income atau Expense |
+| Description | Deskripsi atau catatan |
 
-### 5.4 Pesan Sistem
+**Operasi modul:**
+- Menambahkan transaksi.
+- Menampilkan riwayat transaksi.
+- Menghapus transaksi.
+- Mencari transaksi berdasarkan nama.
+- Menyaring transaksi berdasarkan jenis Income atau Expense.
+- Mengurutkan transaksi berdasarkan nama, waktu terbaru, waktu terlama, nominal tertinggi, dan nominal terendah.
 
-| Kondisi | Pesan |
+Transaksi yang ditambahkan atau dihapus akan memengaruhi saldo dompet secara otomatis. Sistem tidak menyediakan fungsi untuk mengubah transaksi yang sudah tersimpan.
+
+## 3.4 Modul Dompet
+
+Modul dompet digunakan untuk mengelola beberapa sumber penyimpanan uang milik pengguna.
+
+**Jenis dompet:**
+- E-Wallet / Digital.
+- Physical Card / Cash.
+
+**Atribut dompet:**
+
+| Atribut | Keterangan |
 |---|---|
-| Login gagal | "Username atau kata sandi salah." |
-| Registrasi dengan data yang sudah ada | "Email atau username sudah terdaftar." |
-| Mendekati threshold | "Pengeluaran kategori [nama] sudah mencapai [x]% dari budget." |
-| Melebihi budget | "Budget kategori [nama] telah terlampaui." |
-| Saldo tidak cukup | "Saldo dompet tidak mencukupi." |
+| Wallet Name | Nama dompet |
+| Account Number / Phone Number | Nomor rekening atau nomor telepon |
+| Wallet Type | Jenis dompet |
+| Provider Name | Nama penyedia |
+| Initial Balance | Saldo awal |
 
----
+**Operasi modul:**
+- Menambahkan dompet.
+- Melihat daftar dompet.
+- Mengubah informasi dompet.
+- Menghapus dompet.
+- Mengubah saldo dompet secara langsung.
 
-## 6. Keterlacakan terhadap SKPL
+Saldo dompet diperbarui berdasarkan transaksi yang dilakukan. Pengguna juga dapat mengubah saldo secara manual tanpa membuat transaksi baru. Penghapusan dompet turut menghapus riwayat transaksi yang terkait dengan dompet tersebut.
 
-| Modul | Kebutuhan SKPL | Class | Diagram Rancangan | Halaman |
-|---|---|---|---|---|
-| 1. Manajemen User | F-001 sampai F-006 | User, Profile | 3.2.1 | 1, 2, 4 |
-| 2. Multi Dompet | F-007 sampai F-012 | AccountWallet, PhysicalWallet, EWallet, WalletManager | 3.1 | 3, 5 |
-| 3. Pemasukan | F-013 sampai F-015 | Transaction, Income, IncomeManager | 3.1 | 6 |
-| 4. Pengeluaran | F-016 sampai F-019 | Transaction, Expense, ExpenseManager | 3.2.2, 3.3 | 6 |
-| 5. Kategori | F-020 sampai F-023 | Category, CategoryManager | 3.1 | 7 |
-| 6. Kontrol Pengeluaran | F-024 sampai F-028 | Budget, Notification | 3.2.2, 3.4b | 8, 9 |
-| 7. Riwayat | F-029 sampai F-034 | Transaction, AccountWallet, Category | 3.4e | 10 |
-| 8. Pelaporan | F-035 sampai F-041 | Report | 3.2.3, 3.4e | 11 |
-| 9. Analisis | F-042 sampai F-044 | Analysis | 3.4c, 3.4d | 12 |
+## 3.5 Modul Kategori
 
-Kebutuhan nonfungsional: NF-001 sampai NF-004 dipenuhi oleh D-01 dan D-06; NF-008 dan NF-009 oleh D-02 dan D-04; NF-010 oleh lapisan data (bagian 4).
+Modul kategori digunakan untuk mengelompokkan transaksi berdasarkan jenis pemasukan dan pengeluaran.
 
----
+Kategori terdiri atas kategori bawaan sistem dan kategori yang dibuat oleh pengguna.
 
-## 7. Keputusan Terbuka
+**Operasi modul:**
+- Menampilkan kategori.
+- Menambahkan kategori pribadi.
+- Mengubah kategori pribadi.
+- Menghapus kategori pribadi.
 
-1. **Teknologi:** bahasa pemrograman, platform (desktop/web/mobile), dan jenis penyimpanan (database atau berkas) belum ditetapkan. Lengkapi bagian 2 dan 4 setelah diputuskan.
-2. **Kepemilikan kategori:** pada class diagram, `CategoryManager` tidak terhubung ke `User`. Rancangan ini menambahkan `user_id` pada `CATEGORIES` agar tiap pengguna memiliki kategori sendiri. Konfirmasi keputusan ini.
-3. **Budget per kategori:** class `Budget` memuat `totalBudget` dan `categoryBudget` sekaligus. Pada tabel, keduanya dipisah menjadi baris-baris berbeda (`category_id` NULL untuk budget total). Sesuaikan class diagram jika ingin konsisten.
-4. **Perilaku saldo tidak cukup** (SKPL-F-019): tolak transaksi atau beri konfirmasi.
-5. **Penghapusan dompet atau kategori yang sudah dipakai** (bagian 4.3): tolak, atau pindahkan transaksinya.
-6. **Transfer antar dompet:** belum dirancang karena belum ada di class diagram. Jika ditambahkan di SKPL, tambahkan class dan sequence diagram-nya di sini.
+Kategori pribadi hanya dapat dilihat dan dikelola oleh pemiliknya. Apabila kategori dihapus, nama kategori tersebut tetap ditampilkan pada riwayat transaksi yang sebelumnya menggunakan kategori tersebut.
 
----
+## 3.6 Modul Budget Management
 
-## Riwayat Revisi
+Modul Budget Management digunakan untuk mengatur batas anggaran pengeluaran berdasarkan kategori dan periode bulanan.
 
-| Versi | Tanggal | Perubahan | Penulis |
-|---|---|---|---|
-| 1.0 | 2026 | Draf awal berdasarkan SKPL dan class diagram | Tim FinTrack |
+**Operasi modul:**
+- Membuat anggaran.
+- Menampilkan anggaran.
+- Mengubah anggaran.
+- Menghapus anggaran.
+- Mengatur Warning Threshold.
+- Menampilkan peringatan ketika penggunaan anggaran mencapai ambang batas.
+
+Satu kategori pengeluaran hanya dapat memiliki satu anggaran dalam periode bulan yang sama. Penggunaan anggaran dihitung berdasarkan transaksi pengeluaran yang sesuai dengan kategori dan periode anggaran.
+
+Peringatan anggaran disimpan pada halaman notifikasi dan dapat ditandai sebagai telah dibaca atau dihapus oleh pengguna.
+
+## 3.7 Modul Laporan dan Ekspor Data
+
+Modul laporan digunakan untuk membantu pengguna melihat informasi keuangan berdasarkan data transaksi.
+
+Sistem menyediakan fitur ekspor riwayat transaksi ke dalam format Excel (`.xlsx`).
+
+Kolom pada file hasil ekspor meliputi:
+
+1. Tanggal.
+2. Waktu.
+3. Kategori.
+4. Nama Transaksi.
+5. Tipe.
+6. Nominal.
+7. Catatan.
+
+File diunduh langsung ke perangkat pengguna dan mencakup seluruh riwayat transaksi.
+
+## 3.8 Modul Profil dan Pengaturan Akun
+
+Modul profil digunakan untuk menampilkan dan memperbarui informasi akun pengguna.
+
+Informasi yang dapat dikelola meliputi:
+- Nama lengkap.
+- Username.
+- Email.
+- Nomor telepon.
+- Alamat.
+- Password.
+
+Sistem menggunakan avatar bawaan dan tidak menyediakan fitur unggah foto profil.
+
+## 3.9 Modul Notifikasi
+
+Modul notifikasi menangani pemberitahuan aktivitas pengguna dan peringatan anggaran.
+
+Terdapat dua bentuk notifikasi:
+
+1. **Toast Notification:** pemberitahuan sementara yang muncul ketika pengguna melakukan aktivitas tertentu, seperti login atau menambahkan transaksi.
+2. **Budget Warning Notification:** notifikasi yang tersimpan pada halaman notifikasi ketika penggunaan anggaran mencapai Warning Threshold.
+
+Notifikasi peringatan anggaran dapat dibaca kembali setelah pengguna berpindah halaman atau melakukan login kembali.
+
+# 4. Perancangan Antarmuka
+
+## 4.1 Antarmuka Pengguna
+
+Antarmuka FinTrack dirancang sebagai aplikasi web dengan tampilan desktop. Perancangan visual dilakukan menggunakan Figma dengan ukuran desain 1440 × 1024 piksel.
+
+Implementasi antarmuka menggunakan:
+- HTML untuk struktur halaman.
+- CSS untuk pengaturan tampilan.
+- Bootstrap 5.3.0 untuk komponen dan tata letak.
+- JSP untuk menampilkan data dinamis dari sisi server.
+
+## 4.2 Halaman Aplikasi
+
+| Halaman | Fungsi |
+|---|---|
+| Register | Pendaftaran akun baru |
+| Login | Autentikasi pengguna |
+| Dashboard | Menampilkan ringkasan keuangan |
+| Transactions | Mengelola dan melihat riwayat transaksi |
+| Wallets | Mengelola dompet pengguna |
+| Categories | Mengelola kategori transaksi |
+| Budget | Mengelola anggaran bulanan |
+| Reports | Menampilkan laporan keuangan |
+| Profile | Menampilkan dan mengubah informasi akun |
+| Notifications | Menampilkan peringatan anggaran |
+
+## 4.3 Antarmuka Eksternal
+
+FinTrack dijalankan melalui browser dan berkomunikasi dengan server aplikasi menggunakan protokol HTTP. Server aplikasi berkomunikasi dengan MySQL melalui JDBC.
+
+# 5. Perancangan Data
+
+## 5.1 Gambaran Umum Database
+
+FinTrack menggunakan MySQL 8.0.30 sebagai sistem manajemen basis data. Database menyimpan informasi akun, dompet, transaksi, kategori, anggaran, dan notifikasi pengguna.
+
+Akses database dilakukan menggunakan JDBC melalui kelas DAO.
+
+## 5.2 Rancangan Entitas
+
+Entitas utama yang digunakan dalam sistem meliputi:
+
+| Entitas | Deskripsi |
+|---|---|
+| Users | Menyimpan informasi akun pengguna |
+| Wallets | Menyimpan informasi dompet pengguna |
+| Transactions | Menyimpan data transaksi pemasukan dan pengeluaran |
+| Categories | Menyimpan kategori transaksi |
+| Budgets | Menyimpan anggaran berdasarkan kategori dan periode |
+| Notifications | Menyimpan notifikasi peringatan anggaran |
+
+**Catatan:** Struktur tabel, atribut, primary key, foreign key, dan relasi antartabel akan disesuaikan dengan struktur database terbaru.
+
+## 5.3 Entity Relationship Diagram
+
+TODO: Masukkan ERD terbaru berdasarkan struktur database aktual dari HeidiSQL.
+
+## 5.4 Struktur Tabel Database
+
+TODO: Lengkapi nama tabel, atribut, tipe data, primary key, foreign key, dan constraint berdasarkan hasil ekspor struktur database.
+
+# 6. Perancangan Keamanan
+
+## 6.1 Keamanan Password
+
+Sistem menggunakan BCrypt untuk melakukan hashing password sebelum disimpan ke database. Verifikasi password dilakukan menggunakan fungsi `BCrypt.checkpw()`.
+
+## 6.2 Validasi Input
+
+Sistem melakukan validasi data pada sisi server sebelum data diproses atau disimpan ke database. Validasi diterapkan pada masukan pengguna, seperti data registrasi, transaksi, dompet, kategori, dan anggaran.
+
+## 6.3 Pencegahan SQL Injection
+
+Sistem menggunakan `PreparedStatement` pada proses pengaksesan database. Parameter query diberikan melalui binding parameter, sehingga nilai masukan pengguna tidak langsung digabungkan ke dalam perintah SQL.
+
+Contoh penerapan pada proses autentikasi:
+
+```java
+String sql = "SELECT * FROM Users WHERE email = ? OR username = ?";
+PreparedStatement stmt = conn.prepareStatement(sql);
+
+stmt.setString(1, emailOrUsername);
+stmt.setString(2, emailOrUsername);
+```
+
+## 6.4 Pengelolaan Session
+
+Setelah login berhasil, sistem membuat `HttpSession` dan menyimpan objek pengguna pada atribut session dengan nama `user`.
+
+Session digunakan untuk mengidentifikasi pengguna yang sedang login dan membatasi akses terhadap halaman yang memerlukan autentikasi. Proses logout mengakhiri session pengguna.
+
+# 7. Lingkungan Implementasi dan Pengujian
+
+## 7.1 Lingkungan Pengembangan
+
+| Komponen | Teknologi / Versi |
+|---|---|
+| Sistem Operasi | Windows 11 |
+| IDE | Apache NetBeans |
+| Bahasa Pemrograman | Java |
+| Target Kompilasi Java | Java 8 |
+| JDK Runtime Aktif | OpenJDK 25.0.2 Temurin |
+| Backend | Java Servlet dan JSP |
+| Frontend | HTML, CSS, Bootstrap 5.3.0 |
+| Build Tool | Apache Maven |
+| Web Server | Apache Tomcat 8.5.96 |
+| Database | MySQL 8.0.30 |
+| Database Connector | MySQL Connector/J 8.3.0 |
+| Database Management Tool | HeidiSQL |
+| Database Server Management | XAMPP Control Panel |
+| Browser | Google Chrome |
+| Version Control | Git dan GitHub |
+
+## 7.2 Dependensi Aplikasi
+
+Dependensi utama yang digunakan berdasarkan konfigurasi `pom.xml` meliputi:
+
+| Library | Versi | Kegunaan |
+|---|---|---|
+| MySQL Connector/J | 8.3.0 | Koneksi aplikasi dengan MySQL |
+| Java EE Web API | 7.0 | Dukungan API aplikasi web Java |
+| jBCrypt | 0.4 | Hashing dan verifikasi password |
+| JSTL | 1.2 | Tag library pada JSP |
+| Google GenAI | 1.72.0 | Dependensi yang tercantum dalam proyek; fitur AI belum diimplementasikan |
+
+## 7.3 Metode Pengujian
+
+Pengujian dilakukan secara manual melalui browser dengan mencoba berbagai skenario penggunaan aplikasi.
+
+Pengujian mencakup:
+- Pengujian registrasi dan login.
+- Pengujian validasi input.
+- Pengujian penambahan dan penghapusan transaksi.
+- Pengujian perubahan saldo dompet.
+- Pengujian pengelolaan kategori.
+- Pengujian pengelolaan anggaran.
+- Pengujian laporan dan ekspor Excel.
+- Pengujian profil dan notifikasi.
+
+Hasil pengujian dicatat berdasarkan kondisi yang diharapkan dan hasil aktual aplikasi.
+
+# 8. Fitur yang Direncanakan
+
+Bagian ini menjelaskan fitur yang telah masuk dalam rancangan pengembangan, tetapi belum diimplementasikan pada versi FinTrack yang didokumentasikan.
+
+## 8.1 AI Budget Recommendation
+
+Fitur AI Budget Recommendation dirancang untuk memberikan rekomendasi anggaran berdasarkan kondisi keuangan pengguna.
+
+Alur penggunaan yang direncanakan:
+
+1. Pengguna membuka fitur rekomendasi anggaran.
+2. Pengguna memilih kategori pengeluaran yang ingin dianalisis.
+3. Sistem menggunakan informasi kondisi keuangan pengguna sebagai masukan analisis.
+4. AI menghasilkan rekomendasi anggaran dan analisis kebiasaan pengeluaran.
+5. Pengguna dapat memilih rekomendasi yang ingin diterapkan ke Budget Management.
+
+Rekomendasi yang direncanakan meliputi nominal anggaran, analisis kebiasaan pengeluaran, serta saran penghematan berdasarkan kondisi keuangan pengguna.
+
+## 8.2 E-Toll Card Shop
+
+E-Toll Card Shop dirancang sebagai fitur pembelian kartu e-toll melalui aplikasi FinTrack.
+
+Produk yang direncanakan mencakup:
+- Mandiri e-money.
+- BRIZZI.
+- BCA Flazz.
+- BNI TapCash.
+
+Fitur yang direncanakan meliputi:
+- Melihat produk dan variasi desain kartu.
+- Menambahkan produk ke Favorites.
+- Menambahkan produk ke keranjang.
+- Mengatur jumlah produk dan memilih produk yang akan dibeli.
+- Melakukan checkout.
+- Mengisi alamat pengiriman.
+- Melakukan pembayaran melalui Midtrans.
+- Melihat status pesanan dan nomor resi pengiriman.
+
+Status pesanan yang direncanakan adalah Menunggu Pembayaran, Diproses, Dikirim, dan Selesai. Status pembayaran dikelola secara terpisah dari status pesanan.
+
+# 9. Lampiran
+
+## 9.1 Daftar Pekerjaan yang Masih Perlu Dilengkapi
+
+| No. | Bagian | Keterangan |
+|---|---|---|
+| 1 | ERD | TODO: Menggunakan ERD terbaru |
+| 2 | Struktur tabel | TODO: Disesuaikan dengan database aktual |
+| 3 | Relasi database | TODO: Memastikan primary key dan foreign key |
+| 4 | Diagram modul | TODO: Disesuaikan dengan struktur kode |
+| 5 | Diagram aktivitas | TODO: Ditambahkan jika diperlukan |
+| 6 | Dokumentasi pengujian | TODO: Melengkapi hasil pengujian aktual |
+
+## 9.2 Referensi Dokumen
+
+1. Dokumen Spesifikasi Kebutuhan Perangkat Lunak (SKPL) FinTrack.
+2. Dokumentasi kode sumber aplikasi FinTrack.
+3. Dokumentasi konfigurasi proyek pada `pom.xml`.
+4. Struktur database MySQL FinTrack.
+5. Dokumentasi rancangan antarmuka FinTrack pada Figma.
