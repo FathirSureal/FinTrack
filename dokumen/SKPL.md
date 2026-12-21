@@ -1,16 +1,14 @@
-# SPESIFIKASI KEBUTUHAN PERANGKAT LUNAK (SKPL)
+# Spesifikasi Kebutuhan Perangkat Lunak (SKPL)
 
 ## FinTrack: Personal Finance Management System
 
-| | |
-|---|---|
-| **Mata Kuliah** | Implementasi dan Pengujian Perangkat Lunak |
-| **Program Studi** | Informatika, Direktorat Kampus Surabaya, Universitas Telkom |
-| **Dosen Pengampu** | Daud Muhajir, S.Kom., M.Kom. |
-| **Versi Dokumen** | 1.0 |
-| **Tahun** | 2026 |
+**Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
+**Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
+**Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
+**Versi Dokumen:** 1.0  
+**Tahun:** 2026
 
-**Anggota Tim**
+### Anggota Kelompok
 
 | No. | Nama | NIM |
 |---|---|---|
@@ -22,15 +20,24 @@
 
 ---
 
-## Daftar Isi
+## Riwayat Perubahan Dokumen
 
-1. [Pendahuluan](#1-pendahuluan)
-2. [Deskripsi Umum](#2-deskripsi-umum)
-3. [Kebutuhan Fungsional](#3-kebutuhan-fungsional)
-4. [Kebutuhan Antarmuka Eksternal](#4-kebutuhan-antarmuka-eksternal)
-5. [Kebutuhan Nonfungsional](#5-kebutuhan-nonfungsional)
-6. [Kebutuhan Data](#6-kebutuhan-data)
-7. [Lampiran](#7-lampiran)
+| Versi | Tanggal | Deskripsi Perubahan | Penulis |
+|---|---|---|---|
+| 1.0 |  5 November 2026 | Pembuatan dokumen awal SKPL FinTrack. | Kelompok FinTrack |
+| 1.1 | - | Belum ada revisi. | - |
+
+---
+
+# Daftar Isi
+
+1. Pendahuluan
+2. Deskripsi Umum
+3. Kebutuhan Fungsional
+4. Kebutuhan Antarmuka Eksternal
+5. Kebutuhan Nonfungsional
+6. Kebutuhan Data
+7. Lampiran
 
 ---
 

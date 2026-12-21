@@ -3,9 +3,7 @@
 ## FinTrack: Personal Finance Management System
 
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
-**Program Studi:** S1 Informatika  
-**Direktorat Kampus:** Surabaya  
-**Universitas:** Universitas Telkom  
+**Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
 **Versi Dokumen:** 1.0  
 **Tahun:** 2026
@@ -19,6 +17,15 @@
 | 3 | A'ilah Nailul Fa'izah | 103072400042 |
 | 4 | Julio Chrysanto Tanlain | 103072400110 |
 | 5 | Misael Arafian Fonataba | 103072400017 |
+
+---
+
+## Riwayat Perubahan Dokumen
+
+| Versi | Tanggal | Deskripsi Perubahan | Penulis |
+|---|---|---|---|
+| 1.0 | 6 November 2026 | Pembuatan dokumen awal DPPL FinTrack. | Kelompok FinTrack |
+| 1.1 | - | Belum ada revisi. | - |
 
 ---
 
