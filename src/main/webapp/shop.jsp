@@ -41,6 +41,7 @@
         .shop-photo.is-ready { display: block; }
         .shop-photo.is-ready + .shop-emoney-card { display: none; }
         .shop-cart-add:disabled { opacity: .45; cursor: not-allowed; }
+        .trx-overlap-container.shop-overlap { margin-top: -2.4rem; }
     </style>
 </head>
 
@@ -84,7 +85,7 @@
     </div>
 
     <!-- MAIN CONTENT -->
-    <div class="container trx-overlap-container mb-5">
+    <div class="container trx-overlap-container mb-5 ${empty panel and empty selected ? 'shop-overlap' : ''}">
 
         <c:if test="${not empty shopMessage}">
             <div id="shopMessage" data-failed="${shopFailed eq true}" role="status"
