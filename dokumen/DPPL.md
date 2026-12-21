@@ -25,7 +25,7 @@
 | Versi | Tanggal | Deskripsi Perubahan | Penulis |
 |---|---|---|---|
 | 1.0 | 6 November 2026 | Pembuatan dokumen awal DPPL FinTrack. | Kelompok FinTrack |
-| 1.1 | - | Belum ada revisi. | - |
+| 1.1 | 21 Desember 2026 | Pembaruan perancangan database, meliputi ERD terbaru, struktur tabel, atribut, primary key, foreign key, dan relasi antartabel. | Kelompok FinTrack |
 
 ---
 
@@ -330,26 +330,268 @@ Akses database dilakukan menggunakan JDBC melalui kelas DAO.
 
 ## 5.2 Rancangan Entitas
 
-Entitas utama yang digunakan dalam sistem meliputi:
+Database FinTrack terdiri atas 20 tabel yang mendukung pengelolaan akun, profil, dompet, transaksi, kategori, anggaran, notifikasi, laporan, analisis keuangan, serta fitur kartu e-toll. Tabel-tabel terrsebut dikelompokkan berdasarkan fungsi sebagai berikut:
 
-| Entitas | Deskripsi |
+| Kelompok | Tabel |
 |---|---|
-| Users | Menyimpan informasi akun pengguna |
-| Wallets | Menyimpan informasi dompet pengguna |
-| Transactions | Menyimpan data transaksi pemasukan dan pengeluaran |
-| Categories | Menyimpan kategori transaksi |
-| Budgets | Menyimpan anggaran berdasarkan kategori dan periode |
-| Notifications | Menyimpan notifikasi peringatan anggaran |
-
-**Catatan:** Struktur tabel, atribut, primary key, foreign key, dan relasi antartabel akan disesuaikan dengan struktur database terbaru.
+| Pengguna dan dompet | `users`, `profiles`, `account_wallets`, `physical_wallet`, `ewallet` |
+| Keuangan pribadi | `categories`, `transactions`, `budgets`, `notifications`, `reports`, `analysis`, `analysis_category_percentage` |
+| Toko kartu e-toll | `banks`, `products`, `favorites`, `carts`, `cart_details`, `sales`, `sale_details`, `shop_payments` |
 
 ## 5.3 Entity Relationship Diagram
 
-TODO: Masukkan ERD terbaru berdasarkan struktur database aktual dari HeidiSQL.
+ERD FinTrack menggambarkan 20 entitas beserta trribut dan hubungan antartabel dengan diagram yang mencakup entitas pengguna dan dompet, transakse dan anggaran, laporan dan analisis, serta katalog dan transaksi pembelan pada fitur toko kartu e-toll.
+
+**Gambar 5.1 Entity Relationship Diagram (ERD) FinTrack**
+
+![Entity Relationship Diagram FinTrack](images/ERD_FinTrack.svg)
 
 ## 5.4 Struktur Tabel Database
 
-TODO: Lengkapi nama tabel, atribut, tipe data, primary key, foreign key, dan constraint berdasarkan hasil ekspor struktur database.
+Struktur berikut disusun berdasarkan perintah `CREATE TABLE` pada file SQL terbaru. Tipe data ditulis sesuai definisi database. Penanda PK menunjukkan primary key, sedangkan FK menunjukkan foreign key. UNIQUE menunjukkan atribut atau kombinasi atribut yang memiliki batasan nilai unik.
+
+### 5.4.1 Tabel `users`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `user_id` | `int` | PK |
+| `username` | `varchar(100)` | — |
+| `email` | `varchar(30)` | UNIQUE |
+| `password` | `varchar(255)` | — |
+
+### 5.4.2 Tabel `profiles`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `profile_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id, UNIQUE |
+| `full_name` | `varchar(50)` | — |
+| `phone_number` | `varchar(30)` | — |
+| `address` | `varchar(30)` | — |
+
+### 5.4.3 Tabel `categories`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `category_id` | `int` | PK |
+| `name` | `varchar(50)` | bagian UNIQUE gabungan |
+| `type` | `enum('income','expense')` | bagian UNIQUE gabungan |
+
+### 5.4.4 Tabel `account_wallets`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `account_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id |
+| `account_name` | `varchar(100)` | — |
+| `balance` | `decimal(18,2)` | — |
+
+### 5.4.5 Tabel `physical_wallet`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `account_id` | `int` | PK, FK → account_wallets.account_id |
+| `account_number` | `varchar(20)` | — |
+| `provider_name` | `varchar(50)` | — |
+
+### 5.4.6 Tabel `ewallet`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `account_id` | `int` | PK, FK → account_wallets.account_id, bagian UNIQUE gabungan |
+| `provider_name` | `varchar(50)` | bagian UNIQUE gabungan |
+| `account_number` | `varchar(20)` | bagian UNIQUE gabungan |
+
+### 5.4.7 Tabel `transactions`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `transaction_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id |
+| `account_id` | `int` | FK → account_wallets.account_id |
+| `category_id` | `int` | FK → categories.category_id |
+| `transaction_name` | `varchar(100)` | — |
+| `amount` | `decimal(18,2)` | — |
+| `transaction_type` | `enum('income','expense')` | — |
+| `transaction_date` | `datetime` | — |
+| `note` | `varchar(50)` | — |
+
+### 5.4.8 Tabel `budgets`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `budget_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id, bagian UNIQUE gabungan |
+| `category_id` | `int` | FK → categories.category_id, bagian UNIQUE gabungan |
+| `category_budget` | `decimal(18,2)` | — |
+| `threshold` | `decimal(5,2)` | — |
+| `start_date` | `date` | — |
+| `end_date` | `date` | — |
+
+### 5.4.9 Tabel `notifications`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `notification_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id |
+| `budget_id` | `int` | FK → budgets.budget_id |
+| `message` | `varchar(50)` | — |
+| `notification_date` | `datetime` | — |
+| `is_read` | `tinyint(1)` | — |
+
+### 5.4.10 Tabel `reports`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `report_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id |
+| `account_id` | `int` | FK → account_wallets.account_id |
+| `report_type` | `enum('daily','weekly','monthly')` | — |
+| `start_date` | `date` | — |
+| `end_date` | `date` | — |
+| `total_income` | `decimal(18,2)` | — |
+| `total_expense` | `decimal(18,2)` | — |
+| `ending_balance` | `decimal(18,2)` | — |
+| `generated_at` | `datetime` | — |
+
+### 5.4.11 Tabel `analysis`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `analysis_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id |
+| `start_date` | `date` | — |
+| `end_date` | `date` | — |
+| `total_expense` | `decimal(18,2)` | — |
+| `largest_category_id` | `int` | FK → categories.category_id |
+| `average_expense` | `decimal(18,2)` | — |
+| `generated_at` | `datetime` | — |
+
+### 5.4.12 Tabel `analysis_category_percentage`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `id` | `int` | PK |
+| `analysis_id` | `int` | FK → analysis.analysis_id, bagian UNIQUE gabungan |
+| `category_id` | `int` | FK → categories.category_id, bagian UNIQUE gabungan |
+| `percentage` | `decimal(5,2)` | — |
+| `total_amount` | `decimal(18,2)` | — |
+
+### 5.4.13 Tabel `banks`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `bank_id` | `int` | PK |
+| `bank_name` | `varchar(50)` | UNIQUE |
+
+### 5.4.14 Tabel `products`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `product_id` | `varchar(20)` | PK |
+| `product_name` | `varchar(100)` | — |
+| `unit` | `varchar(20)` | — |
+| `unit_price` | `decimal(18,2)` | — |
+| `min_stock` | `int` | — |
+| `stock` | `int` | — |
+| `bank_id` | `int` | FK → banks.bank_id |
+
+### 5.4.15 Tabel `favorites`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `user_id` | `int` | PK, FK → users.user_id |
+| `product_id` | `varchar(20)` | PK, FK → products.product_id |
+| `added_at` | `datetime` | — |
+
+### 5.4.16 Tabel `carts`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `cart_id` | `int` | PK |
+| `user_id` | `int` | FK → users.user_id |
+| `created_at` | `datetime` | — |
+
+### 5.4.17 Tabel `cart_details`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `cart_id` | `int` | PK, FK → carts.cart_id |
+| `product_id` | `varchar(20)` | PK, FK → products.product_id |
+| `quantity` | `int` | — |
+
+### 5.4.18 Tabel `sales`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `sale_id` | `int` | PK |
+| `sale_date` | `datetime` | — |
+| `total` | `decimal(18,2)` | — |
+| `user_id` | `int` | FK → users.user_id |
+
+### 5.4.19 Tabel `sale_details`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `sale_id` | `int` | PK, FK → sales.sale_id |
+| `product_id` | `varchar(20)` | PK, FK → products.product_id |
+| `quantity` | `int` | — |
+| `sale_price` | `decimal(18,2)` | — |
+
+### 5.4.20 Tabel `shop_payments`
+
+| Atribut | Tipe Data | Keterangan / Constraint |
+|---|---|---|
+| `order_id` | `varchar(50)` | PK |
+| `user_id` | `int` | FK → users.user_id |
+| `active_user` | `int` | UNIQUE |
+| `account_id` | `int` | — |
+| `cart_id` | `int` | — |
+| `gross_amount` | `decimal(18,2)` | — |
+| `items_json` | `mediumtext` | — |
+| `state` | `varchar(16)` | — |
+| `started_ms` | `bigint` | — |
+| `snap_token` | `varchar(150)` | — |
+| `redirect_url` | `varchar(1024)` | — |
+| `sale_id` | `int` | UNIQUE |
+| `created_at` | `datetime` | — |
+| `updated_at` | `datetime` | — |
+
+### 5.5 Relasi Antartabel
+
+| Tabel Asal | Atribut FK | Tabel Tujuan | Atribut Tujuan | Aturan Penghapusan |
+|---|---|---|---|---|
+| `profiles` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `account_wallets` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `physical_wallet` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
+| `ewallet` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
+| `transactions` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `transactions` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
+| `transactions` | `category_id` | `categories` | `category_id` | `NO ACTION` |
+| `budgets` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `budgets` | `category_id` | `categories` | `category_id` | `SET NULL` |
+| `notifications` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `notifications` | `budget_id` | `budgets` | `budget_id` | `CASCADE` |
+| `reports` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `reports` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
+| `analysis` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `analysis` | `largest_category_id` | `categories` | `category_id` | `SET NULL` |
+| `analysis_category_percentage` | `analysis_id` | `analysis` | `analysis_id` | `CASCADE` |
+| `analysis_category_percentage` | `category_id` | `categories` | `category_id` | `CASCADE` |
+| `products` | `bank_id` | `banks` | `bank_id` | `NO ACTION` |
+| `favorites` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `favorites` | `product_id` | `products` | `product_id` | `CASCADE` |
+| `carts` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `cart_details` | `cart_id` | `carts` | `cart_id` | `CASCADE` |
+| `cart_details` | `product_id` | `products` | `product_id` | `NO ACTION` |
+| `sales` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `sale_details` | `sale_id` | `sales` | `sale_id` | `CASCADE` |
+| `sale_details` | `product_id` | `products` | `product_id` | `NO ACTION` |
+| `shop_payments` | `user_id` | `users` | `user_id` | `CASCADE` |
+
+Relasi dengan kardinalitas satu-ke-satu terjadi pada `users`–`profiles`, `account_wallets`–`physical_wallet`, dan `account_wallets`–`ewallet`, karena foreign key pada tabel anak juga menjadi primary key atau memiliki batasan UNIQUE. Relasi lainnya mengikuti keunikan primary key dan foreign key masing-masing tabel.
+
+**Catatan implementasi:** tabel `shop_payments` memiliki atribut `account_id`, `cart_id`, dan `sale_id`, tetapi pada SQL terbaru atribut tersebut belum didefinisikan sebagai foreign key. Oleh karena itu, atribut tersebut dicantumkan sebagai atribut biasa dan tidak dihitung sebagai relasi FK pada ERD. `active_user` dan `sale_id` memiliki UNIQUE constraint, sedangkan hanya `user_id` yang memiliki FK ke `users`.
 
 # 6. Perancangan Keamanan
 
@@ -477,9 +719,9 @@ Status pesanan yang direncanakan adalah Menunggu Pembayaran, Diproses, Dikirim, 
 
 | No. | Bagian | Keterangan |
 |---|---|---|
-| 1 | ERD | TODO: Menggunakan ERD terbaru |
-| 2 | Struktur tabel | TODO: Disesuaikan dengan database aktual |
-| 3 | Relasi database | TODO: Memastikan primary key dan foreign key |
+| 1 | ERD | ERD terbaru dimasukkan pada Bagian 5.3 |
+| 2 | Struktur tabel | Struktur 20 tabel dirinci pada Bagian 5.4 berdasarkan SQL terbaru.|
+| 3 | Relasi database | Daftar foreign key dan aturan penghapusan dijelaskan pada Bagian 5.5.  |
 | 4 | Diagram modul | TODO: Disesuaikan dengan struktur kode |
 | 5 | Diagram aktivitas | TODO: Ditambahkan jika diperlukan |
 | 6 | Dokumentasi pengujian | TODO: Melengkapi hasil pengujian aktual |
