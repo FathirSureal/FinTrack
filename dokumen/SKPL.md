@@ -5,7 +5,7 @@
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
 **Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
-**Versi Dokumen:** 1.0  
+**Versi Dokumen:** 1.1  
 **Tahun:** 2026
 
 ### Anggota Kelompok
@@ -314,7 +314,7 @@ TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
 
 ## 6. Kebutuhan Data
 
-Bagian ini menjelaskan data yang dibutuhkan oleh FinTrack untuk mendukung fungsi pengelolaan keuangan pribadi dan fitur toko kartu e-toll. Implementasi penyimpanan data menggunakan MySQL. Struktur tabel dan relasi teknsi secara lengkap dijelaskan pada `DPPL.md` Bagian 5.
+Bagian ini menjelaskan data yang dibutuhkan oleh FinTrack untuk mendukung fungsi pengelolaan keuangan pribadi dan fitur toko kartu e-toll. Implementasi penyimpanan data menggunakan MySQL. Struktur tabel dan relasi teknis secara lengkap dijelaskan pada dokumen DPPL Bagian 5.
 
 ### 6.1 Data Pengguna
 
@@ -338,8 +338,6 @@ Data profil disimpan pada tabel `profiles` dan terhubung dengan akun pengguna me
 | `full_name` | VARCHAR(50) | Nama lengkap pengguna. |
 | `phone_number` | VARCHAR(30) | Nomor telepon pengguna. |
 | `address` | VARCHAR(30) | Alamat pengguna. |
-
-### 6.3 Data Dompet
 
 ### 6.3 Data Dompet
 
@@ -412,7 +410,7 @@ Data anggaran disimpan pada tabel `budgets` dan digunakan untuk menentukan batas
 | `start_date` | DATE | Tanggal awal periode anggaran. |
 | `end_date` | DATE | Tanggal akhir periode anggaran. |
 
-Kombinasi `user_id` dan `category_id` memiliki UNIQUE constraint pada database. Kolom `category_id` dapat menjadi NULL apabila kategori yang terkait dihapus karena aturan foreign key menggunakan `ON DELETE SET NULL`.
+Kombinasi `user_id` dan `category_id` memiliki UNIQUE constraint pada database. Constraint tersebut tidak mencakup `start_date` atau `end_date`, sehingga database tidak secara langsung menjamin satu anggaran per kategori untuk setiap bulan yang berbeda. Kolom `category_id` dapat menjadi NULL apabila kategori yang terkait dihapus karena aturan foreign key menggunakan `ON DELETE SET NULL`.
 
 ### 6.7 Data Notifikasi
 
@@ -427,7 +425,7 @@ Data notifikasi disimpan pada tabel `notifications` untuk mencatat pemberitahuan
 | `notification_date` | DATETIME | Waktu notifikasi dibuat. |
 | `is_read` | TINYINT(1) | Status baca; default 0. |
 
-### 6.8 Data yang Belum Diimplementasikan
+### 6.8 Data Pendukung Fitur Pengembangan
 
 Selain data utama di atas, database FinTrack juga menyediakan tabel untuk menyimpan laporan, analisis pengeluaran, katalog produk, keranjang, transaksi penjualan, dan pembayaran.
 

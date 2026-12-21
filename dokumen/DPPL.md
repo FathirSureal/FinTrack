@@ -5,7 +5,7 @@
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
 **Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
-**Versi Dokumen:** 1.0  
+**Versi Dokumen:** 1.1  
 **Tahun:** 2026
 
 ### Anggota Kelompok
@@ -324,13 +324,13 @@ FinTrack dijalankan melalui browser dan berkomunikasi dengan server aplikasi men
 
 ## 5.1 Gambaran Umum Database
 
-FinTrack menggunakan MySQL 8.0.30 sebagai sistem manajemen basis data. Database menyimpan informasi akun, dompet, transaksi, kategori, anggaran, dan notifikasi pengguna.
+FinTrack menggunakan MySQL 8.0.30 sebagai sistem manajemen database. Berdasarkan struktur database yang didokumentasikan, database terdiri atas 20 tabel yang mencakup data pengguna dan profil, dompet, transaksi, kategori, anggaran, notifikasi, laporan, analisis keuangan, serta data pendukung fitur toko kartu e-toll.
 
-Akses database dilakukan menggunakan JDBC melalui kelas DAO.
+Akses database dilakukan menggunakan JDBC melalui kelas DAO. Struktur tabel dan relasi pada dokumen ini mengacu pada definisi SQL yang tersedia.
 
 ## 5.2 Rancangan Entitas
 
-Database FinTrack terdiri atas 20 tabel yang mendukung pengelolaan akun, profil, dompet, transaksi, kategori, anggaran, notifikasi, laporan, analisis keuangan, serta fitur kartu e-toll. Tabel-tabel terrsebut dikelompokkan berdasarkan fungsi sebagai berikut:
+Database FinTrack terdiri atas 20 tabel yang mendukung pengelolaan akun, profil, dompet, transaksi, kategori, anggaran, notifikasi, laporan, analisis keuangan, serta fitur kartu e-toll. Tabel-tabel tersebut dikelompokkan berdasarkan fungsi sebagai berikut:
 
 | Kelompok | Tabel |
 |---|---|
@@ -338,9 +338,9 @@ Database FinTrack terdiri atas 20 tabel yang mendukung pengelolaan akun, profil,
 | Keuangan pribadi | `categories`, `transactions`, `budgets`, `notifications`, `reports`, `analysis`, `analysis_category_percentage` |
 | Toko kartu e-toll | `banks`, `products`, `favorites`, `carts`, `cart_details`, `sales`, `sale_details`, `shop_payments` |
 
-## 5.3 Entity Relationship Diagram
+## 5.3 Entity Relationship Diagram (ERD)
 
-ERD FinTrack menggambarkan 20 entitas beserta trribut dan hubungan antartabel dengan diagram yang mencakup entitas pengguna dan dompet, transakse dan anggaran, laporan dan analisis, serta katalog dan transaksi pembelan pada fitur toko kartu e-toll.
+ERD FinTrack menggambarkan 20 entitas beserta atribut dan hubungan antartabel dengan diagram yang mencakup entitas pengguna dan dompet, transaksi dan anggaran, laporan dan analisis, serta katalog dan transaksi pembelian pada fitur toko kartu e-toll.
 
 **Gambar 5.1 Entity Relationship Diagram (ERD) FinTrack**
 
@@ -720,8 +720,8 @@ Status pesanan yang direncanakan adalah Menunggu Pembayaran, Diproses, Dikirim, 
 | No. | Bagian | Keterangan |
 |---|---|---|
 | 1 | ERD | ERD terbaru dimasukkan pada Bagian 5.3 |
-| 2 | Struktur tabel | Struktur 20 tabel dirinci pada Bagian 5.4 berdasarkan SQL terbaru.|
-| 3 | Relasi database | Daftar foreign key dan aturan penghapusan dijelaskan pada Bagian 5.5.  |
+| 2 | Struktur tabel | Struktur 20 tabel dirinci pada Bagian 5.4 berdasarkan definisi SQL yang didokumentasikan.|
+| 3 | Relasi database | Foreign key dan aturan penghapusan dijelaskan pada Bagian 5.5. |
 | 4 | Diagram modul | TODO: Disesuaikan dengan struktur kode |
 | 5 | Diagram aktivitas | TODO: Ditambahkan jika diperlukan |
 | 6 | Dokumentasi pengujian | TODO: Melengkapi hasil pengujian aktual |
