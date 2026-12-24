@@ -31,15 +31,15 @@
 
 # Daftar Isi
 
-1. Pendahuluan
-2. Perancangan Arsitektur Perangkat Lunak
-3. Perancangan Modul
-4. Perancangan Antarmuka
-5. Perancangan Data
-6. Perancangan Keamanan
-7. Lingkungan Implementasi dan Pengujian
-8. Fitur yang Direncanakan
-9. Lampiran
+1. [Pendahuluan](#1-pendahuluan)
+2. [Perancangan Arsitektur Perangkat Lunak](#2-perancangan-arsitektur-perangkat-lunak)
+3. [Perancangan Modul](#3-perancangan-modul)
+4. [Perancangan Antarmuka](#4-perancangan-antarmuka)
+5. [Perancangan Data](#5-perancangan-data)
+6. [Perancangan Keamanan](#6-perancangan-keamanan)
+7. [Lingkungan Implementasi dan Pengujian](#7-lingkungan-implementasi-dan-pengujian)
+8. [Fitur yang Direncanakan](#8-fitur-yang-direncanakan)
+9. [Lampiran](#9-lampiran)
 
 ---
 
@@ -55,7 +55,16 @@ DPPL digunakan sebagai acuan dalam proses implementasi dan pengujian agar pengem
 
 FinTrack merupakan aplikasi pengelolaan keuangan pribadi yang membantu pengguna mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, mengatur anggaran berdasarkan kategori pengeluaran, serta memantau kondisi keuangan melalui dashboard dan laporan.
 
-Fitur yang telah diimplementasikan meliputi autentikasi pengguna, dashboard, pengelolaan transaksi, dompet, kategori, anggaran, laporan, profil, dan notifikasi peringatan anggaran.
+Fitur yang telah diimplementasikan meliputi:
+- Autentikasi pengguna.
+- Dashboard.
+- Pengelolaan transaksi.
+- Pengelolaan dompet.
+- Pengelolaan kategori.
+- Pengelolaan anggaran.
+- Laporan dan ekspor data.
+- Profil dan pengaturan akun.
+- Notifikasi peringatan anggaran.
 
 Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rancangan pengembangan, tetapi belum diimplementasikan pada versi sistem yang didokumentasikan.
 
@@ -73,6 +82,9 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rancangan pen
 | CRUD | Create, Read, Update, Delete |
 | BCrypt | Algoritma hashing untuk menyimpan password |
 | DBMS | Database Management System |
+| ERD | Entity Relationship Diagram |
+| PK | Primary Key |
+| FK | Foreign Key |
 
 # 2. Perancangan Arsitektur Perangkat Lunak
 
@@ -90,7 +102,7 @@ flowchart TD
     D --> E[Java Servlet]
     E --> F[DAO]
     F --> G[JDBC]
-    G --> H[(MySQL Database)]
+    G --> H[(Database)]
     H --> G
     G --> F
     F --> E
@@ -106,7 +118,7 @@ flowchart TD
 | Presentation Layer | JSP, HTML, CSS, Bootstrap | Menampilkan halaman dan komponen antarmuka |
 | Application Layer | Java Servlet | Memproses permintaan dan menjalankan logika aplikasi |
 | Data Access Layer | DAO dan JDBC | Mengelola komunikasi antara aplikasi dan database |
-| Database Layer | MySQL | Menyimpan data pengguna dan aktivitas keuangan |
+| Database Layer | MySQL/MariaDB | Menyimpan data pengguna dan aktivitas keuangan |
 | Web Server | Apache Tomcat | Menjalankan aplikasi web Java |
 
 ## 2.3 Alur Komunikasi Sistem
@@ -116,7 +128,7 @@ flowchart TD
 3. Servlet menerima permintaan dan menjalankan proses sesuai kebutuhan.
 4. Apabila membutuhkan data, Servlet berinteraksi dengan kelas DAO.
 5. DAO menjalankan perintah SQL melalui JDBC.
-6. MySQL memproses permintaan dan mengembalikan hasilnya.
+6. Database memproses permintaan dan mengembalikan hasilnya.
 7. Hasil pemrosesan diteruskan kepada halaman JSP untuk ditampilkan kepada pengguna.
 
 # 3. Perancangan Modul
@@ -183,9 +195,9 @@ Modul transaksi digunakan untuk mencatat dan mengelola pemasukan serta pengeluar
 - Menambahkan transaksi.
 - Menampilkan riwayat transaksi.
 - Menghapus transaksi.
-- Mencari transaksi berdasarkan nama.
+- Mencari transaksi berdasarkan nama transaksi.
 - Menyaring transaksi berdasarkan jenis Income atau Expense.
-- Mengurutkan transaksi berdasarkan nama, waktu terbaru, waktu terlama, nominal tertinggi, dan nominal terendah.
+- Mengurutkan transaksi berdasarkan Newest, Oldest, Highest, dan Lowest.
 
 Transaksi yang ditambahkan atau dihapus akan memengaruhi saldo dompet secara otomatis. Sistem tidak menyediakan fungsi untuk mengubah transaksi yang sudah tersimpan.
 
@@ -250,7 +262,7 @@ Peringatan anggaran disimpan pada halaman notifikasi dan dapat ditandai sebagai 
 
 Modul laporan digunakan untuk membantu pengguna melihat informasi keuangan berdasarkan data transaksi.
 
-Sistem menyediakan fitur ekspor riwayat transaksi ke dalam format Excel (`.xlsx`).
+Sistem menyediakan fitur ekspor seluruh riwayat transaksi ke dalam format Excel (`.xlsx`).
 
 Kolom pada file hasil ekspor meliputi:
 
@@ -262,7 +274,7 @@ Kolom pada file hasil ekspor meliputi:
 6. Nominal.
 7. Catatan.
 
-File diunduh langsung ke perangkat pengguna dan mencakup seluruh riwayat transaksi.
+File diunduh langsung ke perangkat pengguna.
 
 ## 3.8 Modul Profil dan Pengaturan Akun
 
@@ -318,19 +330,21 @@ Implementasi antarmuka menggunakan:
 
 ## 4.3 Antarmuka Eksternal
 
-FinTrack dijalankan melalui browser dan berkomunikasi dengan server aplikasi menggunakan protokol HTTP. Server aplikasi berkomunikasi dengan MySQL melalui JDBC.
+FinTrack dijalankan melalui browser dan berkomunikasi dengan server aplikasi menggunakan protokol HTTP. Server aplikasi berkomunikasi dengan database melalui JDBC.
 
 # 5. Perancangan Data
 
 ## 5.1 Gambaran Umum Database
 
-FinTrack menggunakan MySQL 8.0.30 sebagai sistem manajemen database. Berdasarkan struktur database yang didokumentasikan, database terdiri atas 20 tabel yang mencakup data pengguna dan profil, dompet, transaksi, kategori, anggaran, notifikasi, laporan, analisis keuangan, serta data pendukung fitur toko kartu e-toll.
+FinTrack menggunakan database relasional untuk menyimpan informasi akun pengguna, dompet, transaksi, kategori, anggaran, notifikasi, laporan, analisis keuangan, serta data pendukung fitur toko kartu e-toll.
 
-Akses database dilakukan menggunakan JDBC melalui kelas DAO. Struktur tabel dan relasi pada dokumen ini mengacu pada definisi SQL yang tersedia.
+Berdasarkan struktur database yang didokumentasikan, database terdiri atas 20 tabel. Akses database dilakukan menggunakan JDBC melalui kelas DAO.
+
+**Catatan versi database:** Versi server perlu disesuaikan dengan hasil pemeriksaan database yang digunakan pada lingkungan final. Header SQL Dump yang diperiksa sebelumnya menunjukkan MariaDB 10.4.32, sedangkan konfigurasi dokumen sebelumnya mencantumkan MySQL 8.0.30.
 
 ## 5.2 Rancangan Entitas
 
-Database FinTrack terdiri atas 20 tabel yang mendukung pengelolaan akun, profil, dompet, transaksi, kategori, anggaran, notifikasi, laporan, analisis keuangan, serta fitur kartu e-toll. Tabel-tabel tersebut dikelompokkan berdasarkan fungsi sebagai berikut:
+Database FinTrack terdiri atas 20 tabel yang dikelompokkan berdasarkan fungsi sebagai berikut:
 
 | Kelompok | Tabel |
 |---|---|
@@ -338,9 +352,11 @@ Database FinTrack terdiri atas 20 tabel yang mendukung pengelolaan akun, profil,
 | Keuangan pribadi | `categories`, `transactions`, `budgets`, `notifications`, `reports`, `analysis`, `analysis_category_percentage` |
 | Toko kartu e-toll | `banks`, `products`, `favorites`, `carts`, `cart_details`, `sales`, `sale_details`, `shop_payments` |
 
+Tabel yang berkaitan dengan toko kartu e-toll sudah tercantum dalam struktur database, tetapi fitur E-Toll Card Shop belum diimplementasikan sebagai fitur yang dapat digunakan pengguna pada versi aplikasi ini.
+
 ## 5.3 Entity Relationship Diagram (ERD)
 
-ERD FinTrack menggambarkan 20 entitas beserta atribut dan hubungan antartabel dengan diagram yang mencakup entitas pengguna dan dompet, transaksi dan anggaran, laporan dan analisis, serta katalog dan transaksi pembelian pada fitur toko kartu e-toll.
+ERD FinTrack menggambarkan 20 entitas beserta atribut dan hubungan antartabel. Diagram mencakup entitas pengguna dan dompet, transaksi dan anggaran, laporan dan analisis, serta katalog dan transaksi pembelian pada fitur toko kartu e-toll.
 
 **Gambar 5.1 Entity Relationship Diagram (ERD) FinTrack**
 
@@ -348,7 +364,7 @@ ERD FinTrack menggambarkan 20 entitas beserta atribut dan hubungan antartabel de
 
 ## 5.4 Struktur Tabel Database
 
-Struktur berikut disusun berdasarkan perintah `CREATE TABLE` pada file SQL terbaru. Tipe data ditulis sesuai definisi database. Penanda PK menunjukkan primary key, sedangkan FK menunjukkan foreign key. UNIQUE menunjukkan atribut atau kombinasi atribut yang memiliki batasan nilai unik.
+Struktur berikut disusun berdasarkan definisi tabel yang dicantumkan pada dokumen database terbaru. Penanda PK menunjukkan Primary Key, FK menunjukkan Foreign Key, dan UNIQUE menunjukkan atribut atau kombinasi atribut dengan batasan nilai unik.
 
 ### 5.4.1 Tabel `users`
 
@@ -374,8 +390,8 @@ Struktur berikut disusun berdasarkan perintah `CREATE TABLE` pada file SQL terba
 | Atribut | Tipe Data | Keterangan / Constraint |
 |---|---|---|
 | `category_id` | `int` | PK |
-| `name` | `varchar(50)` | bagian UNIQUE gabungan |
-| `type` | `enum('income','expense')` | bagian UNIQUE gabungan |
+| `name` | `varchar(50)` | Bagian dari UNIQUE gabungan |
+| `type` | `enum('income','expense')` | Bagian dari UNIQUE gabungan |
 
 ### 5.4.4 Tabel `account_wallets`
 
@@ -398,9 +414,9 @@ Struktur berikut disusun berdasarkan perintah `CREATE TABLE` pada file SQL terba
 
 | Atribut | Tipe Data | Keterangan / Constraint |
 |---|---|---|
-| `account_id` | `int` | PK, FK → account_wallets.account_id, bagian UNIQUE gabungan |
-| `provider_name` | `varchar(50)` | bagian UNIQUE gabungan |
-| `account_number` | `varchar(20)` | bagian UNIQUE gabungan |
+| `account_id` | `int` | PK, FK → account_wallets.account_id |
+| `provider_name` | `varchar(50)` | Bagian dari UNIQUE gabungan |
+| `account_number` | `varchar(20)` | Bagian dari UNIQUE gabungan |
 
 ### 5.4.7 Tabel `transactions`
 
@@ -557,41 +573,41 @@ Struktur berikut disusun berdasarkan perintah `CREATE TABLE` pada file SQL terba
 | `created_at` | `datetime` | — |
 | `updated_at` | `datetime` | — |
 
-### 5.5 Relasi Antartabel
+## 5.5 Relasi Antartabel
 
 | Tabel Asal | Atribut FK | Tabel Tujuan | Atribut Tujuan | Aturan Penghapusan |
 |---|---|---|---|---|
-| `profiles` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `account_wallets` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `physical_wallet` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
-| `ewallet` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
-| `transactions` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `transactions` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
-| `transactions` | `category_id` | `categories` | `category_id` | `NO ACTION` |
-| `budgets` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `budgets` | `category_id` | `categories` | `category_id` | `SET NULL` |
-| `notifications` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `notifications` | `budget_id` | `budgets` | `budget_id` | `CASCADE` |
-| `reports` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `reports` | `account_id` | `account_wallets` | `account_id` | `CASCADE` |
-| `analysis` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `analysis` | `largest_category_id` | `categories` | `category_id` | `SET NULL` |
-| `analysis_category_percentage` | `analysis_id` | `analysis` | `analysis_id` | `CASCADE` |
-| `analysis_category_percentage` | `category_id` | `categories` | `category_id` | `CASCADE` |
-| `products` | `bank_id` | `banks` | `bank_id` | `NO ACTION` |
-| `favorites` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `favorites` | `product_id` | `products` | `product_id` | `CASCADE` |
-| `carts` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `cart_details` | `cart_id` | `carts` | `cart_id` | `CASCADE` |
-| `cart_details` | `product_id` | `products` | `product_id` | `NO ACTION` |
-| `sales` | `user_id` | `users` | `user_id` | `CASCADE` |
-| `sale_details` | `sale_id` | `sales` | `sale_id` | `CASCADE` |
-| `sale_details` | `product_id` | `products` | `product_id` | `NO ACTION` |
-| `shop_payments` | `user_id` | `users` | `user_id` | `CASCADE` |
+| `profiles` | `user_id` | `users` | `user_id` | CASCADE |
+| `account_wallets` | `user_id` | `users` | `user_id` | CASCADE |
+| `physical_wallet` | `account_id` | `account_wallets` | `account_id` | CASCADE |
+| `ewallet` | `account_id` | `account_wallets` | `account_id` | CASCADE |
+| `transactions` | `user_id` | `users` | `user_id` | CASCADE |
+| `transactions` | `account_id` | `account_wallets` | `account_id` | CASCADE |
+| `transactions` | `category_id` | `categories` | `category_id` | NO ACTION |
+| `budgets` | `user_id` | `users` | `user_id` | CASCADE |
+| `budgets` | `category_id` | `categories` | `category_id` | SET NULL |
+| `notifications` | `user_id` | `users` | `user_id` | CASCADE |
+| `notifications` | `budget_id` | `budgets` | `budget_id` | CASCADE |
+| `reports` | `user_id` | `users` | `user_id` | CASCADE |
+| `reports` | `account_id` | `account_wallets` | `account_id` | CASCADE |
+| `analysis` | `user_id` | `users` | `user_id` | CASCADE |
+| `analysis` | `largest_category_id` | `categories` | `category_id` | SET NULL |
+| `analysis_category_percentage` | `analysis_id` | `analysis` | `analysis_id` | CASCADE |
+| `analysis_category_percentage` | `category_id` | `categories` | `category_id` | CASCADE |
+| `products` | `bank_id` | `banks` | `bank_id` | NO ACTION |
+| `favorites` | `user_id` | `users` | `user_id` | CASCADE |
+| `favorites` | `product_id` | `products` | `product_id` | CASCADE |
+| `carts` | `user_id` | `users` | `user_id` | CASCADE |
+| `cart_details` | `cart_id` | `carts` | `cart_id` | CASCADE |
+| `cart_details` | `product_id` | `products` | `product_id` | NO ACTION |
+| `sales` | `user_id` | `users` | `user_id` | CASCADE |
+| `sale_details` | `sale_id` | `sales` | `sale_id` | CASCADE |
+| `sale_details` | `product_id` | `products` | `product_id` | NO ACTION |
+| `shop_payments` | `user_id` | `users` | `user_id` | CASCADE |
 
 Relasi dengan kardinalitas satu-ke-satu terjadi pada `users`–`profiles`, `account_wallets`–`physical_wallet`, dan `account_wallets`–`ewallet`, karena foreign key pada tabel anak juga menjadi primary key atau memiliki batasan UNIQUE. Relasi lainnya mengikuti keunikan primary key dan foreign key masing-masing tabel.
 
-**Catatan implementasi:** tabel `shop_payments` memiliki atribut `account_id`, `cart_id`, dan `sale_id`, tetapi pada SQL terbaru atribut tersebut belum didefinisikan sebagai foreign key. Oleh karena itu, atribut tersebut dicantumkan sebagai atribut biasa dan tidak dihitung sebagai relasi FK pada ERD. `active_user` dan `sale_id` memiliki UNIQUE constraint, sedangkan hanya `user_id` yang memiliki FK ke `users`.
+**Catatan implementasi:** Tabel `shop_payments` memiliki atribut `account_id`, `cart_id`, dan `sale_id`, tetapi pada struktur SQL yang didokumentasikan atribut tersebut belum didefinisikan sebagai foreign key. Oleh karena itu, atribut tersebut dicantumkan sebagai atribut biasa dan tidak dihitung sebagai relasi FK pada bagian ini. `active_user` dan `sale_id` memiliki UNIQUE constraint, sedangkan hanya `user_id` yang memiliki FK ke `users`.
 
 # 6. Perancangan Keamanan
 
@@ -638,7 +654,7 @@ Session digunakan untuk mengidentifikasi pengguna yang sedang login dan membatas
 | Frontend | HTML, CSS, Bootstrap 5.3.0 |
 | Build Tool | Apache Maven |
 | Web Server | Apache Tomcat 8.5.96 |
-| Database | MySQL 8.0.30 |
+| Database | MySQL/MariaDB (versi server perlu dikonfirmasi) |
 | Database Connector | MySQL Connector/J 8.3.0 |
 | Database Management Tool | HeidiSQL |
 | Database Server Management | XAMPP Control Panel |
@@ -651,7 +667,7 @@ Dependensi utama yang digunakan berdasarkan konfigurasi `pom.xml` meliputi:
 
 | Library | Versi | Kegunaan |
 |---|---|---|
-| MySQL Connector/J | 8.3.0 | Koneksi aplikasi dengan MySQL |
+| MySQL Connector/J | 8.3.0 | Koneksi aplikasi dengan database |
 | Java EE Web API | 7.0 | Dukungan API aplikasi web Java |
 | jBCrypt | 0.4 | Hashing dan verifikasi password |
 | JSTL | 1.2 | Tag library pada JSP |
@@ -671,7 +687,7 @@ Pengujian mencakup:
 - Pengujian laporan dan ekspor Excel.
 - Pengujian profil dan notifikasi.
 
-Hasil pengujian dicatat berdasarkan kondisi yang diharapkan dan hasil aktual aplikasi.
+Hasil pengujian dicatat berdasarkan kondisi yang diharapkan dan hasil aktual pada dokumen pengujian perangkat lunak (DUPL).
 
 # 8. Fitur yang Direncanakan
 
@@ -690,6 +706,8 @@ Alur penggunaan yang direncanakan:
 5. Pengguna dapat memilih rekomendasi yang ingin diterapkan ke Budget Management.
 
 Rekomendasi yang direncanakan meliputi nominal anggaran, analisis kebiasaan pengeluaran, serta saran penghematan berdasarkan kondisi keuangan pengguna.
+
+**Status:** Belum diimplementasikan.
 
 ## 8.2 E-Toll Card Shop
 
@@ -713,23 +731,27 @@ Fitur yang direncanakan meliputi:
 
 Status pesanan yang direncanakan adalah Menunggu Pembayaran, Diproses, Dikirim, dan Selesai. Status pembayaran dikelola secara terpisah dari status pesanan.
 
+**Status:** Belum diimplementasikan sebagai fitur aplikasi yang dapat digunakan pengguna.
+
 # 9. Lampiran
 
 ## 9.1 Daftar Pekerjaan yang Masih Perlu Dilengkapi
 
 | No. | Bagian | Keterangan |
 |---|---|---|
-| 1 | ERD | ERD terbaru dimasukkan pada Bagian 5.3 |
-| 2 | Struktur tabel | Struktur 20 tabel dirinci pada Bagian 5.4 berdasarkan definisi SQL yang didokumentasikan.|
-| 3 | Relasi database | Foreign key dan aturan penghapusan dijelaskan pada Bagian 5.5. |
-| 4 | Diagram modul | TODO: Disesuaikan dengan struktur kode |
-| 5 | Diagram aktivitas | TODO: Ditambahkan jika diperlukan |
-| 6 | Dokumentasi pengujian | TODO: Melengkapi hasil pengujian aktual |
+| 1 | ERD | Memastikan file ERD tersedia dan path gambar sesuai repository. |
+| 2 | Struktur tabel | Memastikan seluruh atribut dan constraint sesuai SQL final. |
+| 3 | Relasi database | Memastikan foreign key dan aturan penghapusan sesuai database aktif. |
+| 4 | Diagram modul | Menyesuaikan diagram dengan struktur kode aktual jika diperlukan. |
+| 5 | Diagram aktivitas | Ditambahkan apabila diperlukan untuk menjelaskan alur proses. |
+| 6 | Dokumentasi pengujian | Melengkapi hasil pengujian aktual pada DUPL. |
+| 7 | Versi database | Memastikan versi server database yang benar-benar digunakan. |
 
 ## 9.2 Referensi Dokumen
 
 1. Dokumen Spesifikasi Kebutuhan Perangkat Lunak (SKPL) FinTrack.
 2. Dokumentasi kode sumber aplikasi FinTrack.
 3. Dokumentasi konfigurasi proyek pada `pom.xml`.
-4. Struktur database MySQL FinTrack.
+4. Struktur database FinTrack.
 5. Dokumentasi rancangan antarmuka FinTrack pada Figma.
+
