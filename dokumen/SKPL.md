@@ -5,7 +5,7 @@
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
 **Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
-**Versi Dokumen:** 1.0  
+**Versi Dokumen:** 1.1  
 **Tahun:** 2026
 
 ### Anggota Kelompok
@@ -25,7 +25,7 @@
 | Versi | Tanggal | Deskripsi Perubahan | Penulis |
 |---|---|---|---|
 | 1.0 |  5 November 2026 | Pembuatan dokumen awal SKPL FinTrack. | Kelompok FinTrack |
-| 1.1 | - | Belum ada revisi. | - |
+| 1.1 | 21 Desember 2026 | Pembaruan kebutuhan data berdasarkan struktur database terbaru, meliputi entitas, atribut, dan relasi antartabel. | Kelompok FinTrack |
 
 ---
 
@@ -314,39 +314,143 @@ TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
 
 ## 6. Kebutuhan Data
 
+Bagian ini menjelaskan data yang dibutuhkan oleh FinTrack untuk mendukung fungsi pengelolaan keuangan pribadi dan fitur toko kartu e-toll. Implementasi penyimpanan data menggunakan MySQL. Struktur tabel dan relasi teknis secara lengkap dijelaskan pada dokumen DPPL Bagian 5.
+
 ### 6.1 Data Pengguna
 
-Data pengguna mencakup informasi akun yang digunakan untuk registrasi dan autentikasi, seperti username, email, dan password.
+Data pengguna disimpan pada tabel `users` dan digunakan untuk mengidentifikasi akun yang terdaftar serta proses autentikasi.
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `user_id` | INT | Primary key dan identitas unik pengguna. |
+| `username` | VARCHAR(100) | Nama pengguna. |
+| `email` | VARCHAR(30) | Alamat email; memiliki UNIQUE constraint. |
+| `password` | VARCHAR(255) | Hash password pengguna. |
 
 ### 6.2 Data Profil
 
-Data profil mencakup informasi pribadi pengguna yang dapat diperbarui melalui halaman Profile.
+Data profil disimpan pada tabel `profiles` dan terhubung dengan akun pengguna melalui `user_id`.
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `profile_id` | INT | Primary key profil. |
+| `user_id` | INT | Foreign key ke `users.user_id`; UNIQUE sehingga satu pengguna memiliki maksimal satu profil. |
+| `full_name` | VARCHAR(50) | Nama lengkap pengguna. |
+| `phone_number` | VARCHAR(30) | Nomor telepon pengguna. |
+| `address` | VARCHAR(30) | Alamat pengguna. |
 
 ### 6.3 Data Dompet
 
-Data dompet mencakup nama dompet, nomor rekening atau nomor telepon, jenis dompet, nama penyedia layanan, dan saldo awal.
+Data dompet disimpan pada tabel `account_wallets`. Informasi jenis dompet disimpan secara terpisah pada tabel `physical_wallet` atau `ewallet`.
+
+**Tabel `account_wallets`**
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `account_id` | INT | Primary key dompet. |
+| `user_id` | INT | Foreign key ke `users.user_id`. |
+| `account_name` | VARCHAR(100) | Nama dompet. |
+| `balance` | DECIMAL(18,2) | Saldo dompet, default 0.00. |
+
+**Tabel `physical_wallet`**
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `account_id` | INT | Primary key sekaligus foreign key ke `account_wallets.account_id`. |
+| `account_number` | VARCHAR(20) | Nomor rekening atau akun; dapat bernilai NULL. |
+| `provider_name` | VARCHAR(50) | Penyedia dompet; default `Cash`. |
+
+**Tabel `ewallet`**
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `account_id` | INT | Primary key sekaligus foreign key ke `account_wallets.account_id`. |
+| `provider_name` | VARCHAR(50) | Nama penyedia e-wallet. |
+| `account_number` | VARCHAR(20) | Nomor akun; dapat bernilai NULL. |
 
 ### 6.4 Data Transaksi
 
-Data transaksi mencakup informasi pemasukan dan pengeluaran, seperti nominal, tanggal, kategori, dompet, nama transaksi, tipe transaksi, dan catatan.
+Data transaksi disimpan pada tabel `transactions` untuk mencatat pemasukan dan pengeluaran pengguna.
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `transaction_id` | INT | Primary key transaksi. |
+| `user_id` | INT | Foreign key ke `users.user_id`. |
+| `account_id` | INT | Foreign key ke `account_wallets.account_id`. |
+| `category_id` | INT | Foreign key ke `categories.category_id`. |
+| `transaction_name` | VARCHAR(100) | Nama transaksi; dapat NULL. |
+| `amount` | DECIMAL(18,2) | Nominal transaksi. |
+| `transaction_type` | ENUM('income','expense') | Jenis transaksi. |
+| `transaction_date` | DATETIME | Tanggal dan waktu transaksi; default waktu saat ini. |
+| `note` | VARCHAR(50) | Catatan transaksi; dapat NULL. |
 
 ### 6.5 Data Kategori
 
-Data kategori mencakup kategori transaksi bawaan sistem dan kategori pribadi yang dibuat oleh pengguna.
+Data kategori disimpan pada tabel `categories`. Kategori digunakan untuk mengelompokkan transaksi pemasukan dan pengeluaran.
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `category_id` | INT | Primary key kategori. |
+| `name` | VARCHAR(50) | Nama kategori. |
+| `type` | ENUM('income','expense') | Jenis kategori. |
+
+Kombinasi `name` dan `type` memiliki UNIQUE constraint sehingga kombinasi nama dan jenis kategori tidak dapat diduplikasi.
 
 ### 6.6 Data Budget
 
-Data budget mencakup kategori pengeluaran, nominal anggaran, periode bulanan, dan warning threshold.
+Data anggaran disimpan pada tabel `budgets` dan digunakan untuk menentukan batas pengeluaran dalam periode tertentu.
+
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `budget_id` | INT | Primary key anggaran. |
+| `user_id` | INT | Foreign key ke `users.user_id`. |
+| `category_id` | INT | Foreign key ke `categories.category_id`; dapat NULL. |
+| `category_budget` | DECIMAL(18,2) | Nominal anggaran; dapat NULL. |
+| `threshold` | DECIMAL(5,2) | Persentase ambang batas peringatan. |
+| `start_date` | DATE | Tanggal awal periode anggaran. |
+| `end_date` | DATE | Tanggal akhir periode anggaran. |
+
+Kombinasi `user_id` dan `category_id` memiliki UNIQUE constraint pada database. Constraint tersebut tidak mencakup `start_date` atau `end_date`, sehingga database tidak secara langsung menjamin satu anggaran per kategori untuk setiap bulan yang berbeda. Kolom `category_id` dapat menjadi NULL apabila kategori yang terkait dihapus karena aturan foreign key menggunakan `ON DELETE SET NULL`.
 
 ### 6.7 Data Notifikasi
 
-Data notifikasi mencakup informasi peringatan budget yang dapat ditandai sebagai sudah dibaca atau dihapus oleh pengguna.
+Data notifikasi disimpan pada tabel `notifications` untuk mencatat pemberitahuan yang berkaitan dengan anggaran pengguna.
 
-### 6.8 Data yang Belum Diimplementasikan
+| Atribut | Tipe Data | Keterangan |
+|---|---|---|
+| `notification_id` | INT | Primary key notifikasi. |
+| `user_id` | INT | Foreign key ke `users.user_id`. |
+| `budget_id` | INT | Foreign key ke `budgets.budget_id`. |
+| `message` | VARCHAR(50) | Isi pesan notifikasi. |
+| `notification_date` | DATETIME | Waktu notifikasi dibuat. |
+| `is_read` | TINYINT(1) | Status baca; default 0. |
 
-Data untuk fitur AI Budget Recommendation dan E-Toll Card Shop belum menjadi bagian dari implementasi database saat ini.
+### 6.8 Data Pendukung Fitur Pengembangan
 
-TODO: Lengkapi daftar tabel, atribut, tipe data, primary key, foreign key, dan relasi berdasarkan struktur database terbaru.
+Selain data utama di atas, database FinTrack juga menyediakan tabel untuk menyimpan laporan, analisis pengeluaran, katalog produk, keranjang, transaksi penjualan, dan pembayaran.
+
+**Tabel laporan dan analisis**
+
+| Tabel | Atribut utama | Fungsi |
+|---|---|---|
+| `reports` | `report_id`, `user_id`, `account_id`, `report_type`, `start_date`, `end_date`, `total_income`, `total_expense`, `ending_balance`, `generated_at` | Menyimpan ringkasan laporan keuangan berdasarkan dompet dan periode. |
+| `analysis` | `analysis_id`, `user_id`, `start_date`, `end_date`, `total_expense`, `largest_category_id`, `average_expense`, `generated_at` | Menyimpan hasil analisis pengeluaran pengguna. |
+| `analysis_category_percentage` | `id`, `analysis_id`, `category_id`, `percentage`, `total_amount` | Menyimpan persentase dan nominal pengeluaran per kategori pada suatu analisis. |
+
+**Tabel toko kartu e-toll**
+
+| Tabel | Atribut utama | Fungsi |
+|---|---|---|
+| `banks` | `bank_id`, `bank_name` | Menyimpan daftar bank atau penerbit kartu. |
+| `products` | `product_id`, `product_name`, `unit`, `unit_price`, `min_stock`, `stock`, `bank_id` | Menyimpan katalog produk kartu e-toll. |
+| `favorites` | `user_id`, `product_id`, `added_at` | Menyimpan produk favorit pengguna. |
+| `carts` | `cart_id`, `user_id`, `created_at` | Menyimpan keranjang pengguna. |
+| `cart_details` | `cart_id`, `product_id`, `quantity` | Menyimpan produk dan jumlah pada keranjang. |
+| `sales` | `sale_id`, `sale_date`, `total`, `user_id` | Menyimpan transaksi penjualan. |
+| `sale_details` | `sale_id`, `product_id`, `quantity`, `sale_price` | Menyimpan rincian produk dalam penjualan. |
+| `shop_payments` | `order_id`, `user_id`, `active_user`, `account_id`, `cart_id`, `gross_amount`, `items_json`, `state`, `started_ms`, `snap_token`, `redirect_url`, `sale_id`, `created_at`, `updated_at` | Menyimpan informasi proses dan status pembayaran pesanan. |
+
+Pada implementasi SQL saat ini, tabel `shop_payments` hanya memiliki foreign key `user_id` yang mengacu pada `users.user_id`. Atribut `account_id`, `cart_id`, dan `sale_id` belum didefinisikan sebagai foreign key. Tabel `favorites`, `cart_details`, dan `sale_details` menggunakan primary key gabungan sesuai pasangan atribut yang tercantum pada struktur database.
 
 ## 7. Lampiran
 
