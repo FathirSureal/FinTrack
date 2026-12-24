@@ -384,8 +384,8 @@ Bagian ini berisi dokumentasi temuan atau ketidaksesuaian yang ditemukan selama 
 
 | Keterangan | Isi |
 |---|---| 
-| Tanggal Mulai Pengujian | [Tanggal] |
-| Tanggal Selesai Pengujian | [Tanggal] |
-| Penguji | [Nama anggota] |
-| Versi Aplikasi | [Versi aplikasi] |
+| Tanggal Mulai Pengujian | 24 Desember 2026 |
+| Tanggal Selesai Pengujian | 24 Desember 2026 |
+| Penguji | Bethari Nevyta Amaries |
+| Versi Aplikasi | 1.2 |
 | Versi Dokumen DUPL | 1.2 |
