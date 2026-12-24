@@ -932,15 +932,14 @@ Pengelolaan produk dan pesanan dilakukan melalui pengelolaan data aplikasi tanpa
 
 | No. | Bagian | Keterangan |
 |---|---|---|
-| 1 | ERD | Memastikan file ERD tersedia dan path gambar sesuai repository. |
-| 2 | Struktur tabel | Memastikan seluruh atribut dan constraint sesuai SQL final. |
-| 3 | Relasi database | Memastikan foreign key dan aturan penghapusan sesuai database aktif. |
-| 4 | Diagram modul | Menyesuaikan diagram dengan struktur kode aktual jika diperlukan. |
-| 5 | Diagram aktivitas | Ditambahkan apabila diperlukan untuk menjelaskan alur proses. |
-| 6 | Dokumentasi pengujian | Melengkapi hasil pengujian aktual pada DUPL. |
-| 7 | Versi database | Memastikan versi server database yang benar-benar digunakan. |
-| 8 | Dokumentasi integrasi AI | Memastikan alur integrasi API dan konfigurasi layanan AI sesuai implementasi akhir. |
-| 9 | Dokumentasi pembayaran | Memastikan alur integrasi Midtrans dan status pembayaran sesuai implementasi akhir. |
+| 1 | Struktur tabel | Memastikan seluruh atribut dan constraint sesuai SQL final. |
+| 2 | Relasi database | Memastikan foreign key dan aturan penghapusan sesuai database aktif. |
+| 3 | Diagram modul | Menyesuaikan diagram dengan struktur kode aktual jika diperlukan. |
+| 4 | Diagram aktivitas | Ditambahkan apabila diperlukan untuk menjelaskan alur proses. |
+| 5 | Dokumentasi pengujian | Melengkapi hasil pengujian aktual pada DUPL. |
+| 6 | Versi database | Memastikan versi server database yang benar-benar digunakan. |
+| 7 | Dokumentasi integrasi AI | Memastikan alur integrasi API dan konfigurasi layanan AI sesuai implementasi akhir. |
+| 8 | Dokumentasi pembayaran | Memastikan alur integrasi Midtrans dan status pembayaran sesuai implementasi akhir. |
 
 ## 9.2 Referensi Dokumen
 
