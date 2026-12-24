@@ -244,7 +244,7 @@ Pengujian AI Budget Recommendation dilakukan untuk memastikan sistem dapat mengh
 | AI-003 | Menghasilkan rekomendasi anggaran | Sistem menghasilkan rekomendasi anggaran berdasarkan kondisi keuangan dan riwayat transaksi pengguna. | Belum didokumentasikan. | Belum Diuji |
 | AI-004 | Memeriksa informasi rekomendasi | Sistem menampilkan rekomendasi nominal anggaran dan informasi pendukung yang dihasilkan AI. | Belum didokumentasikan. | Belum Diuji |
 | AI-005 | Menerapkan rekomendasi ke Budget Management | Rekomendasi yang dipilih berhasil diterapkan sebagai anggaran pada Budget Management. | Belum didokumentasikan. | Belum Diuji |
-| AI-006 | Memilih beberapa rekomendasi sekaligus | Pengguna dapat memilih lebih dari satu rekomendasi untuk diterapkan ke Budget Management. | Belum didokumentasikan. | Belum Diuji |
+| AI-006 | Menghasilkan rekomendasi untuk kategori pengeluaran lainnya secara terpisah. | Sistem menghasilkan rekomendasi baru berdasarkan kategori pengeluaran yang dipilih pengguna. | Belum didokumentasikan. | Belum Diuji |
 
 ## 4.9 Pengujian Laporan dan Ekspor Excel
 
