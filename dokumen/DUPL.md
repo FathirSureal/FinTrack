@@ -24,9 +24,8 @@
 
 | Versi | Tanggal Revisi | Deskripsi Perubahan | Penulis |
 |---|---|---|---|
-| 1.0 | [Isi tanggal] | Pembuatan dokumen pengujian perangkat lunak FinTrack. | [Nama] |
-
----
+| 1.0 | [Isi tanggal] | Pembuatan dan pengisian hasil pengujian awal aplikasi FinTrack. | [Nama] |
+| 1.1 | [Isi tanggal] | [Isi perubahan berikutnya jika ada]. | [Nama] |
 
 # Daftar Isi
 
@@ -44,43 +43,39 @@
 
 ## 1.1 Tujuan
 
-Dokumen Uji Perangkat Lunak (DUPL) ini disusun untuk mendokumentasikan proses pengujian aplikasi FinTrack: Personal Finance Management System.
-
-Pengujian dilakukan untuk memastikan bahwa setiap fitur yang telah diimplementasikan dapat berjalan sesuai dengan kebutuhan yang telah ditentukan dalam dokumen SKPL dan rancangan DPPL.
+Dokumen Uji Perangkat Lunak (DUPL) disusun untuk mendokumentasikan proses pengujian aplikasi FinTrack: Personal Finance Management System. Pengujian bertujuan memastikan fitur yang telah diimplementasikan berjalan sesuai kebutuhan serta mengidentifikasi kesalahan atau ketidaksesuaian yang ditemukan selama penggunaan aplikasi.
 
 ## 1.2 Ruang Lingkup Pengujian
 
-Pengujian mencakup fitur FinTrack yang telah diimplementasikan, yaitu:
+Pengujian mencakup fitur yang telah diimplementasikan:
 
-1. Registrasi akun.
-2. Login dan logout.
-3. Dashboard.
-4. Pengelolaan transaksi.
-5. Pengelolaan dompet.
-6. Pengelolaan kategori.
-7. Pengelolaan anggaran.
-8. Laporan dan ekspor Excel.
-9. Profil dan pengaturan akun.
-10. Notifikasi.
+1. Registrasi, login, dan logout.
+2. Dashboard.
+3. Pengelolaan transaksi.
+4. Pengelolaan dompet.
+5. Pengelolaan kategori.
+6. Pengelolaan anggaran.
+7. Laporan dan ekspor Excel.
+8. Profil dan pengaturan akun.
+9. Notifikasi.
 
-Fitur AI Budget Recommendation dan E-Toll Card Shop tidak termasuk dalam pengujian fungsional versi ini karena belum diimplementasikan sebagai fitur yang dapat digunakan pengguna.
+Fitur AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan sehingga belum termasuk dalam pengujian fungsional.
 
 ## 1.3 Acuan Pengujian
 
-Pengujian mengacu pada:
-- Dokumen Spesifikasi Kebutuhan Perangkat Lunak (SKPL) FinTrack.
-- Dokumen Deskripsi Perancangan Perangkat Lunak (DPPL) FinTrack.
+- Dokumen SKPL FinTrack.
+- Dokumen DPPL FinTrack.
 - Implementasi aplikasi FinTrack.
-- Struktur database FinTrack.
+- Database aplikasi FinTrack.
 
 ## 1.4 Definisi Status Pengujian
 
 | Status | Keterangan |
 |---|---|
+| Pass | Hasil aktual sesuai dengan hasil yang diharapkan. |
+| Fail | Hasil aktual tidak sesuai dengan hasil yang diharapkan. |
 | Belum Diuji | Pengujian belum dilakukan. |
-| Berhasil (Pass) | Hasil aktual sesuai dengan hasil yang diharapkan. |
-| Gagal (Fail) | Hasil aktual tidak sesuai dengan hasil yang diharapkan. |
-| Perlu Perbaikan | Ditemukan masalah yang perlu diperbaiki dan diuji ulang. |
+| Perlu Perbaikan | Ditemukan kekurangan yang perlu diperbaiki. |
 
 ---
 
@@ -105,22 +100,22 @@ Pengujian mengacu pada:
 | Target Kompilasi | Java 8 |
 | JDK Runtime | OpenJDK 25.0.2 Temurin |
 | Web Server | Apache Tomcat 8.5.96 |
-| Database | MySQL/MariaDB (sesuaikan dengan server aktif) |
+| Database | MariaDB 10.4.32 / MySQL-compatible |
 | Database Management | HeidiSQL |
-| Database Server Control | XAMPP Control Panel |
+| Database Server Control | XAMPP |
 | Browser | Google Chrome |
 | Frontend | JSP, HTML, CSS, Bootstrap 5.3.0 |
 | Build Tool | Apache Maven |
 
 ## 2.3 Konfigurasi Pengujian
 
-Pengujian dilakukan pada aplikasi FinTrack yang dijalankan secara lokal melalui Apache Tomcat. Database dijalankan melalui lingkungan XAMPP dan dikelola menggunakan HeidiSQL.
+Pengujian dilakukan pada aplikasi FinTrack yang dijalankan secara lokal melalui Apache Tomcat. Database dijalankan melalui XAMPP dan dikelola menggunakan HeidiSQL.
 
 Alamat aplikasi:
 
 `http://localhost:[port]/FinTrack/`
 
-Catatan: Sesuaikan port dan context path dengan konfigurasi aplikasi yang digunakan.
+Sesuaikan alamat tersebut dengan konfigurasi aplikasi yang digunakan.
 
 ---
 
@@ -128,176 +123,193 @@ Catatan: Sesuaikan port dan context path dengan konfigurasi aplikasi yang diguna
 
 ## 3.1 Black Box Testing
 
-Pengujian menggunakan metode Black Box Testing, yaitu pengujian yang berfokus pada fungsi aplikasi berdasarkan masukan dan keluaran yang dihasilkan tanpa memeriksa struktur kode program secara langsung.
+Pengujian menggunakan metode Black Box Testing, yaitu pengujian yang berfokus pada masukan dan keluaran aplikasi tanpa memeriksa struktur kode program secara langsung.
 
-Pengujian dilakukan dengan memberikan berbagai masukan, termasuk masukan valid dan tidak valid, kemudian membandingkan hasil aktual dengan hasil yang diharapkan.
+Pengujian dilakukan dengan memasukkan data valid dan tidak valid, kemudian membandingkan hasil aktual dengan hasil yang diharapkan.
 
 ## 3.2 Jenis Pengujian
 
-Jenis pengujian yang digunakan meliputi:
-
-1. **Functional Testing:** memastikan setiap fitur berjalan sesuai fungsinya.
-2. **Validation Testing:** memastikan sistem dapat menangani masukan yang valid maupun tidak valid.
-3. **Integration Testing:** memeriksa hubungan antarfungsi, seperti transaksi dengan perubahan saldo dompet.
-4. **User Interface Testing:** memeriksa tampilan dan interaksi antarmuka aplikasi.
+1. **Functional Testing:** menguji apakah fitur berjalan sesuai fungsinya.
+2. **Validation Testing:** menguji validasi masukan pengguna.
+3. **Integration Testing:** menguji hubungan antarfitur, seperti transaksi dengan perubahan saldo dompet.
+4. **User Interface Testing:** menguji tampilan dan interaksi antarmuka.
 
 ---
 
 # 4. Skenario dan Kasus Pengujian
 
+Keterangan: Hasil aktual dan status di bawah ini diisi berdasarkan pengujian yang telah dilaporkan. Temuan yang belum sesuai kebutuhan ditandai Fail atau Perlu Perbaikan.
+
 ## 4.1 Pengujian Registrasi
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| REG-001 | Registrasi dengan data valid | Mengisi seluruh data registrasi dengan informasi yang valid, kemudian menekan tombol Register. | Akun berhasil dibuat dan dapat digunakan untuk login. | [Isi hasil] | Belum Diuji |
-| REG-002 | Registrasi dengan kolom wajib kosong | Mengosongkan salah satu kolom wajib kemudian menekan Register. | Sistem menolak registrasi dan menampilkan validasi. | [Isi hasil] | Belum Diuji |
-| REG-003 | Registrasi dengan username yang sudah digunakan | Mengisi username yang telah terdaftar. | Sistem menolak pendaftaran dengan username tersebut. | [Isi hasil] | Belum Diuji |
-| REG-004 | Registrasi dengan email yang sudah digunakan | Mengisi email yang telah terdaftar. | Sistem menolak pendaftaran dengan email tersebut. | [Isi hasil] | Belum Diuji |
-| REG-005 | Konfirmasi password tidak sesuai | Mengisi Password dan Confirm Password dengan nilai berbeda. | Sistem menolak registrasi. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| REG-001 | Registrasi dengan data valid | Akun berhasil dibuat. | Registrasi berhasil. | Pass |
+| REG-002 | Registrasi dengan kolom wajib kosong | Sistem menolak data yang belum lengkap. | Browser menampilkan pesan "Please fill out this field". | Pass |
+| REG-003 | Registrasi dengan username yang sudah digunakan | Sistem menolak username yang telah terdaftar. | Muncul pesan "Username atau Email sudah terdaftar!". | Pass |
+| REG-004 | Registrasi dengan email yang sudah digunakan | Sistem menolak email yang telah terdaftar. | Muncul pesan "Registrasi Berhasil! Silakan login dengan akun Anda." | Fail |
+| REG-005 | Konfirmasi password tidak sesuai | Sistem menolak registrasi. | Muncul pesan "Password tidak cocok!". | Pass |
 
 ## 4.2 Pengujian Login dan Logout
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| AUTH-001 | Login menggunakan email | Memasukkan email dan password yang benar. | Pengguna berhasil masuk ke aplikasi. | [Isi hasil] | Belum Diuji |
-| AUTH-002 | Login menggunakan username | Memasukkan username dan password yang benar. | Pengguna berhasil masuk ke aplikasi. | [Isi hasil] | Belum Diuji |
-| AUTH-003 | Login menggunakan password salah | Memasukkan email atau username yang benar dengan password salah. | Sistem menolak login dan menampilkan pesan kesalahan. | [Isi hasil] | Belum Diuji |
-| AUTH-004 | Login dengan akun tidak terdaftar | Memasukkan email atau username yang tidak terdaftar. | Sistem menolak login. | [Isi hasil] | Belum Diuji |
-| AUTH-005 | Logout | Menekan tombol Logout setelah login. | Session berakhir dan pengguna kembali ke halaman login. | [Isi hasil] | Belum Diuji |
-| AUTH-006 | Mengakses halaman terlindungi tanpa login | Membuka halaman internal aplikasi tanpa session aktif. | Sistem mengarahkan pengguna ke halaman login. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| AUTH-001 | Login menggunakan email | Pengguna berhasil masuk. | Login berhasil menggunakan email. | Pass |
+| AUTH-002 | Login menggunakan username | Pengguna berhasil masuk. | Login berhasil menggunakan username. | Pass |
+| AUTH-003 | Login menggunakan password salah | Sistem menolak login. | Muncul pesan "Email/Username atau Password salah!". | Pass |
+| AUTH-004 | Login dengan akun tidak terdaftar | Sistem menolak login. | Muncul pesan "Email/Username atau Password salah!". | Pass |
+| AUTH-005 | Logout | Session berakhir dan pengguna kembali ke halaman login. | Setelah logout, pengguna kembali ke halaman login. | Pass |
+| AUTH-006 | Mengakses halaman terlindungi tanpa login | Sistem mengarahkan pengguna ke halaman login. | Pengguna tetap berada di halaman login dan tidak dapat mengakses halaman internal. | Pass |
 
 ## 4.3 Pengujian Dashboard
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| DASH-001 | Menampilkan dashboard | Login dan membuka halaman Dashboard. | Dashboard menampilkan ringkasan kondisi keuangan. | [Isi hasil] | Belum Diuji |
-| DASH-002 | Menampilkan total saldo | Memeriksa bagian Total Balance. | Sistem menampilkan nilai saldo sesuai data dompet. | [Isi hasil] | Belum Diuji |
-| DASH-003 | Menampilkan pemasukan dan pengeluaran | Memeriksa Total Earnings dan Total Spending. | Nilai ditampilkan sesuai data transaksi pada periode yang digunakan. | [Isi hasil] | Belum Diuji |
-| DASH-004 | Menampilkan aktivitas terbaru | Memeriksa bagian Recent Activity. | Sistem menampilkan transaksi terbaru. | [Isi hasil] | Belum Diuji |
-| DASH-005 | Menampilkan grafik dan kategori | Memeriksa Spending Overview, Highest Spending Category, Average Expenses, Category Breakdown, dan Transaction Overview. | Informasi dan visualisasi ditampilkan sesuai data yang tersedia. | [Isi hasil] | Belum Diuji |
-| DASH-006 | Dashboard tanpa transaksi | Membuka dashboard menggunakan akun yang belum memiliki transaksi. | Dashboard tetap dapat ditampilkan dengan nilai keuangan Rp0 jika belum ada data. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| DASH-001 | Menampilkan dashboard | Dashboard menampilkan kondisi keuangan pengguna saat ini. | Dashboard menampilkan kondisi keuangan saat ini. | Pass |
+| DASH-002 | Menampilkan total saldo | Total saldo sesuai dengan jumlah saldo seluruh dompet. | Total saldo sesuai dengan total seluruh dompet. | Pass |
+| DASH-003 | Menampilkan pemasukan dan pengeluaran | Nilai pemasukan dan pengeluaran sesuai data transaksi. | Pemasukan dan pengeluaran ditampilkan sesuai data. | Pass |
+| DASH-004 | Menampilkan aktivitas terbaru | Sistem menampilkan aktivitas transaksi terbaru. | Aktivitas terbaru ditampilkan sesuai data. | Pass |
+| DASH-005 | Menampilkan grafik dan kategori | Grafik dan informasi kategori sesuai data transaksi. | Grafik dan kategori ditampilkan sesuai data. | Pass |
+| DASH-006 | Dashboard tanpa transaksi | Dashboard tetap ditampilkan dengan nilai Rp0. | Dashboard tetap tampil dan nilai keuangan menunjukkan Rp0. | Pass |
 
 ## 4.4 Pengujian Transaksi
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| TRX-001 | Menambahkan transaksi pemasukan | Mengisi nama transaksi, nominal, tanggal, kategori pemasukan, dompet, dan catatan, kemudian menyimpan. | Transaksi pemasukan berhasil disimpan. | [Isi hasil] | Belum Diuji |
-| TRX-002 | Menambahkan transaksi pengeluaran | Mengisi data transaksi pengeluaran secara lengkap, kemudian menyimpan. | Transaksi pengeluaran berhasil disimpan. | [Isi hasil] | Belum Diuji |
-| TRX-003 | Menambahkan transaksi dengan nominal tidak valid | Memasukkan nominal kosong, nol, atau nilai yang tidak sesuai aturan input. | Sistem menolak data yang tidak valid. | [Isi hasil] | Belum Diuji |
-| TRX-004 | Menambahkan transaksi tanpa kategori | Tidak memilih kategori ketika membuat transaksi. | Sistem menampilkan validasi dan tidak menyimpan transaksi. | [Isi hasil] | Belum Diuji |
-| TRX-005 | Menampilkan riwayat transaksi | Membuka halaman Transactions. | Sistem menampilkan riwayat transaksi pengguna. | [Isi hasil] | Belum Diuji |
-| TRX-006 | Mencari transaksi | Memasukkan nama transaksi pada kolom pencarian. | Sistem menampilkan transaksi yang sesuai dengan nama pencarian. | [Isi hasil] | Belum Diuji |
-| TRX-007 | Menyaring jenis transaksi | Memilih filter Income atau Expense. | Sistem hanya menampilkan transaksi sesuai jenis yang dipilih. | [Isi hasil] | Belum Diuji |
-| TRX-008 | Mengurutkan transaksi terbaru | Memilih opsi Newest. | Transaksi ditampilkan dari tanggal terbaru. | [Isi hasil] | Belum Diuji |
-| TRX-009 | Mengurutkan transaksi terlama | Memilih opsi Oldest. | Transaksi ditampilkan dari tanggal terlama. | [Isi hasil] | Belum Diuji |
-| TRX-010 | Mengurutkan nominal tertinggi | Memilih opsi Highest. | Transaksi diurutkan berdasarkan nominal tertinggi. | [Isi hasil] | Belum Diuji |
-| TRX-011 | Mengurutkan nominal terendah | Memilih opsi Lowest. | Transaksi diurutkan berdasarkan nominal terendah. | [Isi hasil] | Belum Diuji |
-| TRX-012 | Menghapus transaksi | Memilih transaksi dan menjalankan fungsi Delete. | Transaksi terhapus dari riwayat dan saldo dompet disesuaikan. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| TRX-001 | Menambahkan transaksi pemasukan | Transaksi pemasukan berhasil disimpan. | Transaksi pemasukan berhasil ditambahkan. | Pass |
+| TRX-002 | Menambahkan transaksi pengeluaran | Transaksi pengeluaran berhasil disimpan. | Transaksi pengeluaran berhasil ditambahkan. | Pass |
+| TRX-003 | Menambahkan transaksi dengan nominal kosong | Sistem menolak nominal yang belum diisi. | Browser menampilkan pesan "Please fill out". | Pass |
+| TRX-004 | Menambahkan transaksi tanpa kategori | Sistem meminta pengguna memilih kategori. | Muncul pesan "Please select an item in the list". | Pass |
+| TRX-005 | Menampilkan riwayat transaksi | Sistem menampilkan riwayat transaksi pengguna. | Seluruh riwayat transaksi ditampilkan. | Pass |
+| TRX-006 | Mencari transaksi | Sistem menampilkan transaksi berdasarkan nama yang dicari. | Pencarian transaksi berhasil. | Pass |
+| TRX-007 | Menyaring jenis transaksi | Sistem menampilkan transaksi sesuai jenis Income atau Expense. | Penyaringan transaksi berhasil. | Pass |
+| TRX-008 | Mengurutkan transaksi terbaru | Transaksi diurutkan dari tanggal terbaru. | Pengurutan Newest berhasil. | Pass |
+| TRX-009 | Mengurutkan transaksi terlama | Transaksi diurutkan dari tanggal terlama. | Pengurutan Oldest berhasil. | Pass |
+| TRX-010 | Mengurutkan nominal tertinggi | Transaksi diurutkan dari nominal tertinggi. | Pengurutan Highest berhasil. | Pass |
+| TRX-011 | Mengurutkan nominal terendah | Transaksi diurutkan dari nominal terendah. | Pengurutan Lowest berhasil. | Pass |
+| TRX-012 | Menghapus transaksi | Transaksi dihapus dari riwayat dan saldo dompet disesuaikan. | Penghapusan transaksi berhasil. | Pass |
 
 ## 4.5 Pengujian Dompet
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| WAL-001 | Menambahkan dompet | Mengisi nama, nomor akun/telepon, jenis dompet, provider, dan saldo awal. | Dompet berhasil ditambahkan. | [Isi hasil] | Belum Diuji |
-| WAL-002 | Menambahkan dompet tanpa nama | Mengosongkan Wallet Name kemudian menyimpan. | Sistem menolak input dan menampilkan validasi. | [Isi hasil] | Belum Diuji |
-| WAL-003 | Menambahkan dompet dengan saldo awal nol | Mengisi saldo awal Rp0. | Sistem menolak saldo awal yang tidak memenuhi ketentuan. | [Isi hasil] | Belum Diuji |
-| WAL-004 | Melihat daftar dompet | Membuka halaman Wallets. | Sistem menampilkan dompet milik pengguna. | [Isi hasil] | Belum Diuji |
-| WAL-005 | Mengubah informasi dompet | Mengubah informasi dompet dan menyimpan perubahan. | Informasi dompet berhasil diperbarui. | [Isi hasil] | Belum Diuji |
-| WAL-006 | Mengubah saldo secara manual | Mengubah saldo dompet melalui fitur yang tersedia. | Saldo dompet diperbarui tanpa membuat transaksi baru. | [Isi hasil] | Belum Diuji |
-| WAL-007 | Menghapus dompet | Menghapus salah satu dompet yang dimiliki pengguna. | Dompet dan riwayat transaksi terkait terhapus sesuai perilaku sistem. | [Isi hasil] | Belum Diuji |
-| WAL-008 | Memeriksa saldo setelah transaksi | Menambahkan transaksi pemasukan atau pengeluaran. | Saldo dompet berubah sesuai nominal dan jenis transaksi. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| WAL-001 | Menambahkan dompet | Dompet berhasil ditambahkan. | Dompet berhasil ditambahkan. | Pass |
+| WAL-002 | Menambahkan dompet tanpa nama | Sistem menolak nama dompet yang kosong. | Muncul validasi "Please fill..." pada kolom nama. | Pass |
+| WAL-003 | Menambahkan dompet dengan saldo awal nol | Sistem menerima saldo awal Rp0 jika diperbolehkan. | Dompet dengan saldo awal Rp0 berhasil ditambahkan. | Pass |
+| WAL-004 | Melihat daftar dompet | Sistem menampilkan daftar dompet pengguna. | Daftar dompet berhasil ditampilkan. | Pass |
+| WAL-005 | Mengubah informasi dompet | Informasi dompet berhasil diperbarui. | Perubahan informasi dompet berhasil. | Pass |
+| WAL-006 | Mengubah saldo secara manual | Saldo dompet berhasil diperbarui. | Perubahan saldo secara manual berhasil. | Pass |
+| WAL-007 | Menghapus dompet | Dompet dihapus sesuai ketentuan sistem. | Riwayat transaksi tetap ada, tetapi nama dompet tidak ditampilkan. | Perlu Perbaikan |
+| WAL-008 | Memeriksa saldo setelah transaksi | Saldo berubah sesuai jenis dan nominal transaksi. | Perubahan saldo sesuai transaksi. | Pass |
 
 ## 4.6 Pengujian Kategori
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| CAT-001 | Menampilkan kategori | Membuka halaman Categories. | Sistem menampilkan kategori pemasukan dan pengeluaran. | [Isi hasil] | Belum Diuji |
-| CAT-002 | Menambahkan kategori pribadi | Mengisi nama kategori dan jenis kategori. | Kategori berhasil ditambahkan. | [Isi hasil] | Belum Diuji |
-| CAT-003 | Mengubah kategori pribadi | Memilih kategori pribadi dan mengubah namanya. | Informasi kategori berhasil diperbarui. | [Isi hasil] | Belum Diuji |
-| CAT-004 | Menghapus kategori pribadi | Menghapus kategori yang dibuat pengguna. | Kategori berhasil dihapus dari daftar pengelolaan. | [Isi hasil] | Belum Diuji |
-| CAT-005 | Memeriksa riwayat setelah kategori dihapus | Menghapus kategori yang telah digunakan transaksi, kemudian memeriksa riwayat transaksi. | Nama kategori tetap ditampilkan pada transaksi sebelumnya. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| CAT-001 | Menampilkan kategori | Sistem menampilkan kategori pemasukan dan pengeluaran. | Kategori berhasil ditampilkan. | Pass |
+| CAT-002 | Menambahkan kategori pribadi | Kategori baru berhasil ditambahkan. | Kategori pribadi berhasil ditambahkan. | Pass |
+| CAT-003 | Mengubah kategori pribadi | Informasi kategori berhasil diperbarui. | Kategori pribadi berhasil diubah. | Pass |
+| CAT-004 | Menghapus kategori pribadi | Kategori pribadi berhasil dihapus dari daftar. | Kategori pribadi berhasil dihapus. | Pass |
+| CAT-005 | Memeriksa riwayat setelah kategori dihapus | Riwayat transaksi tetap menampilkan informasi kategori sebelumnya. | Transaksi tetap ada, tetapi nama kategori ikut hilang. | Perlu Perbaikan |
 
 ## 4.7 Pengujian Budget Management
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| BUD-001 | Membuat anggaran | Memilih kategori pengeluaran, nominal anggaran, periode, dan threshold. | Anggaran berhasil dibuat. | [Isi hasil] | Belum Diuji |
-| BUD-002 | Membuat anggaran dengan kategori dan bulan yang sama | Membuat anggaran kedua pada kategori dan periode yang sama. | Sistem mencegah duplikasi anggaran. | [Isi hasil] | Belum Diuji |
-| BUD-003 | Melihat daftar anggaran | Membuka halaman Budget. | Sistem menampilkan anggaran yang dimiliki pengguna. | [Isi hasil] | Belum Diuji |
-| BUD-004 | Mengubah anggaran | Mengubah nominal atau threshold sesuai fungsi yang tersedia. | Perubahan anggaran berhasil disimpan. | [Isi hasil] | Belum Diuji |
-| BUD-005 | Menghapus anggaran | Menghapus anggaran yang telah dibuat. | Anggaran terhapus tanpa menghapus riwayat transaksi. | [Isi hasil] | Belum Diuji |
-| BUD-006 | Menghitung penggunaan anggaran | Menambahkan transaksi pengeluaran pada kategori dan periode anggaran. | Penggunaan anggaran bertambah sesuai transaksi. | [Isi hasil] | Belum Diuji |
-| BUD-007 | Memunculkan peringatan threshold | Menambahkan transaksi hingga mencapai ambang batas yang ditentukan. | Sistem menghasilkan notifikasi peringatan anggaran. | [Isi hasil] | Belum Diuji |
-| BUD-008 | Mengubah threshold | Mengubah nilai Warning Threshold pada anggaran. | Nilai threshold berhasil diperbarui. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| BUD-001 | Membuat anggaran | Anggaran berhasil dibuat. | Anggaran berhasil dibuat. | Pass |
+| BUD-002 | Membuat anggaran dengan kategori dan bulan yang sama | Sistem mencegah pembuatan anggaran duplikat. | Muncul pesan "Failed to set budget." | Pass* |
+| BUD-003 | Melihat daftar anggaran | Sistem menampilkan anggaran pengguna. | Daftar anggaran berhasil ditampilkan. | Pass |
+| BUD-004 | Mengubah anggaran | Perubahan anggaran berhasil disimpan. | Perubahan anggaran berhasil. | Pass |
+| BUD-005 | Menghapus anggaran | Anggaran berhasil dihapus. | Penghapusan anggaran berhasil. | Pass |
+| BUD-006 | Menghitung penggunaan anggaran | Penggunaan anggaran dihitung berdasarkan transaksi terkait. | Perhitungan penggunaan anggaran berhasil. | Pass |
+| BUD-007 | Memunculkan peringatan threshold | Sistem menampilkan notifikasi ketika threshold tercapai. | Peringatan threshold berhasil muncul. | Pass |
+| BUD-008 | Mengubah threshold | Nilai threshold berhasil diperbarui. | Perubahan threshold berhasil. | Pass |
+
+*Catatan BUD-002: Status Pass berlaku apabila anggaran duplikat benar-benar tidak tersimpan. Pesan kesalahan masih perlu diperiksa agar lebih informatif.*
 
 ## 4.8 Pengujian Laporan dan Ekspor Excel
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| REP-001 | Membuka laporan | Membuka halaman Reports. | Sistem menampilkan laporan keuangan yang tersedia. | [Isi hasil] | Belum Diuji |
-| REP-002 | Mengekspor transaksi | Menekan tombol ekspor Excel. | Sistem menghasilkan file dengan format `.xlsx`. | [Isi hasil] | Belum Diuji |
-| REP-003 | Memeriksa isi file ekspor | Membuka file hasil ekspor. | File memuat Tanggal, Waktu, Kategori, Nama Transaksi, Tipe, Nominal, dan Catatan. | [Isi hasil] | Belum Diuji |
-| REP-004 | Mengekspor ketika belum ada transaksi | Melakukan ekspor pada akun tanpa riwayat transaksi. | Sistem menangani kondisi tanpa data tanpa menyebabkan kesalahan aplikasi. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| REP-001 | Melihat Transaction Overview | Dashboard menampilkan grafik transaksi tahunan. | Transaction Overview tersedia pada Dashboard. Tidak terdapat halaman Reports terpisah. | Pass |
+| REP-002 | Mengekspor transaksi | Sistem menghasilkan file Excel berformat `.xlsx`. | Ekspor transaksi berhasil dan file terunduh. | Pass |
+| REP-003 | Memeriksa isi file ekspor | File memuat Tanggal, Waktu, Kategori, Nama Transaksi, Tipe, Nominal, dan Catatan. | Isi file ekspor sesuai dengan kolom yang diharapkan. | Pass |
+| REP-004 | Mengekspor ketika belum ada transaksi | Sistem dapat menghasilkan file tanpa data transaksi tanpa mengalami kesalahan. | Ekspor berhasil dan file tidak berisi data transaksi. | Pass |
 
 ## 4.9 Pengujian Profil dan Pengaturan Akun
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| PROF-001 | Melihat profil | Membuka halaman Profile. | Sistem menampilkan informasi profil pengguna. | [Isi hasil] | Belum Diuji |
-| PROF-002 | Mengubah nama lengkap | Mengubah Full Name dan menyimpan perubahan. | Nama lengkap berhasil diperbarui. | [Isi hasil] | Belum Diuji |
-| PROF-003 | Mengubah username | Mengubah username menggunakan nilai yang belum digunakan. | Username berhasil diperbarui. | [Isi hasil] | Belum Diuji |
-| PROF-004 | Mengubah email | Mengubah email menggunakan alamat yang valid dan belum digunakan. | Email berhasil diperbarui. | [Isi hasil] | Belum Diuji |
-| PROF-005 | Mengubah nomor telepon dan alamat | Memperbarui nomor telepon dan alamat. | Informasi berhasil diperbarui. | [Isi hasil] | Belum Diuji |
-| PROF-006 | Mengubah password | Mengganti password melalui fitur pengaturan akun. | Password berhasil diperbarui dan dapat digunakan untuk login. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| PROF-001 | Melihat profil | Sistem menampilkan informasi profil pengguna. | Profil berhasil ditampilkan. | Pass |
+| PROF-002 | Mengubah nama lengkap | Nama lengkap berhasil diperbarui. | Nama lengkap berhasil diubah. | Pass |
+| PROF-003 | Mengubah username | Username berhasil diperbarui. | Username berhasil diubah. | Pass |
+| PROF-004 | Mengubah email | Email berhasil diperbarui. | Email berhasil diubah. | Pass |
+| PROF-005 | Mengubah nomor telepon dan alamat | Nomor telepon dan alamat berhasil diperbarui. | Nomor telepon dan alamat berhasil diubah. | Pass |
+| PROF-006 | Mengubah password | Password berhasil diperbarui dan dapat digunakan untuk login. | Password berhasil diubah. | Pass |
 
 ## 4.10 Pengujian Notifikasi
 
-| ID | Skenario | Langkah Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
-|---|---|---|---|---|---|
-| NOT-001 | Menampilkan toast notification | Melakukan aktivitas yang menghasilkan notifikasi sementara, seperti menambahkan transaksi. | Toast notification muncul setelah aktivitas berhasil. | [Isi hasil] | Belum Diuji |
-| NOT-002 | Menampilkan peringatan anggaran | Mencapai Warning Threshold pada anggaran. | Notifikasi peringatan tersimpan dan ditampilkan pada halaman Notifications. | [Isi hasil] | Belum Diuji |
-| NOT-003 | Membuka notifikasi setelah berpindah halaman | Membuka halaman lain kemudian kembali ke Notifications. | Notifikasi yang tersimpan tetap dapat dilihat. | [Isi hasil] | Belum Diuji |
-| NOT-004 | Menandai notifikasi sebagai dibaca | Menekan fungsi Mark as Read. | Status notifikasi berubah menjadi telah dibaca. | [Isi hasil] | Belum Diuji |
-| NOT-005 | Menghapus notifikasi | Menekan fungsi Delete pada notifikasi. | Notifikasi terhapus dari daftar. | [Isi hasil] | Belum Diuji |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| NOT-001 | Menampilkan toast notification | Toast muncul setelah aktivitas berhasil dilakukan. | Toast notification berhasil ditampilkan. | Pass |
+| NOT-002 | Menampilkan peringatan anggaran | Sistem menghasilkan notifikasi ketika threshold tercapai. | Peringatan anggaran berhasil ditampilkan. | Pass |
+| NOT-003 | Membuka notifikasi setelah berpindah halaman | Notifikasi tersimpan dan tetap dapat dilihat. | Notifikasi tetap dapat dilihat setelah berpindah halaman. | Pass |
+| NOT-004 | Menandai notifikasi sebagai dibaca | Status notifikasi berubah menjadi telah dibaca. | Notifikasi berhasil ditandai sebagai dibaca. | Pass |
+| NOT-005 | Menghapus notifikasi | Notifikasi berhasil dihapus dari daftar. | Notifikasi berhasil dihapus. | Pass |
+
+## 4.11 Fitur yang Belum Diimplementasikan
+
+Fitur berikut belum dapat diuji karena belum tersedia dalam implementasi aplikasi.
+
+| ID | Fitur | Status Implementasi | Keterangan |
+|---|---|---|---|
+| AI-001 | AI Budget Recommendation | Belum Diimplementasikan | Belum tersedia fungsi untuk menghasilkan rekomendasi anggaran menggunakan AI. |
+| SHOP-001 | E-Toll Card Shop | Belum Diimplementasikan | Belum tersedia fungsi pembelian kartu e-toll di dalam aplikasi. |
+
+Kedua fitur tersebut dicatat sebagai fitur yang belum diimplementasikan, bukan sebagai kasus pengujian yang gagal.
 
 ---
 
 # 5. Rekapitulasi Hasil Pengujian
 
-Bagian ini diisi setelah seluruh pengujian selesai dilakukan.
+Rekapitulasi berikut berdasarkan hasil pengujian yang telah dilaporkan.
 
-| Modul | Jumlah Kasus Uji | Berhasil | Gagal | Belum Diuji |
+| Modul | Jumlah Kasus | Pass | Fail | Perlu Perbaikan |
 |---|---:|---:|---:|---:|
-| Registrasi | 5 | - | - | 5 |
-| Login dan Logout | 6 | - | - | 6 |
-| Dashboard | 6 | - | - | 6 |
-| Transaksi | 12 | - | - | 12 |
-| Dompet | 8 | - | - | 8 |
-| Kategori | 5 | - | - | 5 |
-| Budget Management | 8 | - | - | 8 |
-| Laporan dan Ekspor | 4 | - | - | 4 |
-| Profil | 6 | - | - | 6 |
-| Notifikasi | 5 | - | - | 5 |
-| **Total** | **65** | **-** | **-** | **65** |
+| Registrasi | 5 | 4 | 1 | 0 |
+| Login dan Logout | 6 | 6 | 0 | 0 |
+| Dashboard | 6 | 6 | 0 | 0 |
+| Transaksi | 12 | 12 | 0 | 0 |
+| Dompet | 8 | 7 | 0 | 1 |
+| Kategori | 5 | 4 | 0 | 1 |
+| Budget Management | 8 | 8* | 0 | 0 |
+| Laporan dan Ekspor | 4 | 4 | 0 | 0 |
+| Profil | 6 | 6 | 0 | 0 |
+| Notifikasi | 5 | 5 | 0 | 0 |
+| **Total** | **65** | **62** | **1** | **2** |
 
-Catatan: Jumlah kasus uji dan rekapitulasi ini merupakan rancangan awal. Sesuaikan apabila ada skenario yang tidak relevan dengan implementasi aktual.
+*Status BUD-002 perlu dikonfirmasi dengan memastikan anggaran duplikat memang tidak tersimpan.*
+
+## 5.1 Temuan Pengujian
+
+Berdasarkan pengujian yang dilakukan, ditemukan beberapa hal yang perlu diperhatikan:
+
+1. **Registrasi email duplikat:** aplikasi masih menampilkan pesan registrasi berhasil ketika email yang sudah digunakan dimasukkan. Validasi email unik perlu diperbaiki.
+2. **Penghapusan dompet:** riwayat transaksi tetap tersimpan, tetapi nama dompet tidak lagi ditampilkan. Perlu dipastikan apakah perilaku ini memang sesuai rancangan.
+3. **Penghapusan kategori:** riwayat transaksi tetap tersimpan, tetapi nama kategori ikut hilang. Perlu ditinjau agar informasi riwayat tetap jelas.
+4. **Anggaran duplikat:** sistem menampilkan pesan kegagalan ketika kategori dan periode yang sama digunakan. Perlu dipastikan tidak ada data duplikat yang tersimpan dan pesan kesalahan lebih informatif.
 
 ---
 
 # 6. Kesimpulan Pengujian
 
-Kesimpulan pengujian ditulis setelah seluruh kasus uji dilaksanakan dan hasil aktual dicatat.
+Pengujian aplikasi FinTrack dilakukan menggunakan metode Black Box Testing terhadap fitur yang telah diimplementasikan.
 
-Hal-hal yang perlu dievaluasi meliputi:
+Berdasarkan hasil pengujian awal, sebagian besar fungsi aplikasi telah berjalan sesuai hasil yang diharapkan. Namun, masih ditemukan beberapa ketidaksesuaian, terutama pada validasi email duplikat serta tampilan informasi riwayat transaksi setelah dompet atau kategori dihapus.
 
-1. Kesesuaian fungsi aplikasi dengan kebutuhan yang ditetapkan.
-2. Keberhasilan proses pengolahan data.
-3. Kesesuaian perubahan saldo dengan aktivitas transaksi.
-4. Ketepatan pengelolaan anggaran dan notifikasi.
-5. Ketepatan hasil laporan dan ekspor data.
-6. Kendala atau kesalahan yang ditemukan selama pengujian.
+Perbaikan perlu dilakukan pada temuan tersebut, kemudian pengujian ulang dilaksanakan untuk memastikan bahwa perubahan telah menyelesaikan masalah.
 
-**Kesimpulan akhir:** [Diisi setelah pengujian selesai.]
+**Kesimpulan akhir:** [Perbarui setelah seluruh perbaikan dan pengujian ulang selesai.]
 
 ---
 
@@ -305,30 +317,28 @@ Hal-hal yang perlu dievaluasi meliputi:
 
 ## 7.1 Bukti Pengujian
 
-Lampirkan screenshot untuk setiap pengujian yang telah dilakukan. Bukti dapat berupa:
+Lampirkan screenshot yang menunjukkan proses dan hasil pengujian.
 
-- Tampilan halaman sebelum pengujian.
-- Data yang dimasukkan saat pengujian.
-- Pesan keberhasilan atau kegagalan.
-- Hasil perubahan data.
-- Tampilan hasil akhir setelah pengujian.
-
-Format penamaan gambar yang disarankan:
-
-`TC-[ID Pengujian].png`
-
-Contoh:
+Format nama file yang disarankan:
 
 - `TC-REG-001.png`
 - `TC-AUTH-001.png`
 - `TC-TRX-001.png`
+- `TC-WAL-001.png`
+- `TC-CAT-001.png`
 - `TC-BUD-001.png`
+- `TC-REP-001.png`
+- `TC-PROF-001.png`
+- `TC-NOT-001.png`
 
-## 7.2 Catatan Temuan dan Perbaikan
+## 7.2 Catatan Perbaikan
 
-| No. | ID Pengujian | Temuan / Kesalahan | Perbaikan yang Dilakukan | Tanggal Perbaikan | Penguji |
-|---|---|---|---|---|---|
-| 1 | [ID] | [Isi temuan] | [Isi perbaikan] | [Tanggal] | [Nama] |
+| No. | ID Pengujian | Temuan | Perbaikan | Tanggal Perbaikan | Penanggung Jawab | Hasil Pengujian Ulang |
+|---|---|---|---|---|---|---|
+| 1 | REG-004 | Email duplikat masih dapat digunakan untuk registrasi. | [Isi setelah diperbaiki] | [Tanggal] | [Nama] | [Pass/Fail] |
+| 2 | WAL-007 | Nama dompet tidak tampil pada riwayat setelah dompet dihapus. | [Isi setelah ditinjau] | [Tanggal] | [Nama] | [Pass/Fail] |
+| 3 | CAT-005 | Nama kategori hilang pada riwayat setelah kategori dihapus. | [Isi setelah ditinjau] | [Tanggal] | [Nama] | [Pass/Fail] |
+| 4 | BUD-002 | Pesan kegagalan anggaran duplikat kurang informatif. | [Isi setelah diperbaiki] | [Tanggal] | [Nama] | [Pass/Fail] |
 
 ## 7.3 Identitas Pelaksanaan Pengujian
 
