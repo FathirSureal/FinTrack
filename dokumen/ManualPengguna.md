@@ -24,19 +24,13 @@
 # DAFTAR ISI
 
 1. Pendahuluan
-2. Persiapan Penggunaan Aplikasi
-3. Registrasi Akun
-4. Login dan Logout
-5. Dashboard
-6. Pengelolaan Transaksi
-7. Pengelolaan Dompet
-8. Pengelolaan Kategori
-9. Pengelolaan Anggaran
-10. Laporan Keuangan
-11. Profil dan Pengaturan Akun
-12. Notifikasi
-13. Penanganan Kendala
-14. Penutup
+2. Functional Description of the Software
+3. Installation Instructions
+4. Introductory Manual
+5. Reference Manual
+6. System Administrator's Guide
+7. Penanganan Kendala
+8. Lampiran
 
 ---
 
@@ -44,386 +38,436 @@
 
 ## 1.1 Tujuan Dokumen
 
-Dokumen Manual Pengguna ini disusun sebagai panduan bagi pengguna dalam mengoperasikan aplikasi FinTrack. Dokumen ini menjelaskan langkah-langkah penggunaan setiap fitur yang tersedia agar pengguna dapat memahami dan menggunakan aplikasi dengan baik.
+Dokumen Manual Pengguna ini disusun sebagai panduan penggunaan aplikasi FinTrack. Dokumen ini menjelaskan fungsi aplikasi, persiapan dan instalasi sistem, langkah penggunaan fitur, referensi fungsi, serta petunjuk bagi administrator dalam menjalankan dan memelihara aplikasi.
 
-## 1.2 Deskripsi Aplikasi
+## 1.2 Deskripsi Produk
 
-FinTrack merupakan aplikasi pengelolaan keuangan pribadi berbasis web yang membantu pengguna mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, mengatur anggaran bulanan, serta memantau kondisi keuangan melalui dashboard dan laporan.
+FinTrack merupakan aplikasi pengelolaan keuangan pribadi berbasis web (*Personal Finance Management System*). Aplikasi ini membantu pengguna mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, mengatur anggaran bulanan, serta memantau kondisi keuangan melalui dashboard dan laporan.
 
-Aplikasi ini dirancang agar pengguna dapat mengelola aktivitas keuangan secara lebih terstruktur dan mudah dipantau.
+## 1.3 Target Pengguna
 
-## 1.3 Fitur Aplikasi
+Dokumen ini ditujukan kepada dua kelompok pengguna:
 
-Fitur yang tersedia pada FinTrack meliputi:
+1. **End User:** Pengguna yang memakai FinTrack untuk mencatat dan memantau keuangan pribadi.
+2. **System Administrator:** Pihak yang bertanggung jawab menjalankan, mengonfigurasi, dan memelihara aplikasi serta database FinTrack.
 
-1. Registrasi dan login akun.
-2. Dashboard keuangan.
-3. Pencatatan pemasukan dan pengeluaran.
-4. Pengelolaan beberapa dompet.
-5. Pengelolaan kategori transaksi.
-6. Pengelolaan anggaran bulanan.
-7. Laporan dan ekspor transaksi ke Excel.
-8. Pengelolaan profil akun.
-9. Notifikasi aktivitas dan peringatan anggaran.
+Dalam proyek ini, administrator dapat berasal dari anggota tim pengembang yang menjalankan aplikasi pada lingkungan lokal.
 
-## 1.4 Pengguna Aplikasi
+## 1.4 Ruang Lingkup Fitur
 
-Aplikasi FinTrack ditujukan bagi pengguna yang ingin mencatat dan memantau pemasukan serta pengeluaran keuangan pribadi.
+Fitur yang sudah tersedia dan dijelaskan dalam panduan ini meliputi:
 
----
+- Registrasi, login, dan logout.
+- Dashboard keuangan.
+- Pencatatan pemasukan dan pengeluaran.
+- Pengelolaan dompet.
+- Pengelolaan kategori.
+- Pengelolaan anggaran bulanan.
+- Laporan dan ekspor transaksi ke Excel.
+- Profil dan pengaturan akun.
+- Notifikasi.
 
-# 2. Persiapan Penggunaan Aplikasi
-
-## 2.1 Kebutuhan Perangkat
-
-Untuk menggunakan FinTrack, pengguna memerlukan:
-
-- Komputer atau laptop.
-- Browser, seperti Google Chrome.
-- Koneksi ke server tempat aplikasi dijalankan.
-
-## 2.2 Mengakses Aplikasi
-
-FinTrack merupakan aplikasi web yang saat ini dijalankan pada lingkungan lokal.
-
-Langkah mengakses aplikasi:
-
-1. Pastikan server aplikasi dan database telah dijalankan.
-2. Buka browser Google Chrome.
-3. Masukkan alamat aplikasi FinTrack pada kolom URL.
-
-**Alamat aplikasi:** `TODO: Isi URL aplikasi yang digunakan saat demo atau pengujian.`
+**Catatan:** AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan. Oleh karena itu, kedua fitur tersebut tidak dijelaskan sebagai fitur yang dapat digunakan pada panduan ini.
 
 ---
 
-# 3. Registrasi Akun
+# 2. Functional Description of the Software
 
-Registrasi digunakan oleh pengguna yang belum memiliki akun FinTrack.
+Bagian ini menjelaskan fungsi utama FinTrack dan tujuan setiap modul.
 
-## 3.1 Langkah Registrasi
+## 2.1 Autentikasi Pengguna
 
-1. Buka halaman registrasi FinTrack.
-2. Isi formulir pendaftaran dengan informasi berikut:
-   - Full Name: nama lengkap pengguna.
-   - Username: nama pengguna yang akan digunakan untuk login.
-   - Email: alamat email pengguna.
-   - Phone Number: nomor telepon pengguna.
-   - Password: kata sandi akun.
-   - Confirm Password: konfirmasi kata sandi.
-3. Pastikan seluruh informasi telah diisi dengan benar.
-4. Pastikan username dan email belum digunakan oleh akun lain.
-5. Pastikan password dan confirm password sesuai.
-6. Tekan tombol registrasi untuk mengirimkan data.
-7. Apabila registrasi berhasil, pengguna dapat melanjutkan ke halaman login.
+FinTrack menyediakan registrasi akun, login, dan logout. Pengguna harus memiliki akun untuk mengakses fitur utama aplikasi.
 
-**Catatan:** Akun yang berhasil didaftarkan dapat langsung digunakan tanpa proses verifikasi email.
+## 2.2 Dashboard
+
+Dashboard menampilkan ringkasan kondisi keuangan pengguna, seperti total saldo, total pemasukan, total pengeluaran, grafik pengeluaran, aktivitas transaksi terbaru, kategori pengeluaran tertinggi, rata-rata pengeluaran, dan ringkasan kategori.
+
+## 2.3 Transaction Management
+
+Modul transaksi digunakan untuk mencatat pemasukan (*Income*) dan pengeluaran (*Expense*). Pengguna dapat menambahkan, melihat, mencari, menyaring, dan menghapus transaksi.
+
+Transaksi yang sudah disimpan tidak dapat diedit. Jika terjadi kesalahan, pengguna perlu menghapus transaksi dan membuat transaksi baru.
+
+## 2.4 Wallet Management
+
+Modul dompet digunakan untuk mengelola beberapa sumber penyimpanan uang. Pengguna dapat menambahkan, melihat, mengubah, dan menghapus dompet serta memperbarui saldo secara manual.
+
+Saldo dompet juga diperbarui secara otomatis berdasarkan transaksi.
+
+## 2.5 Category Management
+
+Modul kategori digunakan untuk mengelompokkan transaksi pemasukan dan pengeluaran. Pengguna dapat mengelola kategori pribadi, sedangkan kategori bawaan sistem tersedia sebagai pilihan kategori.
+
+## 2.6 Budget Management
+
+Modul anggaran digunakan untuk menetapkan batas pengeluaran berdasarkan kategori dan periode bulanan. Sistem menghitung penggunaan anggaran berdasarkan transaksi yang sesuai dan memberikan peringatan ketika batas *Warning Threshold* tercapai.
+
+## 2.7 Reports
+
+Modul laporan menyediakan ringkasan keuangan dan fitur ekspor seluruh riwayat transaksi ke file Excel dengan format `.xlsx`.
+
+## 2.8 Profile Management
+
+Modul profil digunakan untuk melihat dan memperbarui informasi akun, seperti nama lengkap, username, email, nomor telepon, alamat, dan password.
+
+## 2.9 Notifications
+
+FinTrack menyediakan notifikasi sementara (*toast notification*) untuk aktivitas tertentu serta halaman notifikasi untuk menyimpan peringatan anggaran.
+
+---
+
+# 3. Installation Instructions
+
+Bagian ini menjelaskan persiapan lingkungan dan langkah menjalankan FinTrack.
+
+## 3.1 Kebutuhan Perangkat Lunak
+
+Lingkungan pengembangan FinTrack menggunakan komponen berikut:
+
+| Komponen | Teknologi |
+|---|---|
+| Sistem Operasi | Windows 11 |
+| IDE | Apache NetBeans |
+| Bahasa Pemrograman | Java |
+| Target Kompilasi | Java 8 |
+| Java Runtime yang digunakan | OpenJDK Temurin 25.0.2 |
+| Backend | Java Servlet dan JSP |
+| Frontend | HTML, CSS, Bootstrap 5.3.0 |
+| Build Tool | Maven |
+| Application Server | Apache Tomcat 8.5.96 |
+| Database | MySQL / MariaDB (versi server aktif perlu dikonfirmasi) |
+| Database Connector | MySQL Connector/J 8.3.0 |
+| Browser | Google Chrome |
+
+## 3.2 Persiapan Sebelum Instalasi
+
+Sebelum menjalankan aplikasi, administrator perlu memastikan:
+
+1. Source code FinTrack sudah tersedia.
+2. Java Development Kit (JDK) sudah terpasang.
+3. Apache NetBeans sudah tersedia.
+4. Apache Tomcat sudah dikonfigurasi.
+5. Maven dapat digunakan untuk membangun aplikasi.
+6. Database server sudah terpasang dan dapat dijalankan.
+7. File SQL database tersedia untuk proses pembuatan struktur database.
+
+## 3.3 Persiapan Database
+
+1. Jalankan database server.
+2. Buka aplikasi pengelola database, seperti HeidiSQL atau phpMyAdmin.
+3. Buat database sesuai nama database yang digunakan pada konfigurasi proyek.
+4. Impor file SQL database yang disediakan oleh tim pengembang.
+5. Periksa apakah seluruh tabel berhasil dibuat.
+6. Pastikan konfigurasi koneksi database pada aplikasi sudah sesuai.
+
+**Nama database:** TODO — Isi sesuai database aktual.
+
+**File SQL:** TODO — Masukkan nama file SQL final yang disertakan dalam repository.
+
+## 3.4 Konfigurasi Koneksi Database
+
+Administrator perlu memeriksa konfigurasi koneksi database pada source code.
+
+Informasi yang perlu disesuaikan:
+
+| Parameter | Nilai |
+|---|---|
+| Host | TODO |
+| Port | TODO |
+| Database Name | TODO |
+| Username Database | TODO |
+| Password Database | TODO |
+
+Nilai konfigurasi harus mengikuti pengaturan database pada komputer yang menjalankan aplikasi. Jangan memasukkan password database pribadi ke dokumentasi publik.
+
+## 3.5 Menjalankan Aplikasi
+
+1. Buka Apache NetBeans.
+2. Buka proyek FinTrack.
+3. Pastikan konfigurasi database sudah sesuai.
+4. Pastikan Apache Tomcat telah dikonfigurasi sebagai server aplikasi.
+5. Jalankan proses build menggunakan Maven.
+6. Jalankan aplikasi melalui server Tomcat.
+7. Buka browser Google Chrome.
+8. Akses alamat aplikasi yang ditampilkan atau dikonfigurasi pada server.
+
+**URL aplikasi:** TODO — Isi alamat lokal aplikasi yang digunakan.
+
+## 3.6 Menghentikan Aplikasi
+
+1. Kembali ke Apache NetBeans.
+2. Hentikan proses aplikasi yang sedang berjalan.
+3. Pastikan server dihentikan sesuai kebutuhan.
+4. Jika database tidak lagi digunakan, administrator dapat menghentikan layanan database melalui pengelola server.
+
+---
+
+# 4. Introductory Manual
+
+Bagian ini memberikan pengenalan dan langkah awal bagi pengguna FinTrack.
+
+## 4.1 Mengakses Aplikasi
+
+1. Pastikan aplikasi FinTrack sudah dijalankan oleh administrator.
+2. Buka Google Chrome.
+3. Masukkan URL aplikasi.
+4. Halaman awal FinTrack akan ditampilkan.
+
+**Screenshot:** TODO — Tambahkan gambar halaman awal aplikasi.
+
+## 4.2 Membuat Akun
+
+Pengguna yang belum memiliki akun perlu melakukan registrasi.
+
+Langkah-langkah:
+
+1. Buka halaman registrasi.
+2. Isi nama lengkap.
+3. Masukkan username.
+4. Masukkan alamat email.
+5. Masukkan nomor telepon.
+6. Masukkan password.
+7. Masukkan kembali password pada kolom konfirmasi.
+8. Tekan tombol registrasi.
+9. Setelah registrasi berhasil, pengguna dapat melakukan login.
+
+Username dan email harus belum digunakan oleh akun lain. Password dan konfirmasi password harus sesuai.
 
 **Screenshot:** TODO — Tambahkan gambar halaman registrasi.
 
----
-
-# 4. Login dan Logout
-
-## 4.1 Login
-
-Login digunakan untuk masuk ke akun FinTrack yang telah terdaftar.
-
-Langkah login:
+## 4.3 Login
 
 1. Buka halaman login.
-2. Masukkan email atau username yang telah didaftarkan.
-3. Masukkan password akun.
+2. Masukkan email atau username.
+3. Masukkan password.
 4. Tekan tombol Login.
-5. Jika informasi yang dimasukkan benar, sistem akan mengarahkan pengguna ke halaman Dashboard.
-
-Jika login gagal, periksa kembali email atau username dan password yang dimasukkan.
+5. Jika informasi benar, pengguna akan diarahkan ke Dashboard.
 
 **Screenshot:** TODO — Tambahkan gambar halaman login.
 
-## 4.2 Logout
+## 4.4 Mengenal Dashboard
 
-Logout digunakan untuk mengakhiri sesi penggunaan akun.
+Setelah login, pengguna akan melihat Dashboard sebagai halaman utama.
 
-Langkah logout:
+Pada halaman ini, pengguna dapat melihat ringkasan saldo, pemasukan, pengeluaran, grafik keuangan, dan aktivitas transaksi terbaru.
 
-1. Buka menu akun atau navigasi yang tersedia.
-2. Pilih menu Logout.
-3. Sistem akan mengakhiri sesi pengguna.
-4. Pengguna akan diarahkan kembali ke halaman login.
+**Screenshot:** TODO — Tambahkan gambar Dashboard.
 
-**Screenshot:** TODO — Tambahkan gambar tombol atau menu logout.
+## 4.5 Navigasi Aplikasi
+
+Gunakan menu navigasi yang tersedia untuk membuka fitur berikut:
+
+| Menu | Kegunaan |
+|---|---|
+| Dashboard | Melihat ringkasan keuangan |
+| Transactions | Mengelola transaksi |
+| Wallets | Mengelola dompet |
+| Categories | Mengelola kategori |
+| Budget | Mengatur anggaran |
+| Reports | Melihat dan mengekspor laporan |
+| Profile | Mengelola informasi akun |
+| Notifications | Melihat peringatan anggaran |
+
+Nama menu pada tabel perlu dicocokkan kembali dengan tampilan aplikasi final.
 
 ---
 
-# 5. Dashboard
+# 5. Reference Manual
 
-Dashboard merupakan halaman utama yang menampilkan ringkasan kondisi keuangan pengguna.
+Bagian ini menjelaskan penggunaan masing-masing fitur secara lebih terperinci.
 
-Informasi yang ditampilkan meliputi:
+## 5.1 Dashboard
 
-| Informasi | Keterangan |
+Dashboard menampilkan informasi:
+
+| Komponen | Fungsi |
 |---|---|
-| Total Balance | Total saldo yang dimiliki pengguna |
-| Total Earnings | Total pemasukan |
-| Total Spending | Total pengeluaran |
-| Spending Overview | Grafik ringkasan pengeluaran |
-| Recent Activity | Aktivitas transaksi terbaru |
-| Highest Spending Category | Kategori dengan pengeluaran tertinggi |
-| Average Expenses | Rata-rata pengeluaran |
-| Category Breakdown | Ringkasan pengeluaran berdasarkan kategori |
-| Transaction Overview | Grafik transaksi tahunan |
+| Total Balance | Menampilkan total saldo pengguna |
+| Total Earnings | Menampilkan total pemasukan |
+| Total Spending | Menampilkan total pengeluaran |
+| Spending Overview | Menampilkan grafik pengeluaran |
+| Recent Activity | Menampilkan aktivitas transaksi terbaru |
+| Highest Spending Category | Menampilkan kategori pengeluaran tertinggi |
+| Average Expenses | Menampilkan rata-rata pengeluaran |
+| Category Breakdown | Menampilkan ringkasan transaksi per kategori |
+| Transaction Overview | Menampilkan grafik transaksi tahunan |
 
-## 5.1 Melihat Ringkasan Keuangan
+Data dashboard bulanan mengikuti bulan berjalan secara otomatis. Jika belum terdapat transaksi, dashboard tetap ditampilkan dengan nilai Rp0.
 
-1. Login ke aplikasi FinTrack.
-2. Setelah berhasil login, pengguna akan masuk ke halaman Dashboard.
-3. Lihat informasi saldo, pemasukan, dan pengeluaran.
-4. Perhatikan grafik untuk mengetahui gambaran aktivitas keuangan.
-5. Periksa Recent Activity untuk melihat transaksi terbaru.
+## 5.2 Transactions
 
-Dashboard bulanan menampilkan informasi berdasarkan bulan berjalan secara otomatis.
-
-Apabila pengguna belum memiliki transaksi, dashboard tetap ditampilkan dengan nilai transaksi sebesar Rp0.
-
-**Screenshot:** TODO — Tambahkan gambar halaman Dashboard.
-
----
-
-# 6. Pengelolaan Transaksi
-
-Menu Transactions digunakan untuk mencatat pemasukan dan pengeluaran pengguna.
-
-## 6.1 Menambahkan Transaksi
-
-Langkah menambahkan transaksi:
+### A. Menambahkan Transaksi
 
 1. Buka menu Transactions.
-2. Pilih fitur untuk menambahkan transaksi.
-3. Tentukan jenis transaksi, yaitu Income atau Expense.
-4. Isi informasi transaksi:
-   - Transaction Name: nama transaksi.
-   - Amount: nominal transaksi.
-   - Transaction Date: tanggal transaksi.
-   - Category: kategori transaksi.
-   - Wallet: dompet yang digunakan.
-   - Description: catatan tambahan.
-5. Periksa kembali data transaksi.
-6. Tekan tombol penyimpanan.
-7. Transaksi yang berhasil disimpan akan muncul pada riwayat transaksi.
+2. Pilih fitur tambah transaksi.
+3. Tentukan jenis transaksi Income atau Expense.
+4. Isi nama transaksi.
+5. Masukkan nominal transaksi.
+6. Tentukan tanggal transaksi.
+7. Pilih kategori.
+8. Pilih dompet.
+9. Tambahkan deskripsi atau catatan jika diperlukan.
+10. Simpan transaksi.
 
-Saldo dompet akan diperbarui secara otomatis berdasarkan transaksi yang ditambahkan.
+Saldo dompet akan diperbarui berdasarkan transaksi yang berhasil disimpan.
 
-**Screenshot:** TODO — Tambahkan gambar formulir penambahan transaksi.
+### B. Melihat Riwayat Transaksi
 
-## 6.2 Melihat Riwayat Transaksi
+Buka menu Transactions untuk melihat daftar transaksi yang telah dicatat.
 
-1. Buka menu Transactions.
-2. Sistem menampilkan daftar transaksi yang telah dicatat.
-3. Periksa nama transaksi, nominal, tanggal, kategori, dan jenis transaksi.
+### C. Mencari dan Menyaring Transaksi
 
-## 6.3 Mencari dan Menyaring Transaksi
+Pencarian dilakukan berdasarkan nama transaksi. Pengguna juga dapat menggunakan pilihan berikut:
 
-Pengguna dapat mencari transaksi berdasarkan nama transaksi.
-
-Selain itu, tersedia pilihan penyaringan dan pengurutan berikut:
-
-| Pilihan | Fungsi |
+| Pilihan | Kegunaan |
 |---|---|
-| Income | Menampilkan transaksi pemasukan |
-| Expense | Menampilkan transaksi pengeluaran |
+| Income | Menampilkan pemasukan |
+| Expense | Menampilkan pengeluaran |
 | Newest | Mengurutkan transaksi terbaru |
 | Oldest | Mengurutkan transaksi terlama |
 | Highest | Mengurutkan nominal tertinggi |
 | Lowest | Mengurutkan nominal terendah |
 
-## 6.4 Menghapus Transaksi
+### D. Menghapus Transaksi
 
-Langkah menghapus transaksi:
+1. Cari transaksi yang akan dihapus.
+2. Pilih tombol hapus pada transaksi.
+3. Lakukan konfirmasi jika diminta.
+4. Sistem menghapus transaksi dan menyesuaikan saldo dompet.
 
-1. Buka menu Transactions.
-2. Cari transaksi yang ingin dihapus.
-3. Pilih tombol atau ikon hapus pada transaksi.
-4. Konfirmasi penghapusan jika sistem menampilkan konfirmasi.
-5. Setelah transaksi dihapus, saldo dompet akan disesuaikan kembali secara otomatis.
+**Perhatian:** Transaksi yang sudah disimpan tidak dapat diedit. Penghapusan transaksi akan memengaruhi saldo dompet terkait.
 
-**Penting:** Transaksi yang sudah disimpan tidak dapat diedit. Jika terdapat kesalahan, pengguna perlu menghapus transaksi tersebut dan membuat transaksi baru dengan informasi yang benar.
+**Screenshot:** TODO — Tambahkan gambar halaman Transactions.
 
-**Screenshot:** TODO — Tambahkan gambar riwayat transaksi dan proses penghapusan.
+## 5.3 Wallets
 
----
-
-# 7. Pengelolaan Dompet
-
-Menu Wallets digunakan untuk mengelola sumber penyimpanan uang yang dimiliki pengguna.
-
-## 7.1 Menambahkan Dompet
-
-Langkah menambahkan dompet:
+### A. Menambahkan Dompet
 
 1. Buka menu Wallets.
-2. Pilih fitur penambahan dompet.
-3. Isi informasi dompet:
-   - Wallet Name: nama dompet.
-   - Account Number / Phone Number: nomor rekening atau nomor telepon.
-   - Wallet Type: jenis dompet.
-   - Provider Name: nama penyedia.
-   - Initial Balance: saldo awal.
-4. Pastikan saldo awal lebih besar dari Rp0.
-5. Simpan informasi dompet.
-6. Dompet yang berhasil dibuat akan muncul pada daftar dompet.
+2. Pilih tambah dompet.
+3. Isi Wallet Name.
+4. Isi Account Number / Phone Number jika diperlukan.
+5. Pilih Wallet Type.
+6. Isi Provider Name.
+7. Masukkan Initial Balance.
+8. Simpan dompet.
 
 Jenis dompet yang tersedia:
 - E-Wallet / Digital.
 - Physical Card / Cash.
 
-**Screenshot:** TODO — Tambahkan gambar formulir penambahan dompet.
+Saldo awal harus lebih besar dari Rp0.
 
-## 7.2 Melihat Dompet
-
-1. Buka menu Wallets.
-2. Sistem menampilkan daftar dompet pengguna.
-3. Pilih atau lihat dompet untuk mengetahui informasi dan saldo yang tersedia.
-
-## 7.3 Mengubah Informasi Dompet
+### B. Mengubah Informasi Dompet
 
 1. Buka menu Wallets.
-2. Pilih dompet yang ingin diubah.
+2. Pilih dompet yang ingin diperbarui.
 3. Pilih fitur edit.
-4. Perbarui informasi dompet yang diperlukan.
+4. Ubah informasi yang diperlukan.
 5. Simpan perubahan.
 
-## 7.4 Mengubah Saldo Dompet
+### C. Mengubah Saldo Manual
 
-Pengguna dapat mengubah saldo dompet secara langsung melalui fitur yang tersedia.
+Pengguna dapat mengubah saldo dompet secara langsung melalui fitur yang tersedia. Perubahan ini tidak menghasilkan catatan transaksi baru.
 
-Perubahan saldo secara manual tidak membuat catatan transaksi baru.
+### D. Menghapus Dompet
 
-## 7.5 Menghapus Dompet
+1. Pilih dompet yang ingin dihapus.
+2. Tekan tombol hapus.
+3. Periksa kembali dompet yang akan dihapus.
+4. Lanjutkan penghapusan.
 
-1. Buka menu Wallets.
-2. Pilih dompet yang ingin dihapus.
-3. Pilih tombol atau ikon hapus.
-4. Periksa kembali dompet yang akan dihapus.
-5. Lanjutkan penghapusan jika sudah yakin.
+**Perhatian:** Menghapus dompet juga menghapus riwayat transaksi yang terkait dengan dompet tersebut.
 
-**Peringatan:** Menghapus dompet juga akan menghapus riwayat transaksi yang terkait dengan dompet tersebut. Pastikan pengguna telah mempertimbangkan dampaknya sebelum melakukan penghapusan.
+**Screenshot:** TODO — Tambahkan gambar halaman Wallets.
 
-**Screenshot:** TODO — Tambahkan gambar daftar dompet dan proses penghapusan.
+## 5.4 Categories
 
----
+### A. Melihat Kategori
 
-# 8. Pengelolaan Kategori
+Buka menu Categories untuk melihat kategori pemasukan dan pengeluaran.
 
-Menu Categories digunakan untuk mengelompokkan transaksi berdasarkan jenis pemasukan dan pengeluaran.
-
-## 8.1 Melihat Kategori
+### B. Menambahkan Kategori
 
 1. Buka menu Categories.
-2. Sistem menampilkan kategori yang tersedia.
-3. Kategori dibedakan berdasarkan jenis Income dan Expense.
-
-## 8.2 Menambahkan Kategori
-
-1. Buka menu Categories.
-2. Pilih fitur tambah kategori.
+2. Pilih tambah kategori.
 3. Masukkan nama kategori.
-4. Tentukan jenis kategori, Income atau Expense.
+4. Pilih jenis Income atau Expense.
 5. Simpan kategori.
 
-Kategori yang dibuat pengguna hanya dapat dilihat dan dikelola oleh pemiliknya.
+### C. Mengubah Kategori
 
-## 8.3 Mengubah Kategori
+1. Pilih kategori pribadi.
+2. Pilih fitur edit.
+3. Ubah informasi kategori.
+4. Simpan perubahan.
 
-1. Buka menu Categories.
-2. Pilih kategori pribadi yang ingin diubah.
-3. Pilih fitur edit.
-4. Ubah informasi kategori.
-5. Simpan perubahan.
+### D. Menghapus Kategori
 
-## 8.4 Menghapus Kategori
+1. Pilih kategori pribadi.
+2. Tekan tombol hapus.
+3. Konfirmasi penghapusan jika diminta.
 
-1. Buka menu Categories.
-2. Pilih kategori pribadi yang ingin dihapus.
-3. Pilih tombol atau ikon hapus.
-4. Konfirmasi penghapusan jika diminta.
-
-**Catatan:** Nama kategori yang telah digunakan pada transaksi sebelumnya tetap ditampilkan pada riwayat transaksi meskipun kategori tersebut dihapus.
+Nama kategori yang sudah digunakan pada transaksi sebelumnya tetap ditampilkan pada riwayat transaksi.
 
 **Screenshot:** TODO — Tambahkan gambar halaman Categories.
 
----
+## 5.5 Budget Management
 
-# 9. Pengelolaan Anggaran
-
-Menu Budget digunakan untuk mengatur batas pengeluaran berdasarkan kategori dan periode bulanan.
-
-## 9.1 Membuat Anggaran
+### A. Membuat Anggaran
 
 1. Buka menu Budget.
-2. Pilih fitur tambah anggaran.
+2. Pilih tambah anggaran.
 3. Pilih kategori pengeluaran.
 4. Masukkan nominal anggaran.
-5. Tentukan Warning Threshold.
-6. Pilih periode bulan yang sesuai.
+5. Tentukan periode bulan.
+6. Atur Warning Threshold.
 7. Simpan anggaran.
 
-Satu kategori pengeluaran hanya dapat memiliki satu anggaran pada periode bulan yang sama.
+Satu kategori hanya dapat memiliki satu anggaran pada periode bulan yang sama.
 
-## 9.2 Melihat Penggunaan Anggaran
+### B. Melihat Penggunaan Anggaran
 
-1. Buka menu Budget.
-2. Pilih atau lihat anggaran yang telah dibuat.
-3. Sistem menampilkan nominal anggaran dan penggunaan anggaran berdasarkan transaksi yang sesuai dengan kategori dan periode tersebut.
+Sistem menghitung penggunaan anggaran berdasarkan transaksi pengeluaran yang sesuai dengan kategori dan periode anggaran.
 
-## 9.3 Mengubah Anggaran
+### C. Mengubah Anggaran
 
-1. Buka menu Budget.
-2. Pilih anggaran yang ingin diubah.
-3. Pilih fitur edit.
-4. Perbarui informasi yang dapat diubah.
-5. Simpan perubahan.
+1. Pilih anggaran yang ingin diperbarui.
+2. Pilih fitur edit.
+3. Ubah informasi yang dapat diperbarui.
+4. Simpan perubahan.
 
-Pengguna dapat mengatur Warning Threshold sesuai kebutuhan.
+### D. Menghapus Anggaran
 
-## 9.4 Menghapus Anggaran
+1. Pilih anggaran.
+2. Tekan tombol hapus.
+3. Konfirmasi penghapusan jika diminta.
 
-1. Buka menu Budget.
-2. Pilih anggaran yang ingin dihapus.
-3. Pilih tombol atau ikon hapus.
-4. Konfirmasi penghapusan jika diminta.
+Menghapus anggaran tidak menghapus transaksi yang pernah dihitung dalam anggaran tersebut.
 
-Penghapusan anggaran tidak menghapus transaksi yang sebelumnya digunakan dalam perhitungan anggaran.
+### E. Peringatan Anggaran
 
-## 9.5 Peringatan Anggaran
+Sistem menampilkan notifikasi ketika penggunaan anggaran mencapai Warning Threshold. Peringatan tersebut tersimpan pada halaman Notifications.
 
-Sistem memberikan notifikasi ketika penggunaan anggaran mencapai Warning Threshold yang telah ditentukan.
+**Screenshot:** TODO — Tambahkan gambar halaman Budget.
 
-**Screenshot:** TODO — Tambahkan gambar halaman Budget dan peringatan anggaran.
+## 5.6 Reports
 
----
-
-# 10. Laporan Keuangan
-
-Menu Reports digunakan untuk melihat dan mengekspor data transaksi pengguna.
-
-## 10.1 Melihat Laporan
+### A. Melihat Laporan
 
 1. Buka menu Reports.
-2. Lihat informasi laporan yang ditampilkan oleh sistem.
-3. Periksa data transaksi dan ringkasan keuangan yang tersedia.
+2. Lihat ringkasan dan informasi transaksi yang tersedia.
 
-## 10.2 Mengekspor Data ke Excel
-
-Langkah ekspor data:
+### B. Ekspor Laporan Excel
 
 1. Buka menu Reports.
 2. Pilih fitur Export Excel.
-3. Sistem akan menghasilkan file laporan dalam format `.xlsx`.
-4. File akan diunduh langsung ke perangkat pengguna.
-5. Buka file menggunakan Microsoft Excel atau aplikasi spreadsheet yang mendukung format tersebut.
+3. Sistem menghasilkan file dengan format `.xlsx`.
+4. File akan diunduh ke perangkat pengguna.
+5. Buka file menggunakan aplikasi spreadsheet yang mendukung format Excel.
 
-Data yang diekspor mencakup seluruh riwayat transaksi dengan kolom:
-
+File ekspor mencakup seluruh riwayat transaksi dengan kolom:
 - Tanggal.
 - Waktu.
 - Kategori.
@@ -432,20 +476,15 @@ Data yang diekspor mencakup seluruh riwayat transaksi dengan kolom:
 - Nominal.
 - Catatan.
 
-**Screenshot:** TODO — Tambahkan gambar halaman Reports dan hasil file Excel.
+**Screenshot:** TODO — Tambahkan gambar halaman Reports dan contoh file Excel.
 
----
+## 5.7 Profile
 
-# 11. Profil dan Pengaturan Akun
+### A. Melihat Profil
 
-Menu Profile digunakan untuk melihat dan memperbarui informasi akun.
+Buka menu Profile untuk melihat informasi akun.
 
-## 11.1 Melihat Profil
-
-1. Buka menu Profile.
-2. Sistem menampilkan informasi akun pengguna.
-
-## 11.2 Mengubah Informasi Profil
+### B. Mengubah Profil
 
 Informasi yang dapat diperbarui meliputi:
 
@@ -456,75 +495,177 @@ Informasi yang dapat diperbarui meliputi:
 - Alamat.
 - Password.
 
-Langkah memperbarui profil:
+Langkah-langkah:
 
 1. Buka menu Profile.
-2. Pilih fitur edit profil.
-3. Perbarui informasi yang ingin diubah.
-4. Masukkan password baru jika ingin mengganti password.
-5. Simpan perubahan.
-6. Pastikan informasi yang ditampilkan sudah sesuai.
+2. Pilih fitur edit.
+3. Ubah informasi yang diperlukan.
+4. Simpan perubahan.
 
-**Catatan:** FinTrack menggunakan avatar bawaan dan tidak menyediakan fitur unggah foto profil.
+Aplikasi menggunakan avatar bawaan dan tidak menyediakan fitur unggah foto profil.
 
 **Screenshot:** TODO — Tambahkan gambar halaman Profile.
 
----
+## 5.8 Notifications
 
-# 12. Notifikasi
+### A. Melihat Notifikasi
 
-Notifikasi digunakan untuk memberikan informasi kepada pengguna mengenai aktivitas dan peringatan anggaran.
+Buka menu Notifications untuk melihat notifikasi peringatan anggaran yang tersimpan.
 
-## 12.1 Toast Notification
+### B. Menandai Notifikasi sebagai Dibaca
 
-Toast Notification merupakan pemberitahuan sementara yang muncul setelah pengguna melakukan aktivitas tertentu, seperti login atau menambahkan transaksi.
+1. Pilih notifikasi yang ingin ditandai.
+2. Gunakan fitur mark as read.
+3. Periksa perubahan status notifikasi.
 
-Pengguna tidak perlu membuka halaman khusus untuk melihat pemberitahuan tersebut.
+### C. Menghapus Notifikasi
 
-## 12.2 Melihat Notifikasi
+1. Pilih notifikasi yang ingin dihapus.
+2. Tekan tombol hapus.
+3. Konfirmasi jika diminta.
 
-1. Buka menu Notifications.
-2. Sistem menampilkan notifikasi peringatan anggaran yang tersimpan.
-3. Pilih notifikasi untuk melihat informasi yang tersedia.
-
-## 12.3 Menandai Notifikasi sebagai Telah Dibaca
-
-1. Buka menu Notifications.
-2. Pilih notifikasi yang ingin ditandai.
-3. Gunakan fitur mark as read jika tersedia.
-4. Status notifikasi akan diperbarui.
-
-## 12.4 Menghapus Notifikasi
-
-1. Buka menu Notifications.
-2. Pilih notifikasi yang ingin dihapus.
-3. Tekan tombol atau ikon hapus.
-4. Konfirmasi penghapusan jika diminta.
+Selain halaman Notifications, sistem juga menampilkan toast notification untuk aktivitas tertentu, seperti login dan penambahan transaksi.
 
 **Screenshot:** TODO — Tambahkan gambar halaman Notifications.
 
+## 5.9 Logout
+
+1. Buka menu akun atau navigasi yang menyediakan fitur Logout.
+2. Pilih Logout.
+3. Sistem mengakhiri sesi pengguna.
+4. Pengguna diarahkan kembali ke halaman login.
+
+**Screenshot:** TODO — Tambahkan gambar menu Logout.
+
 ---
 
-# 13. Penanganan Kendala
+# 6. System Administrator's Guide
 
-Berikut beberapa kendala yang mungkin dialami pengguna beserta langkah penanganannya.
+Bagian ini ditujukan kepada administrator atau anggota tim pengembang yang bertanggung jawab menjalankan dan memelihara FinTrack.
 
-| Kendala | Kemungkinan Penyebab | Solusi |
+## 6.1 Tanggung Jawab Administrator
+
+Administrator bertanggung jawab untuk:
+
+1. Menyiapkan lingkungan aplikasi.
+2. Menjalankan server aplikasi.
+3. Menjalankan dan memeriksa database.
+4. Mengatur konfigurasi koneksi aplikasi.
+5. Memastikan aplikasi dapat diakses.
+6. Melakukan pemeliharaan dan pencadangan database.
+7. Memeriksa kendala yang terjadi pada aplikasi.
+
+## 6.2 Pengelolaan Database
+
+Administrator perlu memastikan database berjalan sebelum aplikasi digunakan.
+
+Langkah pemeriksaan:
+
+1. Jalankan layanan database.
+2. Buka HeidiSQL atau phpMyAdmin.
+3. Hubungkan ke server database.
+4. Periksa keberadaan database FinTrack.
+5. Periksa tabel yang digunakan aplikasi.
+6. Pastikan aplikasi menggunakan konfigurasi koneksi yang benar.
+
+**Catatan:** Struktur tabel dan relasi database harus mengikuti file SQL dan ERD final proyek.
+
+## 6.3 Pengelolaan Server Aplikasi
+
+1. Buka Apache NetBeans.
+2. Periksa konfigurasi Apache Tomcat.
+3. Pastikan server dapat dijalankan.
+4. Jalankan proyek FinTrack.
+5. Periksa log server jika aplikasi gagal dijalankan.
+6. Pastikan halaman aplikasi dapat diakses melalui browser.
+
+## 6.4 Pencadangan Database
+
+Administrator disarankan melakukan pencadangan database secara berkala.
+
+Langkah umum:
+
+1. Buka HeidiSQL atau phpMyAdmin.
+2. Pilih database FinTrack.
+3. Gunakan fitur ekspor database.
+4. Pilih format SQL.
+5. Simpan file hasil ekspor pada lokasi penyimpanan yang aman.
+6. Pastikan file hasil ekspor tersedia dan dapat dibaca.
+
+File cadangan perlu disimpan terpisah dari database aktif agar dapat digunakan ketika terjadi masalah.
+
+## 6.5 Keamanan dan Pengelolaan Akses
+
+Hal-hal yang perlu diperhatikan administrator:
+
+- Password pengguna disimpan menggunakan BCrypt.
+- Query database menggunakan PreparedStatement pada bagian yang telah diterapkan.
+- Halaman yang memerlukan autentikasi tidak dapat diakses oleh pengguna yang belum login.
+- Session digunakan untuk mempertahankan status login pengguna.
+- Informasi koneksi database dan kredensial tidak boleh dibagikan secara publik.
+
+## 6.6 Batasan Administrasi
+
+Pada versi aplikasi saat ini, belum tersedia dashboard administrator khusus. Pengelolaan teknis dilakukan melalui lingkungan pengembangan dan database sesuai kewenangan tim pengembang.
+
+---
+
+# 7. Penanganan Kendala
+
+| Kendala | Kemungkinan Penyebab | Penanganan |
 |---|---|---|
-| Tidak dapat login | Email/username atau password salah | Periksa kembali informasi login |
-| Tidak dapat registrasi | Username atau email telah digunakan | Gunakan username atau email yang berbeda |
-| Data transaksi tidak muncul | Transaksi belum berhasil disimpan | Periksa kembali proses penyimpanan dan muat ulang halaman |
-| Saldo tidak sesuai | Terdapat perubahan transaksi atau saldo manual | Periksa kembali riwayat transaksi dan saldo dompet |
-| Tidak dapat membuat anggaran | Anggaran kategori dan bulan tersebut sudah tersedia | Periksa daftar anggaran yang sudah dibuat |
-| Notifikasi tidak muncul | Warning Threshold belum tercapai | Periksa penggunaan anggaran dan nilai threshold |
-| Halaman tidak dapat dibuka | Server aplikasi atau database belum berjalan | Pastikan server dan database aktif |
+| Aplikasi tidak dapat dibuka | Server Tomcat belum berjalan | Jalankan server aplikasi |
+| Login gagal | Email/username atau password tidak sesuai | Periksa kembali informasi login |
+| Registrasi gagal | Username atau email sudah digunakan | Gunakan informasi yang berbeda |
+| Data tidak muncul | Data belum tersimpan atau koneksi database bermasalah | Periksa proses penyimpanan dan koneksi |
+| Saldo tidak sesuai | Transaksi atau perubahan saldo manual | Periksa riwayat transaksi dan saldo dompet |
+| Anggaran tidak dapat dibuat | Anggaran kategori dan bulan tersebut sudah tersedia | Periksa anggaran yang telah dibuat |
+| Notifikasi anggaran belum muncul | Warning Threshold belum tercapai | Periksa penggunaan anggaran |
+| Ekspor Excel gagal | Terjadi kendala pada proses ekspor | Periksa kembali halaman Reports dan kondisi aplikasi |
 
-Jika kendala masih terjadi, pengguna dapat menghubungi tim pengembang FinTrack.
+Jika kendala tidak dapat diselesaikan, pengguna dapat menghubungi tim pengembang.
 
 ---
 
-# 14. Penutup
+# 8. Lampiran
 
-Manual Pengguna ini diharapkan dapat membantu pengguna memahami dan mengoperasikan aplikasi FinTrack. Dengan mengikuti panduan yang telah dijelaskan, pengguna dapat mencatat aktivitas keuangan, mengelola dompet, mengatur anggaran, serta memantau kondisi keuangan secara lebih terstruktur.
+## 8.1 Screenshot Aplikasi
 
-Dokumen ini dapat diperbarui apabila terdapat perubahan fitur, tampilan, atau alur penggunaan aplikasi FinTrack.
+Tambahkan screenshot aktual dari setiap halaman berikut:
+
+| No. | Halaman | Screenshot |
+|---|---|---|
+| 1 | Registrasi | TODO |
+| 2 | Login | TODO |
+| 3 | Dashboard | TODO |
+| 4 | Transactions | TODO |
+| 5 | Wallets | TODO |
+| 6 | Categories | TODO |
+| 7 | Budget | TODO |
+| 8 | Reports | TODO |
+| 9 | Profile | TODO |
+| 10 | Notifications | TODO |
+
+## 8.2 Informasi Tambahan
+
+- Repository GitHub: TODO
+- URL aplikasi: TODO
+- Nama database: TODO
+- File SQL: TODO
+- Kontak tim pengembang: TODO
+
+## 8.3 Riwayat Perubahan Dokumen
+
+| Versi | Tanggal Revisi | Deskripsi Perubahan | Penulis |
+|---|---|---|---|
+| 1.0 | 24 Desember 2026 | Pembuatan awal Manual Pengguna FinTrack. | Kelompok FinTrack |
+
+Setiap perubahan pada isi panduan harus dicatat dengan versi, tanggal revisi aktual, deskripsi perubahan, dan nama anggota yang melakukan revisi.
+
+---
+
+# Penutup
+
+Dokumen Manual Pengguna ini menjelaskan fungsi, instalasi, pengenalan, penggunaan fitur, dan pengelolaan aplikasi FinTrack. Dokumen ini menjadi panduan bagi pengguna akhir maupun administrator dalam menggunakan dan menjalankan aplikasi.
+
+Dokumen perlu diperbarui apabila terdapat perubahan pada fitur, tampilan, konfigurasi, atau prosedur penggunaan aplikasi.
