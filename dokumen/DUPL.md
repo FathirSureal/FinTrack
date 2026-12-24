@@ -25,7 +25,7 @@
 | Versi | Tanggal Revisi | Deskripsi Perubahan | Penulis |
 |---|---|---|---|
 | 1.0 | 5 Desember 2026 | Pembuatan dan pengisian hasil pengujian awal aplikasi FinTrack. | Kelompok FinTrack |
-| 1.1 | [Isi tanggal] | [Isi perubahan berikutnya jika ada]. | [Nama] |
+| 1.1 | 24 Desember 2026 | Update spesifikasi device testing. | Kelompok Fintrack|
 
 # Daftar Isi
 
@@ -85,25 +85,25 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan sehi
 
 | Komponen | Spesifikasi |
 |---|---|
-| Perangkat | Laptop/Komputer |
-| Prosesor | [Isi spesifikasi] |
-| RAM | [Isi kapasitas] |
-| Penyimpanan | [Isi kapasitas] |
+| Perangkat | Laptop MSI Sword 16 HX |
+| Prosesor | Intel Core i7-13700HX|
+| RAM | 16 GB 4800 mega hz |
+| Penyimpanan | 1 TB SSD |
 
 ## 2.2 Perangkat Lunak
 
 | Komponen | Teknologi / Versi |
 |---|---|
 | Sistem Operasi | Windows 11 |
-| IDE | Apache NetBeans |
+| IDE | Apache NetBeans/Visual Studio Code |
 | Bahasa Pemrograman | Java |
 | Target Kompilasi | Java 8 |
 | JDK Runtime | OpenJDK 25.0.2 Temurin |
 | Web Server | Apache Tomcat 8.5.96 |
 | Database | MariaDB 10.4.32 / MySQL-compatible |
 | Database Management | HeidiSQL |
-| Database Server Control | XAMPP |
-| Browser | Google Chrome |
+| Database Server Control | XAMPP & Windows PowerShell (manual) |
+| Browser | Google Chrome & Brave |
 | Frontend | JSP, HTML, CSS, Bootstrap 5.3.0 |
 | Build Tool | Apache Maven |
 
