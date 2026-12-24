@@ -5,7 +5,7 @@
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
 **Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
-**Versi Dokumen:** 1.1  
+**Versi Dokumen:** 1.2  
 **Tahun:** 2026
 
 ### Anggota Kelompok
@@ -24,8 +24,9 @@
 
 | Versi | Tanggal | Deskripsi Perubahan | Penulis |
 |---|---|---|---|
-| 1.0 |  5 November 2026 | Pembuatan dokumen awal SKPL FinTrack. | Kelompok FinTrack |
+| 1.0 | 5 November 2026 | Pembuatan dokumen awal SKPL FinTrack. | Kelompok FinTrack |
 | 1.1 | 21 Desember 2026 | Pembaruan kebutuhan data berdasarkan struktur database terbaru, meliputi entitas, atribut, dan relasi antartabel. | Kelompok FinTrack |
+| 1.2 | 24 Desember 2026 | Pembaruan ruang lingkup, kebutuhan fungsional, batasan sistem, dan kebutuhan integrasi berdasarkan implementasi Budget Management, AI Budget Recommendation, serta E-Toll Card Shop. | Kelompok FinTrack |
 
 ---
 
@@ -51,9 +52,12 @@ Dokumen ini menjadi acuan dalam proses pengembangan, implementasi, dan pengujian
 
 ### 1.2 Ruang Lingkup
 
-FinTrack merupakan aplikasi pengelolaan keuangan pribadi yang memungkinkan pengguna mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, membuat anggaran bulanan, serta memantau kondisi keuangan melalui dashboard dan laporan.
+FinTrack merupakan aplikasi pengelolaan keuangan pribadi berbasis web yang memungkinkan pengguna mencatat pemasukan dan pengeluaran, mengelola beberapa dompet, membuat anggaran bulanan, serta memantau kondisi keuangan melalui dashboard dan visualisasi keuangan.
+
+Selain fungsi pengelolaan keuangan, FinTrack menyediakan fitur AI Budget Recommendation untuk membantu pengguna memperoleh rekomendasi anggaran berdasarkan kondisi keuangannya. Aplikasi juga menyediakan E-Toll Card Shop yang memungkinkan pengguna melihat katalog dan melakukan pembelian kartu e-toll secara langsung melalui aplikasi.
 
 Fitur utama FinTrack meliputi:
+
 1. Registrasi, login, dan logout.
 2. Dashboard keuangan.
 3. Pengelolaan transaksi pemasukan dan pengeluaran.
@@ -65,8 +69,8 @@ Fitur utama FinTrack meliputi:
 9. Ekspor data transaksi ke Excel.
 10. Pengelolaan profil dan pengaturan akun.
 11. Notifikasi.
-
-Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rencana pengembangan, tetapi belum diimplementasikan pada versi aplikasi saat dokumen ini disusun.
+12. AI Budget Recommendation.
+13. E-Toll Card Shop, termasuk katalog produk, favorit, keranjang, checkout, dan pembayaran.
 
 ### 1.3 Definisi dan Singkatan
 
@@ -82,12 +86,18 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rencana penge
 | Transaction History | Halaman yang menampilkan riwayat transaksi. |
 | Toast Notification | Notifikasi singkat yang muncul sementara pada antarmuka. |
 | XLSX | Format berkas Microsoft Excel. |
+| AI | Artificial Intelligence atau kecerdasan buatan. |
+| AI Budget Recommendation | Fitur yang menghasilkan rekomendasi anggaran berdasarkan kondisi keuangan pengguna. |
+| E-Toll Card Shop | Fitur toko untuk melihat dan membeli produk kartu e-toll melalui FinTrack. |
+| Midtrans | Layanan pihak ketiga yang digunakan untuk memproses pembayaran pesanan. |
 | SKPL | Spesifikasi Kebutuhan Perangkat Lunak. |
 | DPPL | Deskripsi Perancangan Perangkat Lunak. |
 
 ### 1.4 Referensi
 
 TODO: Lengkapi referensi dokumen, standar, dan sumber yang digunakan dalam penyusunan SKPL.
+
+---
 
 ## 2. Deskripsi Umum
 
@@ -97,9 +107,12 @@ FinTrack merupakan aplikasi berbasis web yang dikembangkan menggunakan Java Serv
 
 Pengguna mengakses aplikasi melalui browser. Pada tahap pengembangan, aplikasi dijalankan secara lokal dan belum di-deploy ke server online.
 
+Selain menggunakan basis data untuk menyimpan informasi pengguna dan transaksi, FinTrack terintegrasi dengan layanan eksternal untuk mendukung fitur AI Budget Recommendation dan pembayaran pada E-Toll Card Shop.
+
 ### 2.2 Fungsi Produk
 
 Fungsi utama aplikasi FinTrack adalah:
+
 - Mengelola akun pengguna.
 - Mencatat pemasukan dan pengeluaran.
 - Mengelola beberapa dompet beserta saldo masing-masing.
@@ -109,6 +122,12 @@ Fungsi utama aplikasi FinTrack adalah:
 - Mencari dan mengurutkan riwayat transaksi.
 - Mengekspor riwayat transaksi ke Excel.
 - Menampilkan notifikasi peringatan anggaran.
+- Menghasilkan rekomendasi anggaran menggunakan layanan AI.
+- Memungkinkan pengguna menerapkan rekomendasi AI ke Budget Management.
+- Menampilkan katalog produk kartu e-toll.
+- Menyimpan produk favorit dan mengelola keranjang belanja.
+- Memproses checkout dan pembayaran pesanan melalui Midtrans.
+- Menampilkan status pesanan kartu e-toll.
 
 ### 2.3 Karakteristik Pengguna
 
@@ -116,21 +135,26 @@ FinTrack memiliki satu jenis pengguna, yaitu User.
 
 | Aktor | Deskripsi |
 |---|---|
-| User | Pengguna yang memiliki akun dan dapat menggunakan fitur pengelolaan keuangan pribadi pada FinTrack. |
+| User | Pengguna yang memiliki akun dan dapat menggunakan fitur pengelolaan keuangan pribadi serta melakukan pembelian produk melalui FinTrack. |
 
-Sistem belum menyediakan role Admin dengan halaman pengelolaan khusus.
+Sistem belum menyediakan role Admin dengan halaman pengelolaan khusus. Pengelolaan produk dan data toko dilakukan melalui pengelolaan database atau backend oleh tim pengembang.
 
 ### 2.4 Batasan Sistem
 
 1. Aplikasi dikembangkan menggunakan Java Servlet dan JSP.
-2. Basis data menggunakan MySQL.
+2. Basis data menggunakan MySQL/MariaDB sesuai konfigurasi lingkungan pengembangan.
 3. Pengguna harus memiliki akun untuk mengakses fitur utama aplikasi.
 4. Satu akun dapat digunakan untuk login melalui beberapa perangkat atau browser secara bersamaan.
 5. Aplikasi menggunakan Bahasa Inggris pada antarmukanya.
 6. Nominal keuangan menggunakan mata uang Rupiah (IDR).
 7. Periode anggaran yang tersedia adalah bulanan.
 8. Pengguna tidak dapat menghapus akun sendiri.
-9. Fitur AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan.
+9. Transaksi yang telah disimpan tidak dapat diedit; pengguna hanya dapat menambahkan atau menghapus transaksi.
+10. Rekomendasi anggaran menggunakan layanan AI eksternal sehingga prosesnya bergantung pada ketersediaan layanan tersebut.
+11. Pembayaran pada E-Toll Card Shop menggunakan integrasi Midtrans.
+12. Pelacakan pengiriman pesanan ditampilkan melalui informasi nomor resi dan tautan atau situs jasa pengiriman, bukan melalui pelacakan langsung di dalam aplikasi.
+13. Pembatalan pesanan hanya dapat dilakukan sebelum pembayaran dilakukan.
+14. Sistem belum menyediakan halaman Admin khusus untuk mengelola toko.
 
 ### 2.5 Lingkungan Operasi
 
@@ -142,7 +166,7 @@ Sistem belum menyediakan role Admin dengan halaman pengelolaan khusus.
 | JDK Runtime Pengembangan | OpenJDK 25.0.2 |
 | Frontend | JSP, HTML, CSS, Bootstrap 5.3.0 |
 | Backend | Java Servlet |
-| Database | MySQL 8.0.30 |
+| Database | MySQL/MariaDB |
 | Database Management Tool | HeidiSQL |
 | Application Server | Apache Tomcat 8.5.96 |
 | Build Tool | Maven |
@@ -150,6 +174,12 @@ Sistem belum menyediakan role Admin dengan halaman pengelolaan khusus.
 | Version Control | Git |
 | Repository Hosting | GitHub |
 | Browser Pengujian | Google Chrome |
+| Integrasi AI | Google GenAI |
+| Integrasi Pembayaran | Midtrans |
+
+Catatan: Versi database yang digunakan perlu disesuaikan kembali dengan hasil pemeriksaan konfigurasi database aktual.
+
+---
 
 ## 3. Kebutuhan Fungsional
 
@@ -207,12 +237,12 @@ Transaksi yang telah disimpan tidak dapat diedit. Pengguna hanya dapat menambahk
 | FR-031 | Sistem menyediakan fitur perubahan data dompet. |
 | FR-032 | Sistem menyediakan fitur penghapusan dompet. |
 | FR-033 | Sistem menyediakan jenis dompet E-Wallet/Digital dan Physical Card/Cash. |
-| FR-034 | Sistem mewajibkan pengguna mengisi saldo awal lebih dari Rp0. |
+| FR-034 | Sistem memperbolehkan pengguna mengisi saldo awal sebesar Rp0 atau lebih. |
 | FR-035 | Sistem memperbarui saldo dompet berdasarkan transaksi. |
 | FR-036 | Sistem memungkinkan pengguna mengubah saldo dompet secara langsung. |
 | FR-037 | Sistem memperbolehkan saldo dompet bernilai negatif. |
 
-Penghapusan dompet juga menghapus riwayat transaksi yang berkaitan dengan dompet tersebut.
+Penghapusan dompet dapat memengaruhi informasi dompet yang ditampilkan pada riwayat transaksi sebelumnya. Perilaku penghapusan dan relasi data mengikuti implementasi database yang digunakan.
 
 ### 3.5 Manajemen Kategori
 
@@ -223,7 +253,7 @@ Penghapusan dompet juga menghapus riwayat transaksi yang berkaitan dengan dompet
 | FR-040 | Sistem memungkinkan pengguna mengubah kategori pribadi. |
 | FR-041 | Sistem memungkinkan pengguna menghapus kategori pribadi. |
 | FR-042 | Sistem membatasi akses kategori pribadi hanya kepada pemiliknya. |
-| FR-043 | Sistem tetap menampilkan nama kategori yang telah dihapus pada riwayat transaksi terkait. |
+| FR-043 | Sistem memperbarui informasi kategori pada riwayat transaksi apabila kategori terkait dihapus sesuai mekanisme relasi database. |
 
 ### 3.6 Manajemen Budget
 
@@ -232,24 +262,26 @@ Penghapusan dompet juga menghapus riwayat transaksi yang berkaitan dengan dompet
 | FR-044 | Sistem menyediakan pembuatan budget berdasarkan kategori pengeluaran. |
 | FR-045 | Sistem menggunakan periode anggaran bulanan. |
 | FR-046 | Sistem mencegah pembuatan budget duplikat untuk kategori dan bulan yang sama. |
-| FR-047 | Sistem menyediakan fitur perubahan nominal budget. |
+| FR-047 | Sistem menyediakan perubahan pengaturan warning threshold pada budget. |
 | FR-048 | Sistem menyediakan fitur penghapusan budget. |
 | FR-049 | Sistem menghitung penggunaan budget berdasarkan transaksi pengeluaran yang sesuai dengan kategori dan periode. |
 | FR-050 | Sistem menyediakan pengaturan warning threshold. |
 | FR-051 | Sistem menampilkan notifikasi ketika penggunaan budget mencapai warning threshold. |
 | FR-052 | Sistem menampilkan satu notifikasi ketika threshold tercapai. |
 
-Penghapusan budget tidak menghapus transaksi yang sebelumnya digunakan dalam perhitungan anggaran.
+Penghapusan budget tidak menghapus transaksi yang sebelumnya digunakan dalam perhitungan anggaran. Pengaturan nominal budget mengikuti mekanisme yang tersedia pada implementasi aplikasi.
 
 ### 3.7 Laporan dan Ekspor Data
 
 | ID | Kebutuhan Fungsional |
 |---|---|
-| FR-053 | Sistem menyediakan laporan dan visualisasi keuangan. |
+| FR-053 | Sistem menyediakan ringkasan dan visualisasi keuangan melalui Dashboard. |
 | FR-054 | Sistem menyediakan ekspor seluruh riwayat transaksi ke format XLSX. |
 | FR-055 | Sistem mengunduh file hasil ekspor langsung ke perangkat pengguna. |
 
 Kolom pada file ekspor meliputi Tanggal, Waktu, Kategori, Nama Transaksi, Tipe, Nominal, dan Catatan.
+
+Visualisasi keuangan, termasuk Transaction Overview tahunan, ditampilkan pada Dashboard. Ekspor transaksi dilakukan melalui fitur ekspor dan tidak memerlukan halaman Reports tersendiri.
 
 ### 3.8 Profil dan Pengaturan Akun
 
@@ -269,6 +301,47 @@ Kolom pada file ekspor meliputi Tanggal, Waktu, Kategori, Nama Transaksi, Tipe, 
 | FR-062 | Sistem memungkinkan pengguna menandai notifikasi sebagai sudah dibaca. |
 | FR-063 | Sistem memungkinkan pengguna menghapus notifikasi. |
 
+### 3.10 AI Budget Recommendation
+
+| ID | Kebutuhan Fungsional |
+|---|---|
+| FR-064 | Sistem menyediakan fitur AI Budget Recommendation untuk menghasilkan rekomendasi anggaran pengguna. |
+| FR-065 | Sistem menyediakan pemilihan kategori pengeluaran sebelum proses pembuatan rekomendasi. |
+| FR-066 | Sistem mengirimkan konteks kondisi keuangan pengguna yang diperlukan ke layanan AI untuk menghasilkan rekomendasi. |
+| FR-067 | Sistem menampilkan hasil rekomendasi anggaran berdasarkan kategori yang dipilih. |
+| FR-068 | Sistem memungkinkan pengguna memilih rekomendasi yang ingin diterapkan. |
+| FR-069 | Sistem memungkinkan pengguna menerapkan rekomendasi ke Budget Management. |
+| FR-070 | Sistem mendukung penerapan rekomendasi untuk lebih dari satu kategori sesuai pilihan pengguna. |
+
+Fitur AI Budget Recommendation menggunakan layanan Google GenAI sebagai layanan eksternal untuk membantu menghasilkan rekomendasi anggaran. Pengguna tetap memiliki kendali untuk memilih rekomendasi yang akan diterapkan ke dalam Budget Management.
+
+### 3.11 E-Toll Card Shop
+
+| ID | Kebutuhan Fungsional |
+|---|---|
+| FR-071 | Sistem menyediakan katalog produk kartu e-toll. |
+| FR-072 | Sistem menampilkan informasi produk, termasuk nama, gambar, harga, dan deskripsi. |
+| FR-073 | Sistem menyediakan produk kartu e-toll dari penerbit Mandiri e-money, BRIZZI, BCA Flazz, dan BNI TapCash. |
+| FR-074 | Sistem menyediakan fitur menambahkan dan menghapus produk dari daftar favorit. |
+| FR-075 | Sistem menyediakan fitur menambahkan produk ke keranjang belanja. |
+| FR-076 | Sistem menampilkan daftar produk dan jumlah produk pada keranjang. |
+| FR-077 | Sistem menyediakan fitur pembelian langsung melalui Buy Now. |
+| FR-078 | Sistem menyediakan proses checkout untuk produk yang dipilih. |
+| FR-079 | Sistem mewajibkan pengguna mengisi alamat pengiriman pada proses pemesanan. |
+| FR-080 | Sistem menyediakan pemilihan produk dan jumlah produk sebelum pesanan dibuat. |
+| FR-081 | Sistem mengintegrasikan proses pembayaran pesanan dengan Midtrans. |
+| FR-082 | Sistem menyimpan informasi pesanan dan pembayaran. |
+| FR-083 | Sistem menampilkan status pesanan kepada pengguna. |
+| FR-084 | Sistem menyediakan status pesanan Menunggu Pembayaran, Diproses, Dikirim, dan Selesai. |
+| FR-085 | Sistem menyediakan informasi nomor resi untuk pesanan yang dikirim. |
+| FR-086 | Sistem menyediakan akses ke situs jasa pengiriman untuk membantu pengguna memeriksa pengiriman berdasarkan nomor resi. |
+| FR-087 | Sistem memungkinkan pembatalan pesanan sebelum pembayaran dilakukan. |
+| FR-088 | Sistem membedakan status pembayaran dengan status pemrosesan pesanan. |
+
+Pembayaran dilakukan melalui layanan Midtrans. Informasi pengiriman ditampilkan melalui nomor resi dan akses ke situs jasa pengiriman. Sistem belum menyediakan pelacakan pengiriman secara langsung di dalam aplikasi.
+
+---
+
 ## 4. Kebutuhan Antarmuka Eksternal
 
 ### 4.1 Antarmuka Pengguna
@@ -276,6 +349,20 @@ Kolom pada file ekspor meliputi Tanggal, Waktu, Kategori, Nama Transaksi, Tipe, 
 FinTrack menyediakan antarmuka berbasis web yang dapat diakses melalui browser. Antarmuka dikembangkan menggunakan JSP, HTML, CSS, dan Bootstrap 5.3.0.
 
 Antarmuka menggunakan Bahasa Inggris dan menerapkan responsive design agar dapat menyesuaikan ukuran layar laptop, tablet, dan smartphone.
+
+Antarmuka aplikasi mencakup halaman atau bagian untuk:
+- Registrasi dan login.
+- Dashboard.
+- Transactions.
+- Wallets.
+- Categories.
+- Budget Management.
+- AI Budget Recommendation.
+- Notifications.
+- Profile dan pengaturan akun.
+- E-Toll Card Shop.
+- Favorites dan Shopping Cart.
+- Checkout dan informasi pesanan.
 
 ### 4.2 Antarmuka Perangkat Keras
 
@@ -287,16 +374,26 @@ Aplikasi dijalankan melalui perangkat yang dapat mengakses browser dan menjalank
 |---|---|
 | Browser | Google Chrome |
 | Application Server | Apache Tomcat 8.5.96 |
-| Database Management System | MySQL 8.0.30 |
+| Database Management System | MySQL/MariaDB |
 | Database Access | JDBC |
 | Database Management Tool | HeidiSQL |
 | Build Tool | Maven |
+| AI Service | Google GenAI |
+| Payment Gateway | Midtrans |
 
 ### 4.4 Antarmuka Komunikasi
 
 Pada tahap pengembangan, aplikasi diakses secara lokal melalui browser dan berkomunikasi dengan application server serta database melalui lingkungan lokal.
 
+Untuk mendukung fitur tambahan, aplikasi juga melakukan komunikasi dengan layanan eksternal:
+1. Google GenAI untuk menghasilkan rekomendasi anggaran.
+2. Midtrans untuk memproses pembayaran pesanan pada E-Toll Card Shop.
+
+Komunikasi dengan layanan eksternal bergantung pada koneksi internet dan ketersediaan layanan terkait.
+
 TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
+
+---
 
 ## 5. Kebutuhan Nonfungsional
 
@@ -311,10 +408,16 @@ TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
 | NFR-007 | Usability | Antarmuka menerapkan responsive design. |
 | NFR-008 | Compatibility | Aplikasi dapat diakses melalui browser Google Chrome. |
 | NFR-009 | Maintainability | Pengembangan menggunakan Maven dan version control Git. |
+| NFR-010 | Integrasi | Fitur AI Budget Recommendation membutuhkan koneksi ke layanan Google GenAI. |
+| NFR-011 | Integrasi | Fitur pembayaran E-Toll Card Shop menggunakan layanan Midtrans. |
+| NFR-012 | Availability | Proses pembuatan rekomendasi dan pembayaran bergantung pada ketersediaan layanan eksternal yang digunakan. |
+| NFR-013 | Data Integrity | Sistem menyimpan informasi transaksi, pesanan, dan pembayaran sesuai relasi data yang diterapkan. |
+
+---
 
 ## 6. Kebutuhan Data
 
-Bagian ini menjelaskan data yang dibutuhkan oleh FinTrack untuk mendukung fungsi pengelolaan keuangan pribadi dan fitur toko kartu e-toll. Implementasi penyimpanan data menggunakan MySQL. Struktur tabel dan relasi teknis secara lengkap dijelaskan pada dokumen DPPL Bagian 5.
+Bagian ini menjelaskan data yang dibutuhkan oleh FinTrack untuk mendukung fungsi pengelolaan keuangan pribadi, rekomendasi anggaran, dan fitur toko kartu e-toll. Implementasi penyimpanan data menggunakan MySQL/MariaDB. Struktur tabel dan relasi teknis secara lengkap dijelaskan pada dokumen DPPL Bagian 5.
 
 ### 6.1 Data Pengguna
 
@@ -425,11 +528,9 @@ Data notifikasi disimpan pada tabel `notifications` untuk mencatat pemberitahuan
 | `notification_date` | DATETIME | Waktu notifikasi dibuat. |
 | `is_read` | TINYINT(1) | Status baca; default 0. |
 
-### 6.8 Data Pendukung Fitur Pengembangan
+### 6.8 Data Laporan dan Analisis
 
-Selain data utama di atas, database FinTrack juga menyediakan tabel untuk menyimpan laporan, analisis pengeluaran, katalog produk, keranjang, transaksi penjualan, dan pembayaran.
-
-**Tabel laporan dan analisis**
+Selain data utama, database FinTrack menyediakan tabel untuk mendukung penyimpanan ringkasan laporan dan analisis pengeluaran.
 
 | Tabel | Atribut utama | Fungsi |
 |---|---|---|
@@ -437,7 +538,11 @@ Selain data utama di atas, database FinTrack juga menyediakan tabel untuk menyim
 | `analysis` | `analysis_id`, `user_id`, `start_date`, `end_date`, `total_expense`, `largest_category_id`, `average_expense`, `generated_at` | Menyimpan hasil analisis pengeluaran pengguna. |
 | `analysis_category_percentage` | `id`, `analysis_id`, `category_id`, `percentage`, `total_amount` | Menyimpan persentase dan nominal pengeluaran per kategori pada suatu analisis. |
 
-**Tabel toko kartu e-toll**
+Data transaksi dan analisis keuangan pengguna dapat digunakan sebagai konteks untuk mendukung proses pembuatan rekomendasi pada fitur AI Budget Recommendation. Hasil rekomendasi yang dipilih pengguna diterapkan melalui modul Budget Management.
+
+### 6.9 Data Toko Kartu E-Toll
+
+Database FinTrack menyediakan tabel untuk mendukung katalog produk, favorit, keranjang belanja, transaksi penjualan, dan pembayaran.
 
 | Tabel | Atribut utama | Fungsi |
 |---|---|---|
@@ -445,18 +550,24 @@ Selain data utama di atas, database FinTrack juga menyediakan tabel untuk menyim
 | `products` | `product_id`, `product_name`, `unit`, `unit_price`, `min_stock`, `stock`, `bank_id` | Menyimpan katalog produk kartu e-toll. |
 | `favorites` | `user_id`, `product_id`, `added_at` | Menyimpan produk favorit pengguna. |
 | `carts` | `cart_id`, `user_id`, `created_at` | Menyimpan keranjang pengguna. |
-| `cart_details` | `cart_id`, `product_id`, `quantity` | Menyimpan produk dan jumlah pada keranjang. |
+| `cart_details` | `cart_id`, `product_id`, `quantity` | Menyimpan produk dan jumlah produk pada keranjang. |
 | `sales` | `sale_id`, `sale_date`, `total`, `user_id` | Menyimpan transaksi penjualan. |
 | `sale_details` | `sale_id`, `product_id`, `quantity`, `sale_price` | Menyimpan rincian produk dalam penjualan. |
 | `shop_payments` | `order_id`, `user_id`, `active_user`, `account_id`, `cart_id`, `gross_amount`, `items_json`, `state`, `started_ms`, `snap_token`, `redirect_url`, `sale_id`, `created_at`, `updated_at` | Menyimpan informasi proses dan status pembayaran pesanan. |
 
+Produk yang tersedia meliputi kartu Mandiri e-money, BRIZZI, BCA Flazz, dan BNI TapCash beserta pilihan desain atau edisi yang tersedia pada katalog.
+
+Proses pembayaran pesanan terintegrasi dengan Midtrans. Informasi pembayaran disimpan pada tabel `shop_payments`, sedangkan data transaksi penjualan dan rincian produk disimpan pada tabel `sales` dan `sale_details`.
+
 Pada implementasi SQL saat ini, tabel `shop_payments` hanya memiliki foreign key `user_id` yang mengacu pada `users.user_id`. Atribut `account_id`, `cart_id`, dan `sale_id` belum didefinisikan sebagai foreign key. Tabel `favorites`, `cart_details`, dan `sale_details` menggunakan primary key gabungan sesuai pasangan atribut yang tercantum pada struktur database.
+
+---
 
 ## 7. Lampiran
 
 ### 7.1 Dokumentasi Pengujian
 
-Pengujian aplikasi dilakukan secara manual dengan menggunakan skenario data valid dan tidak valid.
+Pengujian aplikasi dilakukan secara manual dengan menggunakan skenario data valid dan tidak valid. Pengujian mencakup fungsi utama pengelolaan keuangan serta fitur AI Budget Recommendation dan E-Toll Card Shop.
 
 | ID Test Case | Fitur | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|---|---|
@@ -465,36 +576,64 @@ Pengujian aplikasi dilakukan secara manual dengan menggunakan skenario data vali
 | TC-003 | Transaksi | TODO | TODO | TODO | TODO | TODO |
 | TC-004 | Dompet | TODO | TODO | TODO | TODO | TODO |
 | TC-005 | Budget | TODO | TODO | TODO | TODO | TODO |
+| TC-006 | AI Budget Recommendation | TODO | TODO | TODO | TODO | TODO |
+| TC-007 | E-Toll Card Shop | TODO | TODO | TODO | TODO | TODO |
+| TC-008 | Pembayaran Midtrans | TODO | TODO | TODO | TODO | TODO |
 
-### 7.2 Fitur yang Belum Diimplementasikan
+Dokumentasi lengkap skenario, hasil aktual, dan status pengujian dicantumkan pada dokumen pengujian perangkat lunak (DUPL).
+
+### 7.2 Integrasi Layanan Eksternal
 
 #### AI Budget Recommendation
 
-Fitur ini direncanakan untuk menghasilkan rekomendasi anggaran berdasarkan kondisi keuangan pengguna, termasuk pemasukan, pengeluaran, dan kebiasaan transaksi.
+AI Budget Recommendation merupakan fitur yang telah diimplementasikan untuk membantu pengguna menentukan anggaran berdasarkan kondisi keuangan pribadi.
 
-Rencana fungsi:
-- Analisis kebiasaan pengeluaran.
-- Rekomendasi nominal budget berdasarkan kategori.
-- Saran penghematan berdasarkan kondisi keuangan.
-- Penyesuaian rekomendasi berdasarkan perubahan kondisi keuangan.
-- Penerapan rekomendasi terpilih ke dalam Budget Management.
+Alur penggunaan fitur:
+1. Pengguna membuka fitur AI Budget Recommendation.
+2. Pengguna memilih kategori pengeluaran yang ingin dibuatkan rekomendasi.
+3. Sistem menyiapkan konteks kondisi keuangan pengguna yang diperlukan.
+4. Sistem mengirimkan permintaan ke layanan Google GenAI.
+5. Sistem menampilkan rekomendasi anggaran yang dihasilkan.
+6. Pengguna memilih rekomendasi yang ingin digunakan.
+7. Sistem menerapkan rekomendasi terpilih ke Budget Management.
 
-Status: Belum diimplementasikan.
+Pengguna dapat memilih lebih dari satu kategori untuk memperoleh dan menerapkan beberapa rekomendasi anggaran. Rekomendasi tidak diterapkan secara otomatis tanpa pilihan pengguna.
+
+**Status: Telah diimplementasikan.**
 
 #### E-Toll Card Shop
 
-Fitur ini direncanakan sebagai layanan pembelian kartu e-toll di dalam FinTrack.
+E-Toll Card Shop merupakan fitur yang telah diimplementasikan untuk memungkinkan pengguna melakukan pembelian kartu e-toll melalui FinTrack.
 
-Rencana fungsi:
-- Katalog kartu Mandiri e-money, BRIZZI, BCA Flazz, dan BNI TapCash.
-- Pilihan desain kartu.
-- Favorite dan wishlist.
-- Shopping cart.
-- Checkout dan pembayaran melalui Midtrans.
-- Pengiriman pesanan menggunakan jasa kurir.
-- Pelacakan status pesanan dan nomor resi.
+Produk yang tersedia meliputi:
+- Mandiri e-money.
+- BRIZZI.
+- BCA Flazz.
+- BNI TapCash.
 
-Status: Belum diimplementasikan.
+Fungsi yang tersedia:
+1. Melihat katalog dan informasi produk.
+2. Melihat pilihan desain atau edisi kartu yang tersedia.
+3. Menambahkan dan menghapus produk dari daftar favorit.
+4. Menambahkan produk ke keranjang belanja.
+5. Melakukan pembelian langsung melalui Buy Now.
+6. Memilih produk dan jumlah produk pada proses checkout.
+7. Mengisi alamat pengiriman.
+8. Melakukan pembayaran melalui Midtrans.
+9. Melihat status pesanan.
+10. Melihat nomor resi dan mengakses situs jasa pengiriman.
+
+Status pesanan yang tersedia:
+- Menunggu Pembayaran.
+- Diproses.
+- Dikirim.
+- Selesai.
+
+Status pembayaran dibedakan dari status pemrosesan pesanan. Pembatalan pesanan hanya dapat dilakukan sebelum pembayaran dilakukan. Pelacakan pengiriman dilakukan melalui nomor resi dan situs jasa pengiriman, bukan melalui pelacakan langsung di dalam aplikasi.
+
+Sistem belum menyediakan halaman Admin khusus untuk pengelolaan produk dan pesanan. Pengelolaan data toko dilakukan melalui database atau backend oleh tim pengembang.
+
+**Status: Telah diimplementasikan.**
 
 ### 7.3 Catatan Kelengkapan Dokumen
 
@@ -509,3 +648,7 @@ Bagian berikut masih perlu dilengkapi atau diverifikasi:
 7. ERD terbaru.
 8. Diagram arsitektur final.
 9. Skenario dan hasil pengujian yang belum terdokumentasi.
+10. Detail konfigurasi integrasi Google GenAI dan Midtrans tanpa mencantumkan API key atau kredensial rahasia.
+11. Verifikasi relasi foreign key dan aturan penghapusan data pada database aktual.
+12. Verifikasi versi database yang digunakan pada lingkungan implementasi.
+
