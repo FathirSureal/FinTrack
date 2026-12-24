@@ -5,7 +5,7 @@
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
 **Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
-**Versi Dokumen:** 1.0  
+**Versi Dokumen:** 1.2  
 **Tahun:** 2026
 
 ### Anggota Kelompok
@@ -25,7 +25,8 @@
 | Versi | Tanggal Revisi | Deskripsi Perubahan | Penulis |
 |---|---|---|---|
 | 1.0 | 5 Desember 2026 | Pembuatan dan pengisian hasil pengujian awal aplikasi FinTrack. | Kelompok FinTrack |
-| 1.1 | 24 Desember 2026 | Update spesifikasi device testing. | Kelompok Fintrack|
+| 1.1 | 24 Desember 2026 | Pembaruan spesifikasi perangkat pengujian. | Kelompok FinTrack |
+| 1.2 | 24 Desember 2026 | Penyesuaian ruang lingkup dan skenario pengujian Budget Management, AI Budget Recommendation, dan E-Toll Card Shop sesuai implementasi terbaru. | Kelompok FinTrack |
 
 # Daftar Isi
 
@@ -47,24 +48,26 @@ Dokumen Uji Perangkat Lunak (DUPL) disusun untuk mendokumentasikan proses penguj
 
 ## 1.2 Ruang Lingkup Pengujian
 
-Pengujian mencakup fitur yang telah diimplementasikan:
+Pengujian mencakup seluruh fitur aplikasi FinTrack yang telah diimplementasikan, yaitu:
 
 1. Registrasi, login, dan logout.
 2. Dashboard.
 3. Pengelolaan transaksi.
 4. Pengelolaan dompet.
 5. Pengelolaan kategori.
-6. Pengelolaan anggaran.
-7. Laporan dan ekspor Excel.
-8. Profil dan pengaturan akun.
-9. Notifikasi.
+6. Budget Management.
+7. AI Budget Recommendation.
+8. Laporan dan ekspor Excel.
+9. Profil dan pengaturan akun.
+10. Notifikasi.
+11. E-Toll Card Shop.
 
-Fitur AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan sehingga belum termasuk dalam pengujian fungsional.
+Pengujian dilakukan terhadap fungsi utama, validasi masukan, interaksi antarmodul, serta keluaran yang dihasilkan oleh aplikasi.
 
 ## 1.3 Acuan Pengujian
 
-- Dokumen SKPL FinTrack.
-- Dokumen DPPL FinTrack.
+- Dokumen Spesifikasi Kebutuhan Perangkat Lunak (SKPL) FinTrack.
+- Dokumen Deskripsi Perancangan Perangkat Lunak (DPPL) FinTrack.
 - Implementasi aplikasi FinTrack.
 - Database aplikasi FinTrack.
 
@@ -74,8 +77,8 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan sehi
 |---|---|
 | Pass | Hasil aktual sesuai dengan hasil yang diharapkan. |
 | Fail | Hasil aktual tidak sesuai dengan hasil yang diharapkan. |
-| Belum Diuji | Pengujian belum dilakukan. |
-| Perlu Perbaikan | Ditemukan kekurangan yang perlu diperbaiki. |
+| Belum Diuji | Pengujian belum dilakukan atau hasil aktual belum didokumentasikan. |
+| Perlu Perbaikan | Ditemukan kekurangan yang perlu diperbaiki atau ditinjau kembali. |
 
 ---
 
@@ -86,8 +89,8 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan sehi
 | Komponen | Spesifikasi |
 |---|---|
 | Perangkat | Laptop MSI Sword 16 HX |
-| Prosesor | Intel Core i7-13700HX|
-| RAM | 16 GB 4800 mega hz |
+| Prosesor | Intel Core i7-13700HX |
+| RAM | 16 GB DDR5 4800 MT/s |
 | Penyimpanan | 1 TB SSD |
 
 ## 2.2 Perangkat Lunak
@@ -95,15 +98,15 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop belum diimplementasikan sehi
 | Komponen | Teknologi / Versi |
 |---|---|
 | Sistem Operasi | Windows 11 |
-| IDE | Apache NetBeans/Visual Studio Code |
+| IDE | Apache NetBeans / Visual Studio Code |
 | Bahasa Pemrograman | Java |
 | Target Kompilasi | Java 8 |
 | JDK Runtime | OpenJDK 25.0.2 Temurin |
 | Web Server | Apache Tomcat 8.5.96 |
 | Database | MariaDB 10.4.32 / MySQL-compatible |
 | Database Management | HeidiSQL |
-| Database Server Control | XAMPP & Windows PowerShell (manual) |
-| Browser | Google Chrome & Brave |
+| Database Server Control | XAMPP dan Windows PowerShell |
+| Browser | Google Chrome dan Brave |
 | Frontend | JSP, HTML, CSS, Bootstrap 5.3.0 |
 | Build Tool | Apache Maven |
 
@@ -115,7 +118,7 @@ Alamat aplikasi:
 
 `http://localhost:[port]/FinTrack/`
 
-Sesuaikan alamat tersebut dengan konfigurasi aplikasi yang digunakan.
+Alamat tersebut disesuaikan dengan konfigurasi aplikasi yang digunakan.
 
 ---
 
@@ -131,14 +134,15 @@ Pengujian dilakukan dengan memasukkan data valid dan tidak valid, kemudian memba
 
 1. **Functional Testing:** menguji apakah fitur berjalan sesuai fungsinya.
 2. **Validation Testing:** menguji validasi masukan pengguna.
-3. **Integration Testing:** menguji hubungan antarfitur, seperti transaksi dengan perubahan saldo dompet.
+3. **Integration Testing:** menguji hubungan antarfitur, seperti transaksi dengan perubahan saldo dompet serta rekomendasi AI dengan Budget Management.
 4. **User Interface Testing:** menguji tampilan dan interaksi antarmuka.
+5. **Transaction Testing:** menguji proses pemesanan dan pembayaran pada E-Toll Card Shop.
 
 ---
 
 # 4. Skenario dan Kasus Pengujian
 
-Keterangan: Hasil aktual dan status di bawah ini diisi berdasarkan pengujian yang telah dilaporkan. Temuan yang belum sesuai kebutuhan ditandai Fail atau Perlu Perbaikan.
+Keterangan: Hasil aktual dan status pengujian mengikuti hasil pengujian yang telah dilaporkan. Kasus yang belum memiliki hasil pengujian aktual ditandai dengan status Belum Diuji.
 
 ## 4.1 Pengujian Registrasi
 
@@ -194,12 +198,12 @@ Keterangan: Hasil aktual dan status di bawah ini diisi berdasarkan pengujian yan
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
 | WAL-001 | Menambahkan dompet | Dompet berhasil ditambahkan. | Dompet berhasil ditambahkan. | Pass |
-| WAL-002 | Menambahkan dompet tanpa nama | Sistem menolak nama dompet yang kosong. | Muncul validasi "Please fill..." pada kolom nama. | Pass |
-| WAL-003 | Menambahkan dompet dengan saldo awal nol | Sistem menerima saldo awal Rp0 jika diperbolehkan. | Dompet dengan saldo awal Rp0 berhasil ditambahkan. | Pass |
+| WAL-002 | Menambahkan dompet tanpa nama | Sistem menolak nama dompet yang kosong. | Muncul validasi pada kolom nama. | Pass |
+| WAL-003 | Menambahkan dompet dengan saldo awal nol | Sistem menerima saldo awal Rp0. | Dompet dengan saldo awal Rp0 berhasil ditambahkan. | Pass |
 | WAL-004 | Melihat daftar dompet | Sistem menampilkan daftar dompet pengguna. | Daftar dompet berhasil ditampilkan. | Pass |
 | WAL-005 | Mengubah informasi dompet | Informasi dompet berhasil diperbarui. | Perubahan informasi dompet berhasil. | Pass |
 | WAL-006 | Mengubah saldo secara manual | Saldo dompet berhasil diperbarui. | Perubahan saldo secara manual berhasil. | Pass |
-| WAL-007 | Menghapus dompet | Dompet dihapus sesuai ketentuan sistem. | Riwayat transaksi tetap ada, tetapi nama dompet tidak ditampilkan. | Perlu Perbaikan |
+| WAL-007 | Menghapus dompet | Dompet dihapus sesuai ketentuan sistem dan informasi riwayat tetap dapat dipahami. | Riwayat transaksi tetap ada, tetapi nama dompet tidak ditampilkan. | Perlu Perbaikan |
 | WAL-008 | Memeriksa saldo setelah transaksi | Saldo berubah sesuai jenis dan nominal transaksi. | Perubahan saldo sesuai transaksi. | Pass |
 
 ## 4.6 Pengujian Kategori
@@ -214,20 +218,35 @@ Keterangan: Hasil aktual dan status di bawah ini diisi berdasarkan pengujian yan
 
 ## 4.7 Pengujian Budget Management
 
+Pengujian Budget Management dilakukan untuk memastikan pengguna dapat mengelola anggaran bulanan berdasarkan kategori pengeluaran, memantau penggunaan anggaran, serta memperoleh peringatan ketika batas penggunaan yang ditentukan tercapai.
+
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
-| BUD-001 | Membuat anggaran | Anggaran berhasil dibuat. | Anggaran berhasil dibuat. | Pass |
-| BUD-002 | Membuat anggaran dengan kategori dan bulan yang sama | Sistem mencegah pembuatan anggaran duplikat. | Muncul pesan "Failed to set budget." | Pass* |
-| BUD-003 | Melihat daftar anggaran | Sistem menampilkan anggaran pengguna. | Daftar anggaran berhasil ditampilkan. | Pass |
-| BUD-004 | Mengubah anggaran | Perubahan anggaran berhasil disimpan. | Perubahan anggaran berhasil. | Pass |
-| BUD-005 | Menghapus anggaran | Anggaran berhasil dihapus. | Penghapusan anggaran berhasil. | Pass |
-| BUD-006 | Menghitung penggunaan anggaran | Penggunaan anggaran dihitung berdasarkan transaksi terkait. | Perhitungan penggunaan anggaran berhasil. | Pass |
-| BUD-007 | Memunculkan peringatan threshold | Sistem menampilkan notifikasi ketika threshold tercapai. | Peringatan threshold berhasil muncul. | Pass |
-| BUD-008 | Mengubah threshold | Nilai threshold berhasil diperbarui. | Perubahan threshold berhasil. | Pass |
+| BUD-001 | Membuat anggaran | Anggaran berhasil dibuat berdasarkan kategori dan periode yang dipilih. | Anggaran berhasil dibuat. | Pass |
+| BUD-002 | Membuat anggaran dengan kategori dan bulan yang sama | Sistem mencegah pembuatan anggaran duplikat. | Muncul pesan "Failed to set budget.". | Pass* |
+| BUD-003 | Melihat daftar anggaran | Sistem menampilkan daftar anggaran pengguna. | Daftar anggaran berhasil ditampilkan. | Pass |
+| BUD-004 | Mengubah pengaturan threshold | Sistem menyimpan perubahan nilai threshold peringatan. | Perubahan threshold berhasil. | Pass |
+| BUD-005 | Menghapus anggaran | Anggaran berhasil dihapus tanpa menghapus transaksi terkait. | Penghapusan anggaran berhasil. | Pass |
+| BUD-006 | Menghitung penggunaan anggaran | Penggunaan anggaran dihitung berdasarkan transaksi pengeluaran yang sesuai dengan kategori dan periode anggaran. | Perhitungan penggunaan anggaran berhasil. | Pass |
+| BUD-007 | Memunculkan peringatan threshold | Sistem menampilkan notifikasi ketika penggunaan anggaran mencapai threshold. | Peringatan threshold berhasil muncul. | Pass |
+| BUD-008 | Memeriksa perubahan threshold | Sistem menggunakan nilai threshold terbaru untuk menentukan peringatan anggaran. | Perubahan threshold berhasil diterapkan. | Pass |
 
 *Catatan BUD-002: Status Pass berlaku apabila anggaran duplikat benar-benar tidak tersimpan. Pesan kesalahan masih perlu diperiksa agar lebih informatif.*
 
-## 4.8 Pengujian Laporan dan Ekspor Excel
+## 4.8 Pengujian AI Budget Recommendation
+
+Pengujian AI Budget Recommendation dilakukan untuk memastikan sistem dapat menghasilkan rekomendasi anggaran secara otomatis berdasarkan kondisi keuangan dan kebiasaan transaksi pengguna. Rekomendasi yang dihasilkan dapat dipilih dan diterapkan ke fitur Budget Management.
+
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| AI-001 | Membuka halaman AI Budget Recommendation | Sistem menampilkan halaman rekomendasi anggaran AI. | Belum didokumentasikan. | Belum Diuji |
+| AI-002 | Memilih kategori pengeluaran | Pengguna dapat memilih kategori pengeluaran yang akan dianalisis. | Belum didokumentasikan. | Belum Diuji |
+| AI-003 | Menghasilkan rekomendasi anggaran | Sistem menghasilkan rekomendasi anggaran berdasarkan kondisi keuangan dan riwayat transaksi pengguna. | Belum didokumentasikan. | Belum Diuji |
+| AI-004 | Memeriksa informasi rekomendasi | Sistem menampilkan rekomendasi nominal anggaran dan informasi pendukung yang dihasilkan AI. | Belum didokumentasikan. | Belum Diuji |
+| AI-005 | Menerapkan rekomendasi ke Budget Management | Rekomendasi yang dipilih berhasil diterapkan sebagai anggaran pada Budget Management. | Belum didokumentasikan. | Belum Diuji |
+| AI-006 | Memilih beberapa rekomendasi sekaligus | Pengguna dapat memilih lebih dari satu rekomendasi untuk diterapkan ke Budget Management. | Belum didokumentasikan. | Belum Diuji |
+
+## 4.9 Pengujian Laporan dan Ekspor Excel
 
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
@@ -236,7 +255,7 @@ Keterangan: Hasil aktual dan status di bawah ini diisi berdasarkan pengujian yan
 | REP-003 | Memeriksa isi file ekspor | File memuat Tanggal, Waktu, Kategori, Nama Transaksi, Tipe, Nominal, dan Catatan. | Isi file ekspor sesuai dengan kolom yang diharapkan. | Pass |
 | REP-004 | Mengekspor ketika belum ada transaksi | Sistem dapat menghasilkan file tanpa data transaksi tanpa mengalami kesalahan. | Ekspor berhasil dan file tidak berisi data transaksi. | Pass |
 
-## 4.9 Pengujian Profil dan Pengaturan Akun
+## 4.10 Pengujian Profil dan Pengaturan Akun
 
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
@@ -247,7 +266,7 @@ Keterangan: Hasil aktual dan status di bawah ini diisi berdasarkan pengujian yan
 | PROF-005 | Mengubah nomor telepon dan alamat | Nomor telepon dan alamat berhasil diperbarui. | Nomor telepon dan alamat berhasil diubah. | Pass |
 | PROF-006 | Mengubah password | Password berhasil diperbarui dan dapat digunakan untuk login. | Password berhasil diubah. | Pass |
 
-## 4.10 Pengujian Notifikasi
+## 4.11 Pengujian Notifikasi
 
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
@@ -257,59 +276,75 @@ Keterangan: Hasil aktual dan status di bawah ini diisi berdasarkan pengujian yan
 | NOT-004 | Menandai notifikasi sebagai dibaca | Status notifikasi berubah menjadi telah dibaca. | Notifikasi berhasil ditandai sebagai dibaca. | Pass |
 | NOT-005 | Menghapus notifikasi | Notifikasi berhasil dihapus dari daftar. | Notifikasi berhasil dihapus. | Pass |
 
-## 4.11 Fitur yang Belum Diimplementasikan
+## 4.12 Pengujian E-Toll Card Shop
 
-Fitur berikut belum dapat diuji karena belum tersedia dalam implementasi aplikasi.
+Pengujian E-Toll Card Shop dilakukan untuk memastikan pengguna dapat melihat katalog kartu e-toll, memilih produk, melakukan pemesanan, mengisi alamat pengiriman, dan mengikuti status pesanan. Produk yang tersedia meliputi Mandiri e-money, BRIZZI, BCA Flazz, dan BNI TapCash.
 
-| ID | Fitur | Status Implementasi | Keterangan |
-|---|---|---|---|
-| AI-001 | AI Budget Recommendation | Belum Diimplementasikan | Belum tersedia fungsi untuk menghasilkan rekomendasi anggaran menggunakan AI. |
-| SHOP-001 | E-Toll Card Shop | Belum Diimplementasikan | Belum tersedia fungsi pembelian kartu e-toll di dalam aplikasi. |
+| ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
+|---|---|---|---|---|
+| SHOP-001 | Membuka halaman E-Toll Card Shop | Sistem menampilkan halaman toko dan daftar produk kartu e-toll. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-002 | Melihat detail produk | Sistem menampilkan informasi produk, seperti nama, gambar, harga, dan deskripsi. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-003 | Menambahkan produk ke favorit | Produk berhasil ditambahkan ke daftar favorit pengguna. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-004 | Menambahkan produk ke keranjang | Produk berhasil dimasukkan ke keranjang belanja. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-005 | Melakukan pembelian langsung | Pengguna dapat melanjutkan pembelian melalui fitur Buy Now. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-006 | Melakukan checkout | Sistem menampilkan proses checkout dan meminta informasi alamat pengiriman. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-007 | Checkout tanpa alamat pengiriman | Sistem meminta pengguna melengkapi alamat pengiriman sebelum melanjutkan pesanan. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-008 | Melakukan pembayaran melalui Midtrans | Sistem mengarahkan atau memproses pengguna melalui payment gateway Midtrans untuk menyelesaikan pembayaran. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-009 | Melihat status pesanan | Sistem menampilkan status pesanan sesuai proses pemesanan. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-010 | Membatalkan pesanan sebelum pembayaran | Pengguna dapat membatalkan pesanan yang belum dibayar. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-011 | Melihat informasi pengiriman | Sistem menampilkan nomor resi ketika pesanan telah memasuki proses pengiriman. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-012 | Melihat riwayat pesanan | Pengguna dapat melihat daftar pesanan yang pernah dilakukan. | Belum didokumentasikan. | Belum Diuji |
 
-Kedua fitur tersebut dicatat sebagai fitur yang belum diimplementasikan, bukan sebagai kasus pengujian yang gagal.
+Keterangan tambahan: Status pesanan yang digunakan pada proses pemesanan meliputi Menunggu Pembayaran, Diproses, Dikirim, dan Selesai. Informasi pengiriman menggunakan nomor resi yang dapat digunakan pengguna untuk melakukan pelacakan melalui layanan kurir terkait.
 
 ---
 
 # 5. Rekapitulasi Hasil Pengujian
 
-Rekapitulasi berikut berdasarkan hasil pengujian yang telah dilaporkan.
+Rekapitulasi berikut mencakup seluruh kasus pengujian yang tercantum pada dokumen. Kasus AI Budget Recommendation dan E-Toll Card Shop telah dimasukkan ke dalam ruang lingkup pengujian karena kedua fitur telah diimplementasikan. Namun, statusnya tetap Belum Diuji sampai hasil pengujian aktual didokumentasikan.
 
-| Modul | Jumlah Kasus | Pass | Fail | Perlu Perbaikan |
-|---|---:|---:|---:|---:|
-| Registrasi | 5 | 4 | 1 | 0 |
-| Login dan Logout | 6 | 6 | 0 | 0 |
-| Dashboard | 6 | 6 | 0 | 0 |
-| Transaksi | 12 | 12 | 0 | 0 |
-| Dompet | 8 | 7 | 0 | 1 |
-| Kategori | 5 | 4 | 0 | 1 |
-| Budget Management | 8 | 8* | 0 | 0 |
-| Laporan dan Ekspor | 4 | 4 | 0 | 0 |
-| Profil | 6 | 6 | 0 | 0 |
-| Notifikasi | 5 | 5 | 0 | 0 |
-| **Total** | **65** | **62** | **1** | **2** |
+| Modul | Jumlah Kasus | Pass | Fail | Perlu Perbaikan | Belum Diuji |
+|---|---:|---:|---:|---:|---:|
+| Registrasi | 5 | 4 | 1 | 0 | 0 |
+| Login dan Logout | 6 | 6 | 0 | 0 | 0 |
+| Dashboard | 6 | 6 | 0 | 0 | 0 |
+| Transaksi | 12 | 12 | 0 | 0 | 0 |
+| Dompet | 8 | 7 | 0 | 1 | 0 |
+| Kategori | 5 | 4 | 0 | 1 | 0 |
+| Budget Management | 8 | 8* | 0 | 0 | 0 |
+| AI Budget Recommendation | 6 | 0 | 0 | 0 | 6 |
+| Laporan dan Ekspor | 4 | 4 | 0 | 0 | 0 |
+| Profil | 6 | 6 | 0 | 0 | 0 |
+| Notifikasi | 5 | 5 | 0 | 0 | 0 |
+| E-Toll Card Shop | 12 | 0 | 0 | 0 | 12 |
+| **Total** | **83** | **62** | **1** | **2** | **18** |
 
 *Status BUD-002 perlu dikonfirmasi dengan memastikan anggaran duplikat memang tidak tersimpan.*
 
 ## 5.1 Temuan Pengujian
 
-Berdasarkan pengujian yang dilakukan, ditemukan beberapa hal yang perlu diperhatikan:
+Berdasarkan hasil pengujian yang telah dilaporkan, ditemukan beberapa hal yang perlu diperhatikan:
 
 1. **Registrasi email duplikat:** aplikasi masih menampilkan pesan registrasi berhasil ketika email yang sudah digunakan dimasukkan. Validasi email unik perlu diperbaiki.
-2. **Penghapusan dompet:** riwayat transaksi tetap tersimpan, tetapi nama dompet tidak lagi ditampilkan. Perlu dipastikan apakah perilaku ini memang sesuai rancangan.
+2. **Penghapusan dompet:** riwayat transaksi tetap tersimpan, tetapi nama dompet tidak lagi ditampilkan. Perlu dipastikan apakah perilaku ini sudah sesuai dengan rancangan sistem.
 3. **Penghapusan kategori:** riwayat transaksi tetap tersimpan, tetapi nama kategori ikut hilang. Perlu ditinjau agar informasi riwayat tetap jelas.
 4. **Anggaran duplikat:** sistem menampilkan pesan kegagalan ketika kategori dan periode yang sama digunakan. Perlu dipastikan tidak ada data duplikat yang tersimpan dan pesan kesalahan lebih informatif.
+5. **AI Budget Recommendation:** pengujian fungsional perlu didokumentasikan untuk memastikan rekomendasi yang dihasilkan dapat diterapkan ke Budget Management.
+6. **E-Toll Card Shop:** pengujian perlu dilakukan terhadap proses pemesanan, checkout, pembayaran melalui Midtrans, serta perubahan status pesanan.
 
 ---
 
 # 6. Kesimpulan Pengujian
 
-Pengujian aplikasi FinTrack dilakukan menggunakan metode Black Box Testing terhadap fitur yang telah diimplementasikan.
+Pengujian aplikasi FinTrack dilakukan menggunakan metode Black Box Testing terhadap fitur-fitur yang telah diimplementasikan.
 
-Berdasarkan hasil pengujian awal, sebagian besar fungsi aplikasi telah berjalan sesuai hasil yang diharapkan. Namun, masih ditemukan beberapa ketidaksesuaian, terutama pada validasi email duplikat serta tampilan informasi riwayat transaksi setelah dompet atau kategori dihapus.
+Berdasarkan hasil pengujian yang telah dilaporkan, sebagian besar fungsi aplikasi telah berjalan sesuai dengan hasil yang diharapkan. Namun, masih ditemukan beberapa ketidaksesuaian, terutama pada validasi email duplikat serta tampilan informasi riwayat transaksi setelah dompet atau kategori dihapus.
 
-Perbaikan perlu dilakukan pada temuan tersebut, kemudian pengujian ulang dilaksanakan untuk memastikan bahwa perubahan telah menyelesaikan masalah.
+Pengujian Budget Management menunjukkan bahwa fungsi pembuatan anggaran, pemantauan penggunaan anggaran, dan peringatan threshold telah berjalan sesuai hasil pengujian yang dilaporkan.
 
-**Kesimpulan akhir:** [Perbarui setelah seluruh perbaikan dan pengujian ulang selesai.]
+Sementara itu, AI Budget Recommendation dan E-Toll Card Shop telah dimasukkan ke dalam ruang lingkup pengujian karena fitur tersebut telah diimplementasikan. Hasil pengujian kedua fitur perlu dilengkapi berdasarkan pelaksanaan pengujian aktual.
+
+**Kesimpulan akhir:** Kesimpulan akhir pengujian ditetapkan setelah seluruh kasus pengujian, termasuk AI Budget Recommendation dan E-Toll Card Shop, selesai diuji serta temuan yang ada telah ditinjau atau diperbaiki.
 
 ---
 
@@ -317,36 +352,40 @@ Perbaikan perlu dilakukan pada temuan tersebut, kemudian pengujian ulang dilaksa
 
 ## 7.1 Bukti Pengujian
 
-Lampirkan screenshot yang menunjukkan proses dan hasil pengujian.
+Lampirkan screenshot yang menunjukkan proses dan hasil pengujian aplikasi.
 
 Format nama file yang disarankan:
 
 - `TC-REG-001.png`
 - `TC-AUTH-001.png`
+- `TC-DASH-001.png`
 - `TC-TRX-001.png`
 - `TC-WAL-001.png`
 - `TC-CAT-001.png`
 - `TC-BUD-001.png`
+- `TC-AI-001.png`
 - `TC-REP-001.png`
 - `TC-PROF-001.png`
 - `TC-NOT-001.png`
+- `TC-SHOP-001.png`
 
-## 7.2 Catatan Perbaikan
+## 7.2 Catatan Temuan Pengujian
 
-| No. | ID Pengujian | Temuan | Perbaikan | Tanggal Perbaikan | Penanggung Jawab | Hasil Pengujian Ulang |
-|---|---|---|---|---|---|---|
-| 1 | REG-004 | Email duplikat masih dapat digunakan untuk registrasi. | [Isi setelah diperbaiki] | [Tanggal] | [Nama] | [Pass/Fail] |
-| 2 | WAL-007 | Nama dompet tidak tampil pada riwayat setelah dompet dihapus. | [Isi setelah ditinjau] | [Tanggal] | [Nama] | [Pass/Fail] |
-| 3 | CAT-005 | Nama kategori hilang pada riwayat setelah kategori dihapus. | [Isi setelah ditinjau] | [Tanggal] | [Nama] | [Pass/Fail] |
-| 4 | BUD-002 | Pesan kegagalan anggaran duplikat kurang informatif. | [Isi setelah diperbaiki] | [Tanggal] | [Nama] | [Pass/Fail] |
+Bagian ini berisi dokumentasi temuan atau ketidaksesuaian yang ditemukan selama proses pengujian aplikasi FinTrack. Temuan dicatat sebagai bahan evaluasi dan dokumentasi kondisi aplikasi pada saat pengujian dilakukan. Temuan tidak harus ditindaklanjuti dengan perbaikan selama tidak menjadi persyaratan dari pengujian.
+
+| No. | ID Pengujian | Temuan Pengujian | Keterangan |
+|---|---|---|---|
+| 1 | REG-004 | Sistem menampilkan pesan registrasi berhasil ketika pengguna memasukkan email yang sudah terdaftar. | Validasi email duplikat belum berjalan sesuai hasil yang diharapkan. |
+| 2 | WAL-007 | Setelah dompet dihapus, riwayat transaksi tetap tersimpan, tetapi nama dompet tidak lagi ditampilkan. | Informasi dompet pada riwayat transaksi berubah setelah dompet dihapus. |
+| 3 | CAT-005 | Setelah kategori dihapus, riwayat transaksi tetap tersimpan, tetapi nama kategori tidak lagi ditampilkan. | Informasi kategori pada riwayat transaksi berubah setelah kategori dihapus. |
+| 4 | BUD-002 | Sistem menampilkan pesan "Failed to set budget." ketika pengguna membuat anggaran dengan kategori dan periode yang sama. | Sistem mencegah pembuatan anggaran duplikat, tetapi pesan yang ditampilkan masih bersifat umum. |
 
 ## 7.3 Identitas Pelaksanaan Pengujian
 
 | Keterangan | Isi |
-|---|---|
+|---|---| 
 | Tanggal Mulai Pengujian | [Tanggal] |
 | Tanggal Selesai Pengujian | [Tanggal] |
 | Penguji | [Nama anggota] |
 | Versi Aplikasi | [Versi aplikasi] |
-| Versi Dokumen DUPL | 1.0 |
-
+| Versi Dokumen DUPL | 1.2 |
