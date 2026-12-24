@@ -23,14 +23,14 @@
 
 # DAFTAR ISI
 
-1. Pendahuluan
-2. Functional Description of the Software
-3. Installation Instructions
-4. Introductory Manual
-5. Reference Manual
-6. System Administrator's Guide
-7. Penanganan Kendala
-8. Lampiran
+1. [Pendahuluan](#1-pendahuluan)
+2. [Functional Description of the Software](#2-functional-description-of-the-software)
+3. [Installation Instructions](#3-installation-instructions)
+4. [Introductory Manual](#4-introductory-manual)
+5. [Reference Manual](#5-reference-manual)
+6. [System Administrator's Guide](#6-system-administrators-guide)
+7. [Penanganan Kendala](#7-penanganan-kendala)
+8. [Lampiran](#8-lampiran)
 
 ---
 
