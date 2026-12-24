@@ -24,7 +24,7 @@
 
 | Versi | Tanggal Revisi | Deskripsi Perubahan | Penulis |
 |---|---|---|---|
-| 1.0 | [Isi tanggal] | Pembuatan dan pengisian hasil pengujian awal aplikasi FinTrack. | [Nama] |
+| 1.0 | 5 Desember 2026 | Pembuatan dan pengisian hasil pengujian awal aplikasi FinTrack. | Kelompok FinTrack |
 | 1.1 | [Isi tanggal] | [Isi perubahan berikutnya jika ada]. | [Nama] |
 
 # Daftar Isi
