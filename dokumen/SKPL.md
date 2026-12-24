@@ -26,7 +26,8 @@
 |---|---|---|---|
 | 1.0 | 5 November 2026 | Pembuatan dokumen awal SKPL FinTrack. | Kelompok FinTrack |
 | 1.1 | 21 Desember 2026 | Pembaruan kebutuhan data berdasarkan struktur database terbaru, meliputi entitas, atribut, dan relasi antartabel. | Kelompok FinTrack |
-| 1.2 | 24 Desember 2026 | Pembaruan ruang lingkup, kebutuhan fungsional, batasan sistem, dan kebutuhan integrasi berdasarkan implementasi Budget Management, AI Budget Recommendation, serta E-Toll Card Shop. | Kelompok FinTrack |
+| 1.2 | 24 Desember 2026 | Pembaruan ruang lingkup, kebutuhan fungsional, batasan sistem, dan kebutuhan integrasi berdasarkan implementasi Budget Management, AI Budget Recommendation, serta E-Toll Card Shop | Kelompok FinTrack |
+| 1.2.1 | 24 Desember 2026 | Penambahan referensi penulisan | Kelompok FinTrack |
 
 ---
 
@@ -95,9 +96,21 @@ Fitur utama FinTrack meliputi:
 
 ### 1.4 Referensi
 
-TODO: Lengkapi referensi dokumen, standar, dan sumber yang digunakan dalam penyusunan SKPL.
+[1] ISO/IEC/IEEE, *Systems and Software Engineering — Life Cycle Processes — Requirements Engineering*, ISO/IEC/IEEE 29148:2018, 2018.
 
----
+[2] IEEE, *IEEE Recommended Practice for Software Requirements Specifications*, IEEE Std 830-1998, 1998.
+
+[3] Kelompok FinTrack, "Dokumen Perancangan Perangkat Lunak (DPPL) FinTrack," versi 1.1, 2026.
+
+[4] Java Community Process, "JSR 340: Java Servlet 3.1 Specification." [Online]. Tersedia: https://jcp.org/en/jsr/detail?id=340
+
+[5] Apache Software Foundation, "Apache Tomcat 8.5 Documentation." [Online]. Tersedia: https://tomcat.apache.org/tomcat-8.5-doc/
+
+[6] Oracle, "MySQL 8.0 Reference Manual." [Online]. Tersedia: https://dev.mysql.com/doc/refman/8.0/en/
+
+[7] Bootstrap Team, "Bootstrap Documentation." [Online]. Tersedia: https://getbootstrap.com/docs/
+
+[8] Google, "Gemini API Documentation." [Online]. Tersedia: https://ai.google.dev/gemini-api/docs
 
 ## 2. Deskripsi Umum
 
