@@ -100,7 +100,7 @@ Fitur utama FinTrack meliputi:
 
 [2] IEEE, *IEEE Recommended Practice for Software Requirements Specifications*, IEEE Std 830-1998, 1998.
 
-[3] Kelompok FinTrack, "Dokumen Perancangan Perangkat Lunak (DPPL) FinTrack," versi 1.1, 2026.
+[3] Kelompok FinTrack, "Dokumen Perancangan Perangkat Lunak (DPPL) FinTrack", 2026.
 
 [4] Java Community Process, "JSR 340: Java Servlet 3.1 Specification." [Online]. Tersedia: https://jcp.org/en/jsr/detail?id=340
 
