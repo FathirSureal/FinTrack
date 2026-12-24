@@ -27,7 +27,7 @@
 | 1.0 | 5 November 2026 | Pembuatan dokumen awal SKPL FinTrack. | Kelompok FinTrack |
 | 1.1 | 21 Desember 2026 | Pembaruan kebutuhan data berdasarkan struktur database terbaru, meliputi entitas, atribut, dan relasi antartabel. | Kelompok FinTrack |
 | 1.2 | 24 Desember 2026 | Pembaruan ruang lingkup, kebutuhan fungsional, batasan sistem, dan kebutuhan integrasi berdasarkan implementasi Budget Management, AI Budget Recommendation, serta E-Toll Card Shop | Kelompok FinTrack |
-| 1.2.1 | 24 Desember 2026 | Penambahan referensi penulisan | Kelompok FinTrack |
+| 1.2.1 | 24 Desember 2026 | Penambahan referensi penulisan, Penjelasan antarmuka komunikasi untuk fitur tambahan | Kelompok FinTrack |
 
 ---
 
@@ -399,12 +399,20 @@ Aplikasi dijalankan melalui perangkat yang dapat mengakses browser dan menjalank
 Pada tahap pengembangan, aplikasi diakses secara lokal melalui browser dan berkomunikasi dengan application server serta database melalui lingkungan lokal.
 
 Untuk mendukung fitur tambahan, aplikasi juga melakukan komunikasi dengan layanan eksternal:
-1. Google GenAI untuk menghasilkan rekomendasi anggaran.
-2. Midtrans untuk memproses pembayaran pesanan pada E-Toll Card Shop.
+| Komunikasi | Protokol | Keterangan |
+|---|---|---|
+| Browser dengan server Apache Tomcat | HTTP (port 8080) | Mengirim request dan menerima halaman web pada lingkungan lokal. |
+| Aplikasi dengan database MySQL | JDBC melalui TCP/IP (port 3306) | Menyimpan dan mengambil data FinTrack. |
+| Aplikasi dengan Gemini API | HTTPS | Mengirim ringkasan data kategori dan menerima rekomendasi budget. |
+| Aplikasi dengan Midtrans Snap API (Sandbox) | HTTPS, JSON | Membuat dan membatalkan sesi pembayaran. |
+| Aplikasi dengan Midtrans Core API (Sandbox) | HTTPS, JSON | Memeriksa dan membatalkan transaksi. |
+| Browser dengan halaman pembayaran Midtrans Snap | HTTPS | Pengguna melakukan simulasi pembayaran melalui BCA VA, BNI VA, atau GoPay. |
 
-Komunikasi dengan layanan eksternal bergantung pada koneksi internet dan ketersediaan layanan terkait.
+Komunikasi dengan Gemini dan Midtrans memerlukan koneksi internet. Kunci akses disimpan pada environment variable `GEMINI_API_KEY` dan `MIDTRANS_SANDBOX_SERVER_KEY`.
 
-TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
+Permintaan ke API Midtrans dikirim dari server menggunakan autentikasi HTTP Basic dengan Server Key. Batas waktu koneksi adalah 6 detik, batas waktu membaca respons 12 detik, dan sesi pembayaran berlaku selama 15 menit. Status pembayaran diverifikasi oleh server dan tidak diambil dari data yang dikirim browser.
+
+Apabila aplikasi dipublikasikan ke server, komunikasi browser dan server disarankan menggunakan HTTPS.
 
 ---
 
