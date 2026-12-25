@@ -5,7 +5,7 @@
 **Mata Kuliah:** Implementasi dan Pengujian Perangkat Lunak  
 **Program Studi:** Informatika, Direktorat Kampus Surabaya, Universitas Telkom  
 **Dosen Pengampu:** Daud Muhajir, S.Kom., M.Kom.  
-**Versi Dokumen:** 1.4  
+**Versi Dokumen:** 2.0  
 **Tahun:** 2026
 
 ### Anggota Kelompok
@@ -29,6 +29,7 @@
 | 1.2 | 24 Desember 2026 | Penyesuaian ruang lingkup dan skenario pengujian Budget Management, AI Budget Recommendation, dan E-Toll Card Shop sesuai implementasi terbaru. | Kelompok FinTrack |
 | 1.3 | 25 Desember 2026 | Dokumentasi pengujian proses fitur E-Toll Card Shop . | Kelompok FinTrack |
 | 1.4 | 25 Desember 2026 | Dokumentasi pengujian proses fitur AI Budget Recomendation, & Update hasil uji fitur Budgeting . | Kelompok FinTrack |
+| 2.0 | 25 Desember 2026 | Finalisasi pengujian ``critical feature``, Dan penambahan bukti pengujian berupa screenshot . | Kelompok FinTrack |
 
 # Daftar Isi
 
@@ -482,12 +483,5 @@ Bagian ini berisi dokumentasi temuan atau ketidaksesuaian yang ditemukan selama 
 | Tanggal Selesai Pengujian | 25 Desember 2026 |
 | Penguji | Fathir Al Farih |
 | Versi Aplikasi | 1.3 |
-| Versi Dokumen DUPL | 1.3 |
+| Versi Dokumen DUPL | 1.3-2.0 |
 
-| Keterangan | Isi |
-|---|---| 
-| Tanggal Mulai Pengujian | 25 Desember 2026 |
-| Tanggal Selesai Pengujian | 25 Desember 2026 |
-| Penguji | Fathir Al Farih |
-| Versi Aplikasi | 1.3 |
-| Versi Dokumen DUPL | 1.4 |
