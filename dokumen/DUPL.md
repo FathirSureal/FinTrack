@@ -27,7 +27,8 @@
 | 1.0 | 5 Desember 2026 | Pembuatan dan pengisian hasil pengujian awal aplikasi FinTrack. | Kelompok FinTrack |
 | 1.1 | 24 Desember 2026 | Pembaruan spesifikasi perangkat pengujian. | Kelompok FinTrack |
 | 1.2 | 24 Desember 2026 | Penyesuaian ruang lingkup dan skenario pengujian Budget Management, AI Budget Recommendation, dan E-Toll Card Shop sesuai implementasi terbaru. | Kelompok FinTrack |
-| 1.3 | 25 Desember 2026 | Dokumentasi pengujian proses E-Toll Card Shop . | Kelompok FinTrack |
+| 1.3 | 25 Desember 2026 | Dokumentasi pengujian proses fitur E-Toll Card Shop . | Kelompok FinTrack |
+| 1.4 | 25 Desember 2026 | Dokumentasi pengujian proses fitur AI Budget Recomendation . | Kelompok FinTrack |
 
 # Daftar Isi
 
@@ -240,12 +241,12 @@ Pengujian AI Budget Recommendation dilakukan untuk memastikan sistem dapat mengh
 
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
-| AI-001 | Membuka halaman AI Budget Recommendation | Sistem menampilkan halaman rekomendasi anggaran AI. | Belum didokumentasikan. | Belum Diuji |
-| AI-002 | Memilih kategori pengeluaran | Pengguna dapat memilih kategori pengeluaran yang akan dianalisis. | Belum didokumentasikan. | Belum Diuji |
-| AI-003 | Menghasilkan rekomendasi anggaran | Sistem menghasilkan rekomendasi anggaran berdasarkan kondisi keuangan dan riwayat transaksi pengguna. | Belum didokumentasikan. | Belum Diuji |
-| AI-004 | Memeriksa informasi rekomendasi | Sistem menampilkan rekomendasi nominal anggaran dan informasi pendukung yang dihasilkan AI. | Belum didokumentasikan. | Belum Diuji |
-| AI-005 | Menerapkan rekomendasi ke Budget Management | Rekomendasi yang dipilih berhasil diterapkan sebagai anggaran pada Budget Management. | Belum didokumentasikan. | Belum Diuji |
-| AI-006 | Menghasilkan rekomendasi untuk kategori pengeluaran lainnya secara terpisah. | Sistem menghasilkan rekomendasi baru berdasarkan kategori pengeluaran yang dipilih pengguna. | Belum didokumentasikan. | Belum Diuji |
+| AI-001 | Membuka halaman AI Budget Recommendation | Sistem menampilkan halaman rekomendasi anggaran AI. | Jendela Rekomendasi Budget tampil dengan baik. | Pass |
+| AI-002 | Memilih kategori pengeluaran | Pengguna dapat memilih kategori pengeluaran yang akan dianalisis. | Kategori pengeluaran berhasil dipilih. | Pass |
+| AI-003 | Menghasilkan rekomendasi anggaran | Sistem menghasilkan rekomendasi anggaran berdasarkan kondisi keuangan dan riwayat transaksi pengguna. | Rekomendasi anggaran berhasil dihasilkan berdasarkan ringkasan pemasukan dan pengeluaran pengguna. | Pass |
+| AI-004 | Memeriksa informasi rekomendasi | Sistem menampilkan rekomendasi nominal anggaran dan informasi pendukung yang dihasilkan AI. | Nominal rekomendasi dan informasi pendukung tampil sesuai. | Pass |
+| AI-005 | Menerapkan rekomendasi ke Budget Management | Rekomendasi yang dipilih berhasil diterapkan sebagai anggaran pada Budget Management. | Rekomendasi berhasil diterapkan dan anggaran tampil pada Budget Management. | Pass |
+| AI-006 | Menghasilkan rekomendasi untuk kategori pengeluaran lainnya secara terpisah. | Sistem menghasilkan rekomendasi baru berdasarkan kategori pengeluaran yang dipilih pengguna. | Rekomendasi baru berhasil dihasilkan sesuai kategori yang dipilih. | Pass |
 
 ## 4.9 Pengujian Laporan dan Ekspor Excel
 
@@ -398,3 +399,11 @@ Bagian ini berisi dokumentasi temuan atau ketidaksesuaian yang ditemukan selama 
 | Penguji | Fathir Al Farih |
 | Versi Aplikasi | 1.3 |
 | Versi Dokumen DUPL | 1.3 |
+
+| Keterangan | Isi |
+|---|---| 
+| Tanggal Mulai Pengujian | 25 Desember 2026 |
+| Tanggal Selesai Pengujian | 25 Desember 2026 |
+| Penguji | Fathir Al Farih |
+| Versi Aplikasi | 1.3 |
+| Versi Dokumen DUPL | 1.4 |
