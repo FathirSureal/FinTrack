@@ -28,7 +28,7 @@
 | 1.1 | 24 Desember 2026 | Pembaruan spesifikasi perangkat pengujian. | Kelompok FinTrack |
 | 1.2 | 24 Desember 2026 | Penyesuaian ruang lingkup dan skenario pengujian Budget Management, AI Budget Recommendation, dan E-Toll Card Shop sesuai implementasi terbaru. | Kelompok FinTrack |
 | 1.3 | 25 Desember 2026 | Dokumentasi pengujian proses fitur E-Toll Card Shop . | Kelompok FinTrack |
-| 1.4 | 25 Desember 2026 | Dokumentasi pengujian proses fitur AI Budget Recomendation . | Kelompok FinTrack |
+| 1.4 | 25 Desember 2026 | Dokumentasi pengujian proses fitur AI Budget Recomendation, & Update hasil uji fitur Budgeting . | Kelompok FinTrack |
 
 # Daftar Isi
 
@@ -225,7 +225,7 @@ Pengujian Budget Management dilakukan untuk memastikan pengguna dapat mengelola 
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
 | BUD-001 | Membuat anggaran | Anggaran berhasil dibuat berdasarkan kategori dan periode yang dipilih. | Anggaran berhasil dibuat. | Pass |
-| BUD-002 | Membuat anggaran dengan kategori dan bulan yang sama | Sistem mencegah pembuatan anggaran duplikat. | Muncul pesan "Failed to set budget.". | Pass* |
+| BUD-002 | Membuat anggaran dengan kategori dan bulan yang sama | Sistem mencegah pembuatan anggaran duplikat. | Muncul pesan "Failed to set budget.". | Pass |
 | BUD-003 | Melihat daftar anggaran | Sistem menampilkan daftar anggaran pengguna. | Daftar anggaran berhasil ditampilkan. | Pass |
 | BUD-004 | Mengubah pengaturan threshold | Sistem menyimpan perubahan nilai threshold peringatan. | Perubahan threshold berhasil. | Pass |
 | BUD-005 | Menghapus anggaran | Anggaran berhasil dihapus tanpa menghapus transaksi terkait. | Penghapusan anggaran berhasil. | Pass |
@@ -322,8 +322,6 @@ Rekapitulasi berikut mencakup seluruh kasus pengujian yang tercantum pada dokume
 | **Total** | **83** | **80** | **1** | **2** | **0** |
 
 Persentase kelulusan: **96,39%** (80 dari 83 kasus).
-
-*Status BUD-002 perlu dikonfirmasi dengan memastikan anggaran duplikat memang tidak tersimpan.*
 
 ## 5.1 Temuan Pengujian
 
