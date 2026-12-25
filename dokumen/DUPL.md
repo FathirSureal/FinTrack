@@ -354,7 +354,7 @@ Sementara itu, AI Budget Recommendation dan E-Toll Card Shop telah dimasukkan ke
 
 ## 7.1 Bukti Pengujian
 
-Lampirkan screenshot yang menunjukkan proses dan hasil pengujian aplikasi.
+Lampirsn screenshot yang menunjukkan proses dan hasil pengujian aplikasi pada fitur critical (Create New Wallet -> Create New Transaction -> Add Category -> Budget -> AI budgeting -> E-Toll card shop -> Cart -> Payment -> Purchase History) .
 
 Format nama file yang disarankan:
 
