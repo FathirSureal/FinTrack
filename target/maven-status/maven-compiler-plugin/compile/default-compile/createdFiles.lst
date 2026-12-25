@@ -1,6 +1,7 @@
 service\BudgetRecommendationManager.class
 model\Favorite.class
 model\BudgetRecommendation.class
+model\OrderHistoryItem.class
 model\Product.class
 service\MidtransSandbox$1.class
 dao\ShopDAO$Work.class

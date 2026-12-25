@@ -143,13 +143,42 @@ public class ShopDAO {
         }
         return result;
     }
+public Profile loadShippingProfile(User user) throws SQLException {
+    Profile profile = new Profile();
+    profile.setUserId(user.getUserID());
+    profile.setUsername(user.getUsername());
 
+    String sql = "SELECT full_name,phone_number,address "
+            + "FROM profiles WHERE user_id=?";
+
+    try (PreparedStatement ps = db.prepareStatement(sql)) {
+        ps.setInt(1, user.getUserID());
+
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                profile.setFullName(cleanField(rs.getString("full_name")));
+                profile.setPhoneNumber(cleanField(rs.getString("phone_number")));
+                profile.setAddress(cleanField(rs.getString("address")));
+            }
+        }
+    }
+    return profile;
+}
+
+private static String cleanField(String value) {
+    if (value == null || value.codePoints().allMatch(c ->
+            Character.isWhitespace(c) || Character.isSpaceChar(c))) {
+        return null;
+    }
+    return value.trim();
+}
     public List<Sale> loadHistory(User user, Map<String, Product> products)
             throws SQLException {
         Map<Integer, Sale> sales = new LinkedHashMap<>();
-        String sql = "SELECT s.sale_id,s.sale_date,d.product_id,d.quantity,d.sale_price "
-                + "FROM sales s JOIN sale_details d ON d.sale_id=s.sale_id "
-                + "WHERE s.user_id=? ORDER BY s.sale_id DESC,d.product_id";
+        String sql = "SELECT s.sale_id,s.sale_date,s.shipping_status,"
+        + "d.product_id,d.quantity,d.sale_price "
+        + "FROM sales s JOIN sale_details d ON d.sale_id=s.sale_id "
+        + "WHERE s.user_id=? ORDER BY s.sale_id DESC,d.product_id";
         try (PreparedStatement ps = db.prepareStatement(sql)) {
             ps.setInt(1, user.getUserID());
             try (ResultSet rs = ps.executeQuery()) {
@@ -157,7 +186,8 @@ public class ShopDAO {
                     int id = rs.getInt("sale_id");
                     Sale sale = sales.get(id);
                     if (sale == null) {
-                        sale = new Sale(id, user, rs.getTimestamp("sale_date").toLocalDateTime());
+                        sale = new Sale(id, user, rs.getTimestamp("sale_date").toLocalDateTime(),rs.getString("shipping_status")
+);
                         sales.put(id, sale);
                     }
                     sale.addDetail(new SaleDetail(lookup(rs, products), rs.getInt("quantity"),
@@ -167,6 +197,82 @@ public class ShopDAO {
         }
         return new ArrayList<>(sales.values());
     }
+    // Menggabungkan seluruh pembayaran dan penjualan pengguna
+public List<OrderHistoryItem> loadOrderHistory(User user, List<Sale> sales)
+        throws SQLException {
+
+    Map<Integer, Sale> unmatched = new LinkedHashMap<>();
+
+    for (Sale sale : sales) {
+        if (sale.getUser().getUserID() == user.getUserID()) {
+            unmatched.put(sale.getSaleId(), sale);
+        }
+    }
+
+    List<OrderHistoryItem> history = new ArrayList<>();
+
+    String sql = "SELECT order_id, state, created_at, gross_amount, items_json, sale_id "
+            + "FROM shop_payments WHERE user_id=? "
+            + "ORDER BY started_ms DESC, order_id DESC";
+
+    try (PreparedStatement ps = db.prepareStatement(sql)) {
+        ps.setInt(1, user.getUserID());
+
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+
+                int saleId = rs.getInt("sale_id");
+
+                Sale sale = rs.wasNull()
+                        ? null
+                        : unmatched.remove(saleId);
+
+                history.add(new OrderHistoryItem(
+                        rs.getString("order_id"),
+                        rs.getString("state"),
+                        rs.getTimestamp("created_at").toLocalDateTime(),
+                        rs.getBigDecimal("gross_amount"),
+                        readHistoryLines(rs.getString("items_json")),
+                        sale));
+            }
+        }
+    }
+
+    // Tetap menampilkan transaksi lama
+    for (Sale sale : unmatched.values()) {
+        history.add(new OrderHistoryItem(sale));
+    }
+
+    // Urutkan berdasarkan waktu terbaru
+    history.sort(Comparator.comparing(
+            OrderHistoryItem::getCreatedAt).reversed());
+
+    return history;
+}
+private ShopPayment.Line[] readHistoryLines(String json) {
+    try {
+        ShopPayment.Line[] lines =
+                JSON.fromJson(json, ShopPayment.Line[].class);
+
+        if (lines != null) {
+            for (ShopPayment.Line line : lines) {
+                if (line == null
+                        || line.getPrice() == null
+                        || line.getQuantity() <= 0) {
+
+                    return new ShopPayment.Line[0];
+                }
+            }
+
+            return lines;
+        }
+
+    } catch (JsonParseException e) {
+        // Detail rusak tidak menghilangkan seluruh riwayat
+    }
+
+    return new ShopPayment.Line[0];
+}
 
     private int insertAndGetId(String sql, Object... values) throws SQLException {
         try (PreparedStatement ps = db.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -267,10 +373,19 @@ public class ShopDAO {
     }
 
     public Sale createSale(User user, BigDecimal total) throws SQLException {
-        int id = insertAndGetId("INSERT INTO sales (user_id,total) VALUES (?,?)",
-                user.getUserID(), total);
-        return new Sale(id, user, LocalDateTime.now());
-    }
+    String status = "SHIPPED";
+
+    int id = insertAndGetId(
+            "INSERT INTO sales (user_id,total,shipping_status) VALUES (?,?,?)",
+            user.getUserID(), total, status);
+
+    return new Sale(id, user, LocalDateTime.now(), status);
+}
+public boolean confirmReceipt(User user, int saleId) throws SQLException {
+    return update("UPDATE sales SET shipping_status='COMPLETED' "
+            + "WHERE sale_id=? AND user_id=? AND shipping_status='SHIPPED'",
+            saleId, user.getUserID()) == 1;
+}
 
     public void saveSaleDetail(Sale sale, SaleDetail detail) throws SQLException {
         Product p = detail.getProduct();
@@ -288,6 +403,12 @@ public class ShopDAO {
 
     // Semua perubahan dilakukan di dalam transaction(user, true, ...) yang mengunci users.
     public void validatePayment(User user, int accountId, BigDecimal amount) throws SQLException {
+
+    if (loadShippingProfile(user).getAddress() == null) {
+        throw new IllegalArgumentException(
+                "Lengkapi alamat di Profile sebelum checkout, lalu kembali ke Cart.");
+    }
+
         shoppingCategoryId();
         String sql = "SELECT balance FROM account_wallets WHERE user_id=? AND account_id=? FOR UPDATE";
         try (PreparedStatement ps = db.prepareStatement(sql)) {

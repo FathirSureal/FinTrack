@@ -14,6 +14,8 @@ import javax.servlet.http.*;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.UUID;
+import model.Sale;
+import java.util.List;
 
 @WebServlet(urlPatterns = {"/shop", "/shop/detail"})
 public class ShopServlet extends HttpServlet {
@@ -48,10 +50,17 @@ public class ShopServlet extends HttpServlet {
                 if ("/shop/detail".equals(req.getServletPath())) {
                     req.setAttribute("selected", shop.getProduct(req.getParameter("id")));
                 } else if ("history".equals(panel)) {
-                    req.setAttribute("history", shop.getPurchaseHistory(user));
-                    req.setAttribute("panel", "history");
-                } else if ("cart".equals(panel)) {
-                    ShopPayment payment = dao.activePayment(user);
+    req.setAttribute("shippingProfile", dao.loadShippingProfile(user));
+
+    List<Sale> sales = shop.getPurchaseHistory(user);
+
+    req.setAttribute("history", sales);
+    req.setAttribute("orderHistory", dao.loadOrderHistory(user, sales));
+
+    req.setAttribute("panel", "history");
+} else if ("cart".equals(panel)) {
+    req.setAttribute("shippingProfile", dao.loadShippingProfile(user));
+    ShopPayment payment = dao.activePayment(user);
                     req.setAttribute("shopPayment", payment);
                     if (payment != null && "PENDING".equals(payment.getState())
                             && MidtransSandbox.validUrl(payment.getRedirectUrl())) {
@@ -100,7 +109,16 @@ public class ShopServlet extends HttpServlet {
         }
         throw new IllegalArgumentException("Pilih dompet untuk checkout.");
     }
+    private int selectedSale(HttpServletRequest req) {
+    try {
+        int saleId = Integer.parseInt(req.getParameter("saleId"));
+        if (saleId > 0) return saleId;
+    } catch (NumberFormatException e) {
+        // Parameter kosong atau bukan angka.
+    }
 
+    throw new IllegalArgumentException("ID pesanan tidak valid.");
+}
     private String process(ShoppingManager shop, User user, String action,
                            HttpServletRequest req) throws SQLException {
         Product p = shop.getProduct(req.getParameter("id"));
@@ -149,13 +167,32 @@ public class ShopServlet extends HttpServlet {
         String panel = (editCart || "checkout".equals(action) || check || cancel)
                 ? "cart" : "";
         String message;
-        boolean failed = false;
-        try {
-            if ("checkout".equals(action)) {
+boolean failed = false;
+try {
+    if ("confirmReceipt".equals(action)) {
+        panel = "history";
+
+        int saleId = selectedSale(req);
+
+        boolean confirmed = ShopDAO.transaction(user, true,
+                dao -> dao.confirmReceipt(user, saleId));
+
+        failed = !confirmed;
+
+        message = confirmed
+                ? "Pesanan #" + saleId + " sudah diterima dan selesai."
+                : "Pesanan tidak ditemukan atau tidak dapat dikonfirmasi.";
+
+    } else if ("checkout".equals(action)) {
                 new PaymentService().begin(user, selectedWallet(req), req.getParameter("review"));
                 message = "Pesanan siap. Buka Midtrans Sandbox untuk melakukan simulasi pembayaran.";
             } else if (check || cancel) {
-                String state = new PaymentService().sync(user, req.getParameter("orderId"), cancel);
+                if (!auto && "history".equals(req.getParameter("panel"))) {
+        panel = "history";
+    }
+
+    String state = new PaymentService().sync(
+            user, req.getParameter("orderId"), cancel);
                 if ("PAID".equals(state)) {
                     panel = "history";
                     message = "Pembayaran Sandbox terverifikasi. Pengeluaran Shopping sudah tercatat.";
@@ -181,10 +218,13 @@ public class ShopServlet extends HttpServlet {
             failed = true;
             message = e.getMessage();
         } catch (SQLException e) {
-            log("Perubahan Shop gagal", e);
-            failed = true;
-            message = "Pencatatan belum selesai. Periksa Cart dan gunakan Check payment jika sudah membayar.";
-        }
+    log("Perubahan Shop gagal", e);
+    failed = true;
+
+    message = "confirmReceipt".equals(action)
+            ? "Konfirmasi belum berhasil. Periksa riwayat pesanan lalu coba lagi."
+            : "Pencatatan belum selesai. Periksa Cart dan gunakan Check payment jika sudah membayar.";
+}
         session.setAttribute("shopMessage", message);
         session.setAttribute("shopFailed", failed);
         if (auto) {
