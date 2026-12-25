@@ -467,7 +467,6 @@ Berdasarkan struktur database yang didokumentasikan, database terdiri atas 20 ta
 
 Fitur AI Budget Recommendation memanfaatkan data keuangan yang relevan sebagai masukan proses rekomendasi. Sementara itu, tabel-tabel toko e-toll digunakan untuk mendukung penyimpanan data produk, favorit, keranjang, penjualan, detail penjualan, dan pembayaran.
 
-**Catatan versi database:** Versi server perlu disesuaikan dengan hasil pemeriksaan database yang digunakan pada lingkungan final. Header SQL Dump yang diperiksa sebelumnya menunjukkan MariaDB 10.4.32, sedangkan konfigurasi dokumen sebelumnya mencantumkan MySQL 8.0.30.
 
 ## 5.2 Rancangan Entitas
 
@@ -793,7 +792,7 @@ Informasi kredensial layanan eksternal, seperti API key, harus dikelola melalui 
 | Frontend | HTML, CSS, Bootstrap 5.3.0 |
 | Build Tool | Apache Maven |
 | Web Server | Apache Tomcat 8.5.96 |
-| Database | MySQL/MariaDB (versi server perlu dikonfirmasi) |
+| Database | MySQL (MySQL Community Server - GPL versi 8.0.46) / MariaDB (MariaDB 10.4.32) |
 | Database Connector | MySQL Connector/J 8.3.0 |
 | Database Management Tool | HeidiSQL |
 | Database Server Management | XAMPP Control Panel |
@@ -936,10 +935,8 @@ Pengelolaan produk dan pesanan dilakukan melalui pengelolaan data aplikasi tanpa
 | 2 | Relasi database | Memastikan foreign key dan aturan penghapusan sesuai database aktif. |
 | 3 | Diagram modul | Menyesuaikan diagram dengan struktur kode aktual jika diperlukan. |
 | 4 | Diagram aktivitas | Ditambahkan apabila diperlukan untuk menjelaskan alur proses. |
-| 5 | Dokumentasi pengujian | Melengkapi hasil pengujian aktual pada DUPL. |
-| 6 | Versi database | Memastikan versi server database yang benar-benar digunakan. |
-| 7 | Dokumentasi integrasi AI | Memastikan alur integrasi API dan konfigurasi layanan AI sesuai implementasi akhir. |
-| 8 | Dokumentasi pembayaran | Memastikan alur integrasi Midtrans dan status pembayaran sesuai implementasi akhir. |
+| 5 | Dokumentasi integrasi AI | Memastikan alur integrasi API dan konfigurasi layanan AI sesuai implementasi akhir. |
+| 6 | Dokumentasi pembayaran | Memastikan alur integrasi Midtrans dan status pembayaran sesuai implementasi akhir. |
 
 ## 9.2 Referensi Dokumen
 
