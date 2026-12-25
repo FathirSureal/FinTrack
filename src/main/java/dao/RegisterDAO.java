@@ -17,7 +17,7 @@ public class RegisterDAO {
     public boolean isUserAda(String username, String email) {
         boolean ada = false;
 
-        String query = "SELECT user_id FROM Users WHERE username = ? OR email = ?";
+        String query = "SELECT user_id FROM users WHERE username = ? OR email = ?";
 
         try (Connection conn = JDBC.getConnection();
              PreparedStatement smt = conn.prepareStatement(query)) {
@@ -43,7 +43,7 @@ public class RegisterDAO {
     public boolean addUser(User user) {
         boolean done = false;
 
-        String query = "INSERT INTO Users (username, email, password) VALUES (?, ?, ?)";
+        String query = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
 
         // HASH PASSWORD MENGGUNAKAN BCRYPT
         String hashedPassword = BCrypt.hashpw(

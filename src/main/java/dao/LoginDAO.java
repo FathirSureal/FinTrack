@@ -13,7 +13,7 @@ public class LoginDAO {
     public User authenticateUser(String emailOrUsername, String password) {
         User user = null;
 
-        String sql = "SELECT * FROM Users WHERE email = ? OR username = ?";
+        String sql = "SELECT * FROM users WHERE email = ? OR username = ?";
 
         try (Connection conn = JDBC.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
