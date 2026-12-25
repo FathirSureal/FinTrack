@@ -314,12 +314,14 @@ Rekapitulasi berikut mencakup seluruh kasus pengujian yang tercantum pada dokume
 | Dompet | 8 | 7 | 0 | 1 | 0 |
 | Kategori | 5 | 4 | 0 | 1 | 0 |
 | Budget Management | 8 | 8* | 0 | 0 | 0 |
-| AI Budget Recommendation | 6 | 0 | 0 | 0 | 6 |
+| AI Budget Recommendation | 6 | 6 | 0 | 0 | 0 |
 | Laporan dan Ekspor | 4 | 4 | 0 | 0 | 0 |
 | Profil | 6 | 6 | 0 | 0 | 0 |
 | Notifikasi | 5 | 5 | 0 | 0 | 0 |
-| E-Toll Card Shop | 12 | 0 | 0 | 0 | 12 |
-| **Total** | **83** | **62** | **1** | **2** | **18** |
+| E-Toll Card Shop | 12 | 12 | 0 | 0 | 0 |
+| **Total** | **83** | **80** | **1** | **2** | **0** |
+
+Persentase kelulusan: **96,39%** (80 dari 83 kasus).
 
 *Status BUD-002 perlu dikonfirmasi dengan memastikan anggaran duplikat memang tidak tersimpan.*
 
