@@ -27,6 +27,7 @@
 | 1.0 | 5 Desember 2026 | Pembuatan dan pengisian hasil pengujian awal aplikasi FinTrack. | Kelompok FinTrack |
 | 1.1 | 24 Desember 2026 | Pembaruan spesifikasi perangkat pengujian. | Kelompok FinTrack |
 | 1.2 | 24 Desember 2026 | Penyesuaian ruang lingkup dan skenario pengujian Budget Management, AI Budget Recommendation, dan E-Toll Card Shop sesuai implementasi terbaru. | Kelompok FinTrack |
+| 1.3 | 25 Desember 2026 | Dokumentasi pengujian proses E-Toll Card Shop . | Kelompok FinTrack |
 
 # Daftar Isi
 
@@ -282,18 +283,18 @@ Pengujian E-Toll Card Shop dilakukan untuk memastikan pengguna dapat melihat kat
 
 | ID | Skenario | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
-| SHOP-001 | Membuka halaman E-Toll Card Shop | Sistem menampilkan halaman toko dan daftar produk kartu e-toll. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-002 | Melihat detail produk | Sistem menampilkan informasi produk, seperti nama, gambar, harga, dan deskripsi. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-003 | Menambahkan produk ke favorit | Produk berhasil ditambahkan ke daftar favorit pengguna. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-004 | Menambahkan produk ke keranjang | Produk berhasil dimasukkan ke keranjang belanja. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-005 | Melakukan pembelian langsung | Pengguna dapat melanjutkan pembelian melalui fitur Buy Now. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-006 | Melakukan checkout | Sistem menampilkan proses checkout dan meminta informasi alamat pengiriman. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-007 | Checkout tanpa alamat pengiriman | Sistem meminta pengguna melengkapi alamat pengiriman sebelum melanjutkan pesanan. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-008 | Melakukan pembayaran melalui Midtrans | Sistem mengarahkan atau memproses pengguna melalui payment gateway Midtrans untuk menyelesaikan pembayaran. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-009 | Melihat status pesanan | Sistem menampilkan status pesanan sesuai proses pemesanan. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-010 | Membatalkan pesanan sebelum pembayaran | Pengguna dapat membatalkan pesanan yang belum dibayar. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-011 | Melihat informasi pengiriman | Sistem menampilkan nomor resi ketika pesanan telah memasuki proses pengiriman. | Belum didokumentasikan. | Belum Diuji |
-| SHOP-012 | Melihat riwayat pesanan | Pengguna dapat melihat daftar pesanan yang pernah dilakukan. | Belum didokumentasikan. | Belum Diuji |
+| SHOP-001 | Membuka halaman E-Toll Card Shop | Sistem menampilkan halaman toko dan daftar produk kartu e-toll. | Halaman toko dan daftar produk tampil dengan baik. | Pass |
+| SHOP-002 | Melihat detail produk | Sistem menampilkan informasi produk, seperti nama, gambar, harga, dan deskripsi. | Nama, gambar, harga, dan deskripsi produk tampil sesuai. | Pass |
+| SHOP-003 | Menambahkan produk ke favorit | Produk berhasil ditambahkan ke daftar favorit pengguna. | Produk berhasil masuk ke daftar favorit pengguna. | Pass |
+| SHOP-004 | Menambahkan produk ke keranjang | Produk berhasil dimasukkan ke keranjang belanja. | Produk berhasil masuk ke keranjang belanja. | Pass |
+| SHOP-005 | Melakukan pembelian langsung | Pengguna dapat melanjutkan pembelian melalui fitur Buy Now. | Pengguna berhasil melanjutkan pembelian melalui Buy Now. | Pass |
+| SHOP-006 | Melakukan checkout | Sistem menampilkan proses checkout dan meminta informasi alamat pengiriman. | Proses checkout tampil dan sistem meminta alamat pengiriman. | Pass |
+| SHOP-007 | Checkout tanpa alamat pengiriman | Sistem meminta pengguna melengkapi alamat pengiriman sebelum melanjutkan pesanan. | Pesanan tidak dilanjutkan dan sistem meminta alamat pengiriman dilengkapi. | Pass |
+| SHOP-008 | Melakukan pembayaran melalui Midtrans | Sistem mengarahkan atau memproses pengguna melalui payment gateway Midtrans untuk menyelesaikan pembayaran. | Pengguna diarahkan ke Midtrans Sandbox dan pembayaran berhasil diproses. | Pass |
+| SHOP-009 | Melihat status pesanan | Sistem menampilkan status pesanan sesuai proses pemesanan. | Status pesanan tampil sesuai proses pemesanan. | Pass |
+| SHOP-010 | Membatalkan pesanan sebelum pembayaran | Pengguna dapat membatalkan pesanan yang belum dibayar. | Pesanan yang belum dibayar berhasil dibatalkan. | Pass |
+| SHOP-011 | Melihat informasi pengiriman | Sistem menampilkan nomor resi ketika pesanan telah memasuki proses pengiriman. | Nomor resi tampil pada pesanan yang memasuki proses pengiriman. | Pass |
+| SHOP-012 | Melihat riwayat pesanan | Pengguna dapat melihat daftar pesanan yang pernah dilakukan. | Daftar riwayat pesanan tampil dengan baik. | Pass |
 
 Keterangan tambahan: Status pesanan yang digunakan pada proses pemesanan meliputi Menunggu Pembayaran, Diproses, Dikirim, dan Selesai. Informasi pengiriman menggunakan nomor resi yang dapat digunakan pengguna untuk melakukan pelacakan melalui layanan kurir terkait.
 
@@ -389,3 +390,11 @@ Bagian ini berisi dokumentasi temuan atau ketidaksesuaian yang ditemukan selama 
 | Penguji | Bethari Nevyta Amaries |
 | Versi Aplikasi | 1.2 |
 | Versi Dokumen DUPL | 1.2 |
+
+| Keterangan | Isi |
+|---|---| 
+| Tanggal Mulai Pengujian | 25 Desember 2026 |
+| Tanggal Selesai Pengujian | 25 Desember 2026 |
+| Penguji | Fathir Al Farih |
+| Versi Aplikasi | 1.3 |
+| Versi Dokumen DUPL | 1.3 |
