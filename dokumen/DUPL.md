@@ -121,7 +121,7 @@ Alamat aplikasi:
 
 `http://localhost:[port]/FinTrack/`
 
-Alamat tersebut disesuaikan dengan konfigurasi aplikasi yang digunakan.
+Alamat tersebut disesuaikan dengan konfigurasi aplikasi yang digunakan (Biasanya 8080).
 
 ---
 
