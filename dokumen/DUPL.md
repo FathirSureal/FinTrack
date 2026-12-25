@@ -354,22 +354,106 @@ Sementara itu, AI Budget Recommendation dan E-Toll Card Shop telah dimasukkan ke
 
 ## 7.1 Bukti Pengujian
 
-Lampirsn screenshot yang menunjukkan proses dan hasil pengujian aplikasi pada fitur critical (Create New Wallet -> Create New Transaction -> Add Category -> Budget -> AI budgeting -> E-Toll card shop -> Cart -> Payment -> Purchase History) .
+Lampirsn screenshot yang menunjukkan proses dan hasil pengujian aplikasi pada fitur critical (Create New Wallet -> Create New Transaction -> Add Category -> Budget -> AI budgeting -> E-Toll card shop -> Cart -> Profile Address-> Payment -> Purchase History) .
 
-Format nama file yang disarankan:
+### TC-WAL-001
+![TC-WAL-001](images/TC-WAL-001.png)
 
-- `TC-REG-001.png`
-- `TC-AUTH-001.png`
-- `TC-DASH-001.png`
-- `TC-TRX-001.png`
-- `TC-WAL-001.png`
-- `TC-CAT-001.png`
-- `TC-BUD-001.png`
-- `TC-AI-001.png`
-- `TC-REP-001.png`
-- `TC-PROF-001.png`
-- `TC-NOT-001.png`
-- `TC-SHOP-001.png`
+### TC-WAL-002
+![TC-WAL-002](images/TC-WAL-002.png)
+
+### TC-WAL-003
+![TC-WAL-003](images/TC-WAL-003.png)
+
+### TC-TRX-001
+![TC-TRX-001](images/TC-TRX-001.png)
+
+### TC-TRX-002
+![TC-TRX-002](images/TC-TRX-002.png)
+
+### TC-TRX-003
+![TC-TRX-003](images/TC-TRX-003.png)
+
+### TC-DASH-001
+![TC-DASH-001](images/TC-DASH-001.png)
+
+### TC-TRX-004
+![TC-TRX-004](images/TC-TRX-004.png)
+
+### TC-CAT-001
+![TC-CAT-001](images/TC-CAT-001.png)
+
+### TC-CAT-002
+![TC-CAT-002](images/TC-CAT-002.png)
+
+### TC-CAT-003
+![TC-CAT-003](images/TC-CAT-003.png)
+
+### TC-BUD-001
+![TC-BUD-001](images/TC-BUD-001.png)
+
+### TC-BUD-002
+![TC-BUD-002](images/TC-BUD-002.png)
+
+### TC-BUD-003
+![TC-BUD-003](images/TC-BUD-003.png)
+
+### TC-AI-001
+![TC-AI-001](images/TC-AI-001.png)
+
+### TC-AI-002
+![TC-AI-002](images/TC-AI-002.png)
+
+### TC-AI-003
+![TC-AI-003](images/TC-AI-003.png)
+
+### TC-AI-004
+![TC-AI-004](images/TC-AI-004.png)
+
+### TC-SHOP-001
+![TC-SHOP-001](images/TC-SHOP-001.png)
+
+### TC-CART-001
+![TC-CART-001](images/TC-CART-001.png)
+
+### TC-CART-002
+![TC-CART-002](images/TC-CART-002.png)
+
+### TC-PROF-001
+![TC-PROF-001](images/TC-PROF-001.png)
+
+### TC-CART-003
+![TC-CART-003](images/TC-CART-003.png)
+
+### TC-CART-004
+![TC-CART-004](images/TC-CART-004.png)
+
+### TC-PAY-001
+![TC-PAY-001](images/TC-PAY-001.png)
+
+### TC-PAY-002
+![TC-PAY-002](images/TC-PAY-002.png)
+
+### TC-HIST-001
+![TC-HIST-001](images/TC-HIST-001.png)
+
+### TC-HIST-002
+![TC-HIST-002](images/TC-HIST-002.png)
+
+ Singkatan | Kepanjangan | Keterangan |
+|---|---|---|
+| TC | Test Case | Kasus uji |
+| WAL | Wallet | Pengujian fitur dompet |
+| TRX | Transaction | Pengujian fitur transaksi |
+| DASH | Dashboard | Pengujian halaman dashboard |
+| CAT | Category | Pengujian fitur kategori |
+| BUD | Budget | Pengujian fitur anggaran |
+| AI | Artificial Intelligence | Pengujian rekomendasi anggaran berbasis AI |
+| SHOP | Shop | Pengujian halaman toko kartu e-money |
+| CART | Shopping Cart | Pengujian keranjang dan checkout |
+| PROF | Profile | Pengujian fitur profil |
+| PAY | Payment | Pengujian pembayaran melalui Midtrans Sandbox |
+| HIST | History | Pengujian riwayat pembelian |
 
 ## 7.2 Catatan Temuan Pengujian
 
