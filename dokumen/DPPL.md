@@ -27,6 +27,8 @@
 | 1.0 | 6 November 2026 | Pembuatan dokumen awal DPPL FinTrack. | Kelompok FinTrack |
 | 1.1 | 21 Desember 2026 | Pembaruan perancangan database, meliputi ERD terbaru, struktur tabel, atribut, primary key, foreign key, dan relasi antartabel. | Kelompok FinTrack |
 | 1.2 | 24 Desember 2026 | Pembaruan rancangan modul dan ruang lingkup implementasi, termasuk Budget Management, AI Budget Recommendation, dan E-Toll Card Shop yang telah diimplementasikan. | Kelompok FinTrack |
+| 1.3 | 25 Desember 2026 | Pembaruan dokumen uji coba (DUPL) & Spesifikasi versi database server yang digunakan | Kelompok FinTrack |
+
 
 ---
 
