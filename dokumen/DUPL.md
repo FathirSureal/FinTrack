@@ -380,7 +380,7 @@ Bagian ini berisi dokumentasi temuan atau ketidaksesuaian yang ditemukan selama 
 | 1 | REG-004 | Sistem menampilkan pesan registrasi berhasil ketika pengguna memasukkan email yang sudah terdaftar. | Validasi email duplikat belum berjalan sesuai hasil yang diharapkan. |
 | 2 | WAL-007 | Setelah dompet dihapus, riwayat transaksi tetap tersimpan, tetapi nama dompet tidak lagi ditampilkan. | Informasi dompet pada riwayat transaksi berubah setelah dompet dihapus. |
 | 3 | CAT-005 | Setelah kategori dihapus, riwayat transaksi tetap tersimpan, tetapi nama kategori tidak lagi ditampilkan. | Informasi kategori pada riwayat transaksi berubah setelah kategori dihapus. |
-| 4 | BUD-002 | Sistem menampilkan pesan "Failed to set budget." ketika pengguna membuat anggaran dengan kategori dan periode yang sama. | Sistem mencegah pembuatan anggaran duplikat, tetapi pesan yang ditampilkan masih bersifat umum. |
+
 
 ## 7.3 Identitas Pelaksanaan Pengujian
 
